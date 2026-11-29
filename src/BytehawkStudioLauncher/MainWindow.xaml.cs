@@ -204,8 +204,8 @@ public partial class MainWindow : Window
         }
         // 1.9.0: apps renamed into the Hawk family keep their id and repo but get a new name, program and
         // release files (Guardrail EHS → GuardHawk, Draftly → DraftHawk, Discshelf → DiscHawk, ShoreDrop → PortHawk,
-        // Sumthing → SumHawk, in 1.9.1 Boardwalk → BoardHawk, in 1.9.2 Taskflare → TaskHawk). Refresh saved copies of those entries so updates find the new files.
-        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk", "taskflare" })
+        // Sumthing → SumHawk, in 1.9.1 Boardwalk → BoardHawk, in 1.9.2 Taskflare → TaskHawk, in 1.9.3 Shutterbox → ShutterHawk). Refresh saved copies of those entries so updates find the new files.
+        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk", "taskflare", "shutterbox" })
         {
             if (_localCatalog.Apps.FirstOrDefault(a => a.Key == key) is not { } saved ||
                 defaults.FirstOrDefault(x => x.Key == key) is not { } d || saved.Name == d.Name) continue;
@@ -237,7 +237,7 @@ public partial class MainWindow : Window
             TaskHawk(),
             BoardHawk(),
             CoinPilot(),
-            Shutterbox(),
+            ShutterHawk(),
             Sparecopy(),
             Castaway(),
             Larksong(),
@@ -466,16 +466,17 @@ public partial class MainWindow : Window
         WindowsDataFolder = @"%ProgramData%\WillowWallet Server",
     };
 
-    /// <summary>Shutterbox — photo organizer (was "Coming soon" before 1.3.5).</summary>
-    private static CatalogEntry Shutterbox() => new()
+    /// <summary>ShutterHawk (called Shutterbox until 0.7.0) — photo and video organizer (added in 1.3.5). The id stays "shutterbox" so installs carry over.</summary>
+    private static CatalogEntry ShutterHawk() => new()
     {
         Id = "shutterbox",
-        Name = "Shutterbox",
-        Description = "Photo organizer for the pictures already on your PC: a timeline by day, month or year, albums, favorites, tags, search, a viewer with slideshows, and import from cameras and phones. Your files stay where they are.",
+        Name = "ShutterHawk",
+        Description = "Photo and video organizer for the pictures and videos already on your PC: a timeline by day, month or year, a separate Videos section, albums, favorites, tags, People (faces found on your PC), search by what's in a photo, Places and On this day, a viewer with slideshows, import from cameras and phones, and an encrypted Locked album you open with a PIN, password or Windows Hello. Your files stay where they are. Also on Android (APK on GitHub), where it opens the same Locked album. (Formerly Shutterbox.)",
         Repo = "adamglassner/Shutterbox",
-        AssetPattern = "Shutterbox-*-win-x64.zip;Shutterbox-*-Setup.exe",
-        Exe = "Shutterbox.exe",
-        Icon = "https://raw.githubusercontent.com/adamglassner/Shutterbox/main/assets/shutterbox-256.png",
+        // Releases before 0.7.0 were named Shutterbox-*
+        AssetPattern = "ShutterHawk-*-win-x64.zip;ShutterHawk-*-Setup.exe;Shutterbox-*-win-x64.zip;Shutterbox-*-Setup.exe",
+        Exe = "ShutterHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/Shutterbox/main/assets/shutterhawk-256.png",
     };
 
     /// <summary>Sparecopy — family backup, early preview shell (was "Coming soon" before 1.3.7).</summary>
@@ -2083,7 +2084,7 @@ public partial class MainWindow : Window
     /// <summary>Start menu shortcuts left from apps' old names (Guardrail EHS → GuardHawk, Draftly → DraftHawk…) once their program is gone.</summary>
     private static void RemoveRenamedShortcuts()
     {
-        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk", "Taskflare" })
+        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk", "Taskflare", "Shutterbox" })
         {
             try
             {
