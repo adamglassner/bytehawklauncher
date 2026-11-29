@@ -93,23 +93,23 @@ public static class SelfTest
                 Check("Extension uninstall", !Directory.Exists(extBase));
             }
 
-            // ---- the real AlbumGrab release (reported only: it's a different repo) ----
+            // ---- the real KeepHawk release (reported only: it's a different repo) ----
             try
             {
                 var ag = await GitHubService.GetLatestReleaseAsync("adamglassner/AlbumGrab", null);
-                var agZip = ag.Value is { NoRelease: false } agr ? GitHubService.MatchAsset(agr.Assets, "AlbumGrab-*.zip") : null;
-                Info("AlbumGrab release has AlbumGrab-*.zip", agZip != null, agZip?.Name ?? ag.Message ?? "no release yet");
+                var agZip = ag.Value is { NoRelease: false } agr ? GitHubService.MatchAsset(agr.Assets, "KeepHawk-*.zip;AlbumGrab-*.zip") : null;
+                Info("KeepHawk release has KeepHawk-*.zip", agZip != null, agZip?.Name ?? ag.Message ?? "no release yet");
                 if (agZip != null)
                 {
                     var agDest = Path.Combine(temp, agZip.Name);
                     await Downloader.DownloadAsync(agZip.DownloadUrl, agDest, new SyncProgress<DownloadProgress>(_ => { }), CancellationToken.None);
-                    Info("AlbumGrab download verified", await AppInstaller.VerifyDownloadAsync(agDest, agZip) == null);
+                    Info("KeepHawk download verified", await AppInstaller.VerifyDownloadAsync(agDest, agZip) == null);
                     var agBase = Path.Combine(temp, "apps", "albumgrab-real");
                     var agRec = AppInstaller.InstallExtensionZip(agDest, agBase, ag.Value!.Tag);
-                    Info("AlbumGrab unpacks with manifest.json at the top", AppInstaller.ExtensionPresent(agRec), agRec.InstallFolder ?? "");
+                    Info("KeepHawk unpacks with manifest.json at the top", AppInstaller.ExtensionPresent(agRec), agRec.InstallFolder ?? "");
                 }
             }
-            catch (Exception ex) { Info("AlbumGrab release", false, ex.Message); }
+            catch (Exception ex) { Info("KeepHawk release", false, ex.Message); }
 
             // ---- GitHub: the first Bytehawk app, Guardrail EHS ----
             var (tag, answered) = await GitHubService.GetLatestTagAsync(AppRepo);
@@ -303,7 +303,7 @@ public static class SelfTest
                 Check("Online catalog.json parses", n > 0, $"{n} apps, {cat?.Apps?.Count(a => a.ComingSoon)} coming soon");
                 Info("Guardrail EHS is the first app", cat?.Apps?.FirstOrDefault()?.Repo == AppRepo, cat?.Apps?.FirstOrDefault()?.Name ?? "");
                 Info("No sample entries left", cat?.Apps?.Any(a => a.Sample || (a.Id ?? "").StartsWith("sample-")) == false);
-                Info("Online catalog lists AlbumGrab as a browser extension", cat?.Apps?.Any(a => a.Key == "albumgrab" && a.IsExtension) == true);
+                Info("Online catalog lists KeepHawk as a browser extension", cat?.Apps?.Any(a => a.Key == "albumgrab" && a.Name == "KeepHawk" && a.IsExtension) == true);
             }
             catch (Exception ex) { Check("Online catalog.json parses", false, ex.Message); }
 

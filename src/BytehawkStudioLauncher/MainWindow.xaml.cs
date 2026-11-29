@@ -157,6 +157,16 @@ public partial class MainWindow : Window
             a.Description = d.Description;
             changed = true;
         }
+        // 1.8.9: AlbumGrab is now KeepHawk (same id): refresh the saved copy of the entry.
+        foreach (var a in _localCatalog.Apps.Where(a => a.Key.Equals("albumgrab", StringComparison.OrdinalIgnoreCase) && a.Name == "AlbumGrab"))
+        {
+            var d = defaults.First(x => x.Key == "albumgrab");
+            a.Name = d.Name;
+            a.Description = d.Description;
+            a.AssetPattern = d.AssetPattern;
+            a.Kind = d.Kind;
+            changed = true;
+        }
         for (int i = 0; i < defaults.Count; i++)
         {
             var d = defaults[i];
@@ -188,7 +198,7 @@ public partial class MainWindow : Window
             LarksongClassic(),
             Fleetwatch(),
             RingHawk(),
-            AlbumGrab(),
+            KeepHawk(),
             NoteHawk(),
             PlanHawk(),
             PaperHawk(),
@@ -499,14 +509,15 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/WaveHawk/main/assets/wavehawk-256.png",
     };
 
-    /// <summary>AlbumGrab (1.8.0) — browser extension for Chrome and Edge, on the Browser Extensions page.</summary>
-    private static CatalogEntry AlbumGrab() => new()
+    /// <summary>KeepHawk — browser extension for Chrome and Edge, on the Browser Extensions page (called AlbumGrab until 2.3).
+    /// The id stays "albumgrab" so existing installs keep their folder, which the browser remembers.</summary>
+    private static CatalogEntry KeepHawk() => new()
     {
         Id = "albumgrab",
-        Name = "AlbumGrab",
+        Name = "KeepHawk",
         Description = "Chrome and Edge extension that saves photos and whole albums from Facebook, Instagram, Reddit and other sites, at full size, straight into a folder you choose.",
         Repo = "adamglassner/AlbumGrab",
-        AssetPattern = "AlbumGrab-*.zip",
+        AssetPattern = "KeepHawk-*.zip;AlbumGrab-*.zip",
         Icon = "https://raw.githubusercontent.com/adamglassner/AlbumGrab/main/icons/icon128.png",
         Kind = "extension",
     };
