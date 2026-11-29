@@ -420,8 +420,8 @@ public partial class MainWindow : Window
         Name = "FleetHawk",
         Description = "Look after the computers you and your family rely on — see each PC's status and updates and lend a hand remotely. Early preview.",
         Repo = "adamglassner/Fleetwatch",
-        AssetPattern = "FleetHawk-*-win-x64.zip",
-        Exe = "FleetHawk.exe",
+        AssetPattern = "Fleetwatch-*-win-x64.zip",
+        Exe = "Fleetwatch.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/Fleetwatch/main/assets/fleetwatch-256.png",
     };
 
