@@ -204,8 +204,8 @@ public partial class MainWindow : Window
         }
         // 1.9.0: apps renamed into the Hawk family keep their id and repo but get a new name, program and
         // release files (Guardrail EHS → GuardHawk, Draftly → DraftHawk, Discshelf → DiscHawk, ShoreDrop → PortHawk,
-        // Sumthing → SumHawk, in 1.9.1 Boardwalk → BoardHawk, in 1.9.2 Taskflare → TaskHawk, in 1.9.3 Shutterbox → ShutterHawk). Refresh saved copies of those entries so updates find the new files.
-        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk", "taskflare", "shutterbox" })
+        // Sumthing → SumHawk, in 1.9.1 Boardwalk → BoardHawk, in 1.9.2 Taskflare → TaskHawk, in 1.9.3 Shutterbox → ShutterHawk, in 1.9.5 Sparecopy → SafeHawk). Refresh saved copies of those entries so updates find the new files.
+        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk", "taskflare", "shutterbox", "sparecopy" })
         {
             if (_localCatalog.Apps.FirstOrDefault(a => a.Key == key) is not { } saved ||
                 defaults.FirstOrDefault(x => x.Key == key) is not { } d || saved.Name == d.Name) continue;
@@ -238,7 +238,7 @@ public partial class MainWindow : Window
             BoardHawk(),
             CoinPilot(),
             ShutterHawk(),
-            Sparecopy(),
+            SafeHawk(),
             Castaway(),
             Larksong(),
             LarksongClassic(),
@@ -480,15 +480,17 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/Shutterbox/main/assets/shutterhawk-256.png",
     };
 
-    /// <summary>Sparecopy — family backup, early preview shell (was "Coming soon" before 1.3.7).</summary>
-    private static CatalogEntry Sparecopy() => new()
+    /// <summary>SafeHawk (called Sparecopy until 1.9.5) — family backup, early preview shell (was "Coming soon" before 1.3.7).
+    /// The id and repo keep the old name so installs carry over.</summary>
+    private static CatalogEntry SafeHawk() => new()
     {
         Id = "sparecopy",
-        Name = "Sparecopy",
-        Description = "Backup for your family's PCs to a NAS, server or USB drive, with one dashboard for every device at every house. Early preview: the Overview shows the planned layout and the other sections are coming soon.",
+        Name = "SafeHawk",
+        Description = "Backup for your family's PCs to a NAS, server or USB drive, with one dashboard for every device at every house. Early preview: the Overview shows the planned layout and the other sections are coming soon. (Formerly Sparecopy.)",
         Repo = "adamglassner/sparecopy",
-        AssetPattern = "Sparecopy-*-win-x64.zip;Sparecopy-*-Setup.exe",
-        Exe = "Sparecopy.exe",
+        // Releases before 0.2.0 were named Sparecopy-*
+        AssetPattern = "SafeHawk-*-win-x64.zip;SafeHawk-*-Setup.exe;Sparecopy-*-win-x64.zip;Sparecopy-*-Setup.exe",
+        Exe = "SafeHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/sparecopy/main/assets/sparecopy-256.png",
     };
 
@@ -2097,7 +2099,7 @@ public partial class MainWindow : Window
     /// <summary>Start menu shortcuts left from apps' old names (Guardrail EHS → GuardHawk, Draftly → DraftHawk…) once their program is gone.</summary>
     private static void RemoveRenamedShortcuts()
     {
-        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk", "Taskflare", "Shutterbox" })
+        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk", "Taskflare", "Shutterbox", "Sparecopy" })
         {
             try
             {
