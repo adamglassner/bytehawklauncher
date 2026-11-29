@@ -77,12 +77,28 @@
     },
     {
       "id": "boardwalk",
-      "name": "Boardwalk",
-      "description": "Kanban boards for your projects: as many boards as you like, statuses like New, In progress, On hold and Complete, and cards you drag between them. Quick add, undo, My week, due-date reminders, sub-tasks, blocked-by, repeating cards, screenshots, swimlanes, stats, changelogs from your cards and GitHub issue import. Light or Dark mode. Sync between devices is coming soon.",
+      "name": "BoardHawk",
+      "description": "Kanban boards for your projects: as many boards as you like, statuses like New, In progress, On hold and Complete, and cards you drag between them. Quick add, undo, My week, due-date reminders, sub-tasks, blocked-by, repeating cards, screenshots, swimlanes, stats, changelogs from your cards and GitHub issue import. Light or Dark mode. Optional BoardHawk Server syncs your boards between PCs, end-to-end encrypted. (Formerly Boardwalk.)",
       "repo": "adamglassner/boardwalk",
-      "assetPattern": "Boardwalk-*-win-x64.zip;Boardwalk-*-Setup.exe",
-      "exe": "Boardwalk.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/boardwalk/main/assets/boardwalk-256.png"
+      "assetPattern": "BoardHawk-*-win-x64.zip;BoardHawk-*-Setup.exe;Boardwalk-*-win-x64.zip;Boardwalk-*-Setup.exe",
+      "exe": "BoardHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/boardwalk/main/assets/boardhawk-256.png",
+      "server": {
+        "name": "BoardHawk Server",
+        "description": "Run your own server to keep BoardHawk boards the same on every PC, with an account for each person and a web panel to run it. Boards and attachments are encrypted on each PC before they're sent, so the server can't read them. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        "repo": "adamglassner/boardwalk",
+        "tagPrefix": "server-v",
+        "windowsAsset": "BoardHawkServer-*-Setup.exe",
+        "dockerImage": "ghcr.io/adamglassner/boardhawk-server",
+        "port": 8486,
+        "guideUrl": "https://github.com/adamglassner/boardwalk/blob/main/server/README.md",
+        "windowsUninstallKey": "{9B3E5D71-2C4A-4F68-8E1D-6A7C0B2F9D53}_is1",
+        "windowsDataFolder": "%ProgramData%\\BoardHawk Server",
+        "linuxAsset": "BoardHawkServer-*-linux-{arch}.tar.gz",
+        "linuxInstallDir": "/opt/boardhawk-server",
+        "linuxService": "boardhawk-server",
+        "dockerName": "boardhawk"
+      }
     },
     {
       "id": "coinpilot",
