@@ -204,8 +204,8 @@ public partial class MainWindow : Window
         }
         // 1.9.0: apps renamed into the Hawk family keep their id and repo but get a new name, program and
         // release files (Guardrail EHS → GuardHawk, Draftly → DraftHawk, Discshelf → DiscHawk, ShoreDrop → PortHawk,
-        // Sumthing → SumHawk). Refresh saved copies of those entries so updates find the new files.
-        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing" })
+        // Sumthing → SumHawk, and in 1.9.1 Boardwalk → BoardHawk). Refresh saved copies of those entries so updates find the new files.
+        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk" })
         {
             if (_localCatalog.Apps.FirstOrDefault(a => a.Key == key) is not { } saved ||
                 defaults.FirstOrDefault(x => x.Key == key) is not { } d || saved.Name == d.Name) continue;
@@ -235,7 +235,7 @@ public partial class MainWindow : Window
             DiscHawk(),
             SumHawk(),
             Taskflare(),
-            Boardwalk(),
+            BoardHawk(),
             CoinPilot(),
             Shutterbox(),
             Sparecopy(),
@@ -357,20 +357,41 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/taskflare/main/assets/taskflare-256.png",
     };
 
-    /// <summary>Boardwalk — kanban boards, one per project (added in 1.3.10).</summary>
-    private static CatalogEntry Boardwalk() => new()
+    /// <summary>BoardHawk (called Boardwalk until 1.2.0) — kanban boards, one per project (added in 1.3.10). The id stays "boardwalk" so installs carry over.</summary>
+    private static CatalogEntry BoardHawk() => new()
     {
         Id = "boardwalk",
-        Name = "Boardwalk",
-        Description = BoardwalkDescription,
+        Name = "BoardHawk",
+        Description = BoardHawkDescription,
         Repo = "adamglassner/boardwalk",
-        AssetPattern = "Boardwalk-*-win-x64.zip;Boardwalk-*-Setup.exe",
-        Exe = "Boardwalk.exe",
-        Icon = "https://raw.githubusercontent.com/adamglassner/boardwalk/main/assets/boardwalk-256.png",
+        // Releases before 1.2.0 were named Boardwalk-*
+        AssetPattern = "BoardHawk-*-win-x64.zip;BoardHawk-*-Setup.exe;Boardwalk-*-win-x64.zip;Boardwalk-*-Setup.exe",
+        Exe = "BoardHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/boardwalk/main/assets/boardhawk-256.png",
+        Server = BoardHawkServer(),
     };
 
-    private const string BoardwalkDescription =
-        "Kanban boards for your projects: as many boards as you like, statuses like New, In progress, On hold and Complete, and cards you drag between them. Quick add, undo, My week, due-date reminders, sub-tasks, blocked-by, repeating cards, screenshots, swimlanes, stats, changelogs from your cards and GitHub issue import. Light or Dark mode. Sync between devices is coming soon.";
+    private const string BoardHawkDescription =
+        "Kanban boards for your projects: as many boards as you like, statuses like New, In progress, On hold and Complete, and cards you drag between them. Quick add, undo, My week, due-date reminders, sub-tasks, blocked-by, repeating cards, screenshots, swimlanes, stats, changelogs from your cards and GitHub issue import. Light or Dark mode. Optional BoardHawk Server syncs your boards between PCs, end-to-end encrypted. (Formerly Boardwalk.)";
+
+    /// <summary>BoardHawk Server: self-hosted, end-to-end encrypted sync for BoardHawk boards.</summary>
+    private static ServerDownload BoardHawkServer() => new()
+    {
+        Name = "BoardHawk Server",
+        Description = "Run your own server to keep BoardHawk boards the same on every PC, with an account for each person and a web panel to run it. Boards and attachments are encrypted on each PC before they're sent, so the server can't read them. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        Repo = "adamglassner/boardwalk",
+        TagPrefix = "server-v",
+        WindowsAsset = "BoardHawkServer-*-Setup.exe",
+        DockerImage = "ghcr.io/adamglassner/boardhawk-server",
+        Port = 8486,
+        GuideUrl = "https://github.com/adamglassner/boardwalk/blob/main/server/README.md",
+        WindowsUninstallKey = "{9B3E5D71-2C4A-4F68-8E1D-6A7C0B2F9D53}_is1",
+        WindowsDataFolder = @"%ProgramData%\BoardHawk Server",
+        LinuxAsset = "BoardHawkServer-*-linux-{arch}.tar.gz",
+        LinuxInstallDir = "/opt/boardhawk-server",
+        LinuxService = "boardhawk-server",
+        DockerName = "boardhawk",
+    };
 
     /// <summary>DawnHawk (called Larksong until 1.8.12) — alarm clock (added in 1.3.11). The id stays "larksong" so installs carry over.</summary>
     private static CatalogEntry Larksong() => new()
@@ -2041,7 +2062,7 @@ public partial class MainWindow : Window
     /// <summary>Start menu shortcuts left from apps' old names (Guardrail EHS → GuardHawk, Draftly → DraftHawk…) once their program is gone.</summary>
     private static void RemoveRenamedShortcuts()
     {
-        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic" })
+        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk" })
         {
             try
             {
