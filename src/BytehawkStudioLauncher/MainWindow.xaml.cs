@@ -167,6 +167,19 @@ public partial class MainWindow : Window
             a.Kind = d.Kind;
             changed = true;
         }
+        // 1.8.12: Larksong is now DawnHawk (same ids "larksong" and "larksong-classic"): refresh the saved copies of both entries.
+        foreach (var a in _localCatalog.Apps.Where(a => a.Name is "Larksong" or "Larksong Classic"))
+        {
+            var d = defaults.FirstOrDefault(x => x.Key.Equals(a.Key, StringComparison.OrdinalIgnoreCase));
+            if (d == null) continue;
+            a.Name = d.Name;
+            a.Description = d.Description;
+            a.Repo = d.Repo;
+            a.AssetPattern = d.AssetPattern;
+            a.Exe = d.Exe;
+            a.Icon = d.Icon;
+            changed = true;
+        }
         // 1.8.10: WillowWallet is now LedgerHawk (same id "coinpilot"): refresh the saved copy of the entry and its server.
         foreach (var a in _localCatalog.Apps.Where(a => a.Key.Equals("coinpilot", StringComparison.OrdinalIgnoreCase) && a.Name == "WillowWallet"))
         {
@@ -346,28 +359,28 @@ public partial class MainWindow : Window
     private const string BoardwalkDescription =
         "Kanban boards for your projects: as many boards as you like, statuses like New, In progress, On hold and Complete, and cards you drag between them. Quick add, undo, My week, due-date reminders, sub-tasks, blocked-by, repeating cards, screenshots, swimlanes, stats, changelogs from your cards and GitHub issue import. Light or Dark mode. Sync between devices is coming soon.";
 
-    /// <summary>Larksong — alarm clock (added in 1.3.11). Installed from its portable Windows zip.</summary>
+    /// <summary>DawnHawk (called Larksong until 1.8.12) — alarm clock (added in 1.3.11). The id stays "larksong" so installs carry over.</summary>
     private static CatalogEntry Larksong() => new()
     {
         Id = "larksong",
-        Name = "Larksong",
-        Description = "Alarm clock with your own sounds and gently rising volume, wake to the radio, sleep sounds, bedtime reminders, a stopwatch and timer, world clocks and weather. Styles include Larksong, Dawn, Dusk, Retro, a clock radio with a world radio tuner, and Terminal.",
-        Repo = "adamglassner/larksong",
-        AssetPattern = "Larksong-*-win-x64.zip",
-        Exe = "Larksong.exe",
-        Icon = "https://raw.githubusercontent.com/adamglassner/larksong/main/desktop/icons/larksong.png",
+        Name = "DawnHawk",
+        Description = "Alarm clock with your own sounds and gently rising volume, wake to the radio, sleep sounds, bedtime reminders, a stopwatch and timer, world clocks and weather. Styles include DawnHawk, Dawn, Dusk, Retro, a clock radio with a world radio tuner, and Terminal. (Formerly Larksong.)",
+        Repo = "adamglassner/dawnhawk",
+        AssetPattern = "DawnHawk-*-win-x64.zip",
+        Exe = "DawnHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/dawnhawk/main/desktop/icons/dawnhawk.png",
     };
 
-    /// <summary>Larksong Classic — the alarm clock for Windows 95 to 11 (added in 1.3.11). Installed from its zip.</summary>
+    /// <summary>DawnHawk Classic (called Larksong Classic until 1.8.12) — the alarm clock for Windows 95 to 11. The id stays "larksong-classic".</summary>
     private static CatalogEntry LarksongClassic() => new()
     {
         Id = "larksong-classic",
-        Name = "Larksong Classic",
-        Description = "Larksong for older PCs: one small program that runs on every version from Windows 95 to Windows 11, with alarms, a stopwatch and timer, world clocks and a bedtime reminder. Backups move your alarms between it and Larksong.",
-        Repo = "adamglassner/larksong-classic",
-        AssetPattern = "Larksong-Classic-*.zip",
-        Exe = "Larksong.exe",
-        Icon = "https://raw.githubusercontent.com/adamglassner/larksong-classic/main/assets/larksong-classic-256.png",
+        Name = "DawnHawk Classic",
+        Description = "DawnHawk for older PCs: one small program that runs on every version from Windows 95 to Windows 11, with alarms, a stopwatch and timer, world clocks and a bedtime reminder. Backups move your alarms between it and DawnHawk. (Formerly Larksong Classic.)",
+        Repo = "adamglassner/dawnhawk-classic",
+        AssetPattern = "DawnHawk-Classic-*.zip",
+        Exe = "DawnHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/dawnhawk-classic/main/assets/dawnhawk-classic-256.png",
     };
 
     /// <summary>LedgerHawk (called CoinPilot before 1.4.1, then WillowWallet until 1.8.10) — budgeting app. The id stays "coinpilot" so installs carry over.</summary>

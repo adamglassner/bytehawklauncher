@@ -138,32 +138,32 @@
     },
     {
       "id": "larksong",
-      "name": "Larksong",
-      "description": "Alarm clock with your own sounds and gently rising volume, wake to the radio, sleep sounds, bedtime reminders, a stopwatch and timer, world clocks and weather. Styles include Larksong, Dawn, Dusk, Retro, a clock radio with a world radio tuner, and Terminal.",
-      "repo": "adamglassner/larksong",
-      "assetPattern": "Larksong-*-win-x64.zip",
-      "exe": "Larksong.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/larksong/main/desktop/icons/larksong.png",
+      "name": "DawnHawk",
+      "description": "Alarm clock with your own sounds and gently rising volume, wake to the radio, sleep sounds, bedtime reminders, a stopwatch and timer, world clocks and weather. Styles include DawnHawk, Dawn, Dusk, Retro, a clock radio with a world radio tuner, and Terminal. (Formerly Larksong.)",
+      "repo": "adamglassner/dawnhawk",
+      "assetPattern": "DawnHawk-*-win-x64.zip",
+      "exe": "DawnHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/dawnhawk/main/desktop/icons/dawnhawk.png",
       "macos": {
         "tagPrefix": "macos-v",
-        "assetPattern": "Larksong-*-{arch}.dmg",
-        "app": "Larksong.app"
+        "assetPattern": "DawnHawk-*-{arch}.dmg",
+        "app": "DawnHawk.app"
       },
       "linux": {
         "tagPrefix": "linux-v",
-        "assetPattern": "larksong_*_amd64.deb;larksong-*.x86_64.rpm",
-        "exe": "/opt/larksong/bin/Larksong",
-        "package": "larksong"
+        "assetPattern": "dawnhawk_*_amd64.deb;dawnhawk-*.x86_64.rpm",
+        "exe": "/opt/dawnhawk/bin/DawnHawk",
+        "package": "dawnhawk"
       }
     },
     {
       "id": "larksong-classic",
-      "name": "Larksong Classic",
-      "description": "Larksong for older PCs: one small program that runs on every version from Windows 95 to Windows 11, with alarms, a stopwatch and timer, world clocks and a bedtime reminder. Backups move your alarms between it and Larksong.",
-      "repo": "adamglassner/larksong-classic",
-      "assetPattern": "Larksong-Classic-*.zip",
-      "exe": "Larksong.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/larksong-classic/main/assets/larksong-classic-256.png"
+      "name": "DawnHawk Classic",
+      "description": "DawnHawk for older PCs: one small program that runs on every version from Windows 95 to Windows 11, with alarms, a stopwatch and timer, world clocks and a bedtime reminder. Backups move your alarms between it and DawnHawk. (Formerly Larksong Classic.)",
+      "repo": "adamglassner/dawnhawk-classic",
+      "assetPattern": "DawnHawk-Classic-*.zip",
+      "exe": "DawnHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/dawnhawk-classic/main/assets/dawnhawk-classic-256.png"
     },
     {
       "id": "fleetwatch",

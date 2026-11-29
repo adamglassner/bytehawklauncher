@@ -50,7 +50,7 @@ public static class SelfTest
             Info($"Available on {Platform.Name}: {string.Join(", ", available)}");
             Info($"Coming soon to {Platform.Name}: {string.Join(", ", soon)}");
             Check("DraftHawk shows as Coming soon (no build for this OS)", vms.Any(v => v.Key == "draftly" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("Larksong is available", vms.Any(v => v.Key == "larksong" && !v.IsComingSoon));
+            Check("DawnHawk is available", vms.Any(v => v.Key == "larksong" && !v.IsComingSoon));
             Check("Unreleased apps (WriteHawk) show as Coming soon", vms.Any(v => v.Key == "writehawk" && v.IsComingSoon && v.ComingSoonText == "Coming soon"));
             Check("RingHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "waylo" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("NoteHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "notehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
