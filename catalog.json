@@ -167,11 +167,11 @@
     },
     {
       "id": "fleetwatch",
-      "name": "Fleetwatch",
+      "name": "FleetHawk",
       "description": "Look after the computers you and your family rely on — see each PC's status and updates and lend a hand remotely. Early preview.",
       "repo": "adamglassner/Fleetwatch",
-      "assetPattern": "Fleetwatch-*-win-x64.zip",
-      "exe": "Fleetwatch.exe",
+      "assetPattern": "FleetHawk-*-win-x64.zip",
+      "exe": "FleetHawk.exe",
       "icon": "https://raw.githubusercontent.com/adamglassner/Fleetwatch/main/assets/fleetwatch-256.png"
     },
     {
