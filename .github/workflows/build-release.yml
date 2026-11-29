@@ -139,13 +139,13 @@ jobs:
           if (-not (Test-Path (Join-Path $data 'catalog.json'))) { throw 'catalog.json was not created' }
           $summary >> $env:GITHUB_STEP_SUMMARY
 
-      - name: Bytehawk Servers — install the real WillowWallet and Guardrail servers, screenshots, uninstall through the launcher
+      - name: Bytehawk Servers — install the real LedgerHawk and Guardrail servers, screenshots, uninstall through the launcher
         shell: pwsh
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           $data = Join-Path $env:APPDATA 'BytehawkStudio\Launcher'
-          $env:BH_TEST_SERVER = 'WillowWallet Server'
+          $env:BH_TEST_SERVER = 'LedgerHawk Server'
           function Shots($theme, $uninstall) {
             @{ theme = $theme; checkUpdatesOnStartup = $false; remoteCatalogUrl = '' } | ConvertTo-Json | Set-Content (Join-Path $data 'settings.json')
             $env:BH_TEST_SERVER_UNINSTALL = $uninstall

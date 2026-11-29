@@ -147,7 +147,7 @@ public partial class MainWindow : Window
         // 1.1.1: the "Padcraft (coming soon)" placeholder became Draftly (a different id), so drop it.
         changed |= _localCatalog.Apps.RemoveAll(a => a.ComingSoon && a.Key.Equals("padcraft", StringComparison.OrdinalIgnoreCase)) > 0;
         if (_localCatalog.RemovedDefaults.RemoveAll(k => k.Equals("padcraft", StringComparison.OrdinalIgnoreCase)) > 0) changed = true;
-        // 1.5.0 / 1.7.0: apps that gained a server (WillowWallet Server, Guardrail Server) get it on the Bytehawk Servers page.
+        // 1.5.0 / 1.7.0: apps that gained a server (LedgerHawk Server, Guardrail Server) get it on the Bytehawk Servers page.
         foreach (var a in _localCatalog.Apps.Where(a => a.Server == null || a.Server.WindowsUninstallKey == null))
         {
             var d = defaults.FirstOrDefault(x => x.Server != null && x.Key.Equals(a.Key, StringComparison.OrdinalIgnoreCase));
@@ -165,6 +165,17 @@ public partial class MainWindow : Window
             a.Description = d.Description;
             a.AssetPattern = d.AssetPattern;
             a.Kind = d.Kind;
+            changed = true;
+        }
+        // 1.8.10: WillowWallet is now LedgerHawk (same id "coinpilot"): refresh the saved copy of the entry and its server.
+        foreach (var a in _localCatalog.Apps.Where(a => a.Key.Equals("coinpilot", StringComparison.OrdinalIgnoreCase) && a.Name == "WillowWallet"))
+        {
+            var d = defaults.First(x => x.Key == "coinpilot");
+            a.Name = d.Name;
+            a.Description = d.Description;
+            a.AssetPattern = d.AssetPattern;
+            a.Exe = d.Exe;
+            a.Server = d.Server;
             changed = true;
         }
         for (int i = 0; i < defaults.Count; i++)
@@ -349,27 +360,27 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/larksong-classic/main/assets/larksong-classic-256.png",
     };
 
-    /// <summary>WillowWallet (called CoinPilot before 1.4.1) — budgeting app. The id stays "coinpilot" so installs carry over.</summary>
+    /// <summary>LedgerHawk (called CoinPilot before 1.4.1, then WillowWallet until 1.8.10) — budgeting app. The id stays "coinpilot" so installs carry over.</summary>
     private static CatalogEntry CoinPilot() => new()
     {
         Id = "coinpilot",
-        Name = "WillowWallet",
-        Description = "Budgeting app: budgets, transactions with bank statement import, accounts and net worth, debt payoff plans, bills with reminders, savings goals, reports and a safe place for tax documents. Optional PIN/password encryption, and optional end-to-end encrypted sync with the Android app through your own WillowWallet Server. (Formerly CoinPilot.)",
+        Name = "LedgerHawk",
+        Description = "Budgeting app: budgets, transactions with bank statement import, accounts and net worth, debt payoff plans, bills with reminders, savings goals, reports and a safe place for tax documents. Optional PIN/password encryption, and optional end-to-end encrypted sync with the Android app through your own LedgerHawk Server. (Formerly WillowWallet and CoinPilot.)",
         Repo = "adamglassner/coinpilot",
-        AssetPattern = "WillowWallet-*-win-x64.zip;WillowWallet-*-Setup.exe",
-        Exe = "WillowWallet.exe",
+        AssetPattern = "LedgerHawk-*-win-x64.zip;LedgerHawk-*-Setup.exe",
+        Exe = "LedgerHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/coinpilot/main/assets/coinpilot-256.png",
-        Server = WillowWalletServer(),
+        Server = LedgerHawkServer(),
     };
 
-    /// <summary>WillowWallet Server (1.5.0): self-hosted, end-to-end encrypted sync for the Windows and Android apps.</summary>
-    private static ServerDownload WillowWalletServer() => new()
+    /// <summary>LedgerHawk Server (WillowWallet Server before 1.8.10; added in 1.5.0): self-hosted, end-to-end encrypted sync for the Windows and Android apps.</summary>
+    private static ServerDownload LedgerHawkServer() => new()
     {
-        Name = "WillowWallet Server",
-        Description = "Run your own server to sync WillowWallet between your PC and phone, with accounts for everyone in your household. Your data is encrypted on each device before it's sent, so the server can't read it. Manage it from its web panel.",
+        Name = "LedgerHawk Server",
+        Description = "Run your own server to sync LedgerHawk between your PC and phone, with accounts for everyone in your household. Your data is encrypted on each device before it's sent, so the server can't read it. Manage it from its web panel.",
         Repo = "adamglassner/coinpilot",
         TagPrefix = "server-v",
-        WindowsAsset = "WillowWalletServer-*-Setup.exe",
+        WindowsAsset = "LedgerHawkServer-*-Setup.exe",
         DockerImage = "ghcr.io/adamglassner/willowwallet-server",
         Port = 8484,
         GuideUrl = "https://github.com/adamglassner/coinpilot/blob/main/server/README.md",
@@ -955,7 +966,7 @@ public partial class MainWindow : Window
             NavServers.IsChecked = true;
             await Task.Delay(3000);
             SaveVisual(this, Path.Combine(folder, $"servers-page-{theme}.png"));
-            // BH_TEST_SERVER picks which server's dialog to show (e.g. "WillowWallet Server"); otherwise the first one.
+            // BH_TEST_SERVER picks which server's dialog to show (e.g. "LedgerHawk Server"); otherwise the first one.
             string? only = Environment.GetEnvironmentVariable("BH_TEST_SERVER");
             bool Pick(CatalogEntry e) => e.Server != null && (string.IsNullOrEmpty(only) || e.Server.Name == only);
             var entry = _servers.Select(s => s.App.Entry).FirstOrDefault(Pick) ?? SampleCatalog().Apps.FirstOrDefault(Pick);
@@ -1014,7 +1025,7 @@ public partial class MainWindow : Window
     // Bytehawk Servers
     // =====================================================================
 
-    /// <summary>One card per server that goes with a Bytehawk app (e.g. WillowWallet Server).</summary>
+    /// <summary>One card per server that goes with a Bytehawk app (e.g. LedgerHawk Server).</summary>
     private void RebuildServerCards()
     {
         var apps = _apps.Where(a => a.HasServer).ToList();
@@ -2166,6 +2177,16 @@ public partial class MainWindow : Window
     private bool NoteSelfUpdates()
     {
         bool changed = false;
+        // An app renamed by its own update (WillowWallet.exe → LedgerHawk.exe): follow the program to its new name
+        foreach (var e in _localCatalog.Apps)
+        {
+            if (e.IsExtension || string.IsNullOrEmpty(e.Exe) || !_installed.TryGetValue(e.Key, out var i)) continue;
+            if (i.LaunchPath is { } lp && File.Exists(lp)) continue;
+            var folder = i.InstallFolder ?? (i.LaunchPath is { } p ? Path.GetDirectoryName(p) : null);
+            if (folder == null) continue;
+            var renamed = Path.Combine(folder, e.Exe);
+            if (File.Exists(renamed)) { i.LaunchPath = renamed; changed = true; }
+        }
         foreach (var inst in _installed.Values)
         {
             try

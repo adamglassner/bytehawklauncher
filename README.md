@@ -5,7 +5,7 @@ A Windows 10/11 launcher and downloader for Bytehawk Studio software, with room 
 | Section | What it does |
 |---|---|
 | **Bytehawk Apps** | Software released by Bytehawk Studio. Downloads the latest release from GitHub Releases, installs it silently, keeps it up to date automatically, launches and uninstalls it. The first app is **Guardrail EHS** ([adamglassner/guardrailehs](https://github.com/adamglassner/guardrailehs)). |
-| **Bytehawk Servers** | Servers you run yourself for Bytehawk apps: **Guardrail Server** (team sync for Guardrail EHS, from one PC up to a cluster; since 1.7.0) and **WillowWallet Server** (sync for WillowWallet on your PC and phone). Install it on this PC as a Windows service, open its web panel, update and uninstall it (keeping or deleting its data), or copy the Docker command and get the Linux builds. |
+| **Bytehawk Servers** | Servers you run yourself for Bytehawk apps: **Guardrail Server** (team sync for Guardrail EHS, from one PC up to a cluster; since 1.7.0) and **LedgerHawk Server** (sync for WillowWallet on your PC and phone). Install it on this PC as a Windows service, open its web panel, update and uninstall it (keeping or deleting its data), or copy the Docker command and get the Linux builds. |
 | **Browser Extensions** | Bytehawk Studio extensions for Google Chrome and Microsoft Edge, starting with **KeepHawk** (formerly AlbumGrab, [adamglassner/AlbumGrab](https://github.com/adamglassner/AlbumGrab)), which saves photos and albums from Facebook, Instagram, Reddit and other sites. **Download** unpacks it into a folder that keeps the same path, and **Add to browser** opens Chrome's or Edge's Extensions page with the folder copied, plus the steps for *Load unpacked*. Updates are installed into the same folder automatically, so the browser picks them up. |
 | **My Software** | Any program on your PC (.exe, .msi or .lnk shortcut) or any **Microsoft Store app** (**Add Store app** lists what's installed), even if it has nothing to do with Bytehawk Studio. Each entry has an optional description, version (filled in automatically, editable) and category. Works fully offline. |
 | **Web Apps** | Bookmarks that open in your default browser, with an optional description and category. Each card shows the site's own icon (downloaded once and cached in `cache\icons\`; use the refresh button on the card to fetch it again). Nothing is downloaded or installed. |
@@ -131,11 +131,11 @@ An entry can have a `server` that goes with the app. Servers get their own **Byt
 
 ```json
 "server": {
-  "name": "WillowWallet Server",
-  "description": "Run your own server to sync WillowWallet between your PC and phone…",
+  "name": "LedgerHawk Server",
+  "description": "Run your own server to sync LedgerHawk between your PC and phone…",
   "repo": "adamglassner/coinpilot",
   "tagPrefix": "server-v",
-  "windowsAsset": "WillowWalletServer-*-Setup.exe",
+  "windowsAsset": "LedgerHawkServer-*-Setup.exe",
   "dockerImage": "ghcr.io/adamglassner/willowwallet-server",
   "port": 8484,
   "guideUrl": "https://github.com/adamglassner/coinpilot/blob/main/server/README.md",
