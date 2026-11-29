@@ -204,8 +204,8 @@ public partial class MainWindow : Window
         }
         // 1.9.0: apps renamed into the Hawk family keep their id and repo but get a new name, program and
         // release files (Guardrail EHS → GuardHawk, Draftly → DraftHawk, Discshelf → DiscHawk, ShoreDrop → PortHawk,
-        // Sumthing → SumHawk, and in 1.9.1 Boardwalk → BoardHawk). Refresh saved copies of those entries so updates find the new files.
-        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk" })
+        // Sumthing → SumHawk, in 1.9.1 Boardwalk → BoardHawk, in 1.9.2 Taskflare → TaskHawk). Refresh saved copies of those entries so updates find the new files.
+        foreach (var key in new[] { "guardrail-ehs", "draftly", "discshelf", "shoredrop", "sumthing", "boardwalk", "taskflare" })
         {
             if (_localCatalog.Apps.FirstOrDefault(a => a.Key == key) is not { } saved ||
                 defaults.FirstOrDefault(x => x.Key == key) is not { } d || saved.Name == d.Name) continue;
@@ -234,7 +234,7 @@ public partial class MainWindow : Window
             PortHawk(),
             DiscHawk(),
             SumHawk(),
-            Taskflare(),
+            TaskHawk(),
             BoardHawk(),
             CoinPilot(),
             Shutterbox(),
@@ -345,16 +345,37 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/sumthing/main/assets/sumhawk-256.png",
     };
 
-    /// <summary>Taskflare — to-do list with a Muse AI connector (added in 1.3.3).</summary>
-    private static CatalogEntry Taskflare() => new()
+    /// <summary>TaskHawk (called Taskflare until 1.2.0) — to-do list with AI assistant connectors (added in 1.3.3). The id stays "taskflare" so installs carry over.</summary>
+    private static CatalogEntry TaskHawk() => new()
     {
         Id = "taskflare",
-        Name = "Taskflare",
-        Description = "Free to-do list in the style of Microsoft To Do and Todoist: My Day, Important, Planned, lists, quick add that understands dates, reminders and Light or Dark mode. Claude, ChatGPT, Gemini, Grok, Muse and Siri can add tasks for you.",
+        Name = "TaskHawk",
+        Description = "Free to-do list in the style of Microsoft To Do and Todoist: My Day, Important, Planned, lists, quick add that understands dates, reminders and Light or Dark mode. Claude, ChatGPT, Gemini, Grok, Muse and Siri can add tasks for you. Optional TaskHawk Server syncs your tasks between PCs, end-to-end encrypted. (Formerly Taskflare.)",
         Repo = "adamglassner/taskflare",
-        AssetPattern = "Taskflare-*-win-x64.zip;Taskflare-*-Setup.exe",
-        Exe = "Taskflare.exe",
-        Icon = "https://raw.githubusercontent.com/adamglassner/taskflare/main/assets/taskflare-256.png",
+        // Releases before 1.2.0 were named Taskflare-*
+        AssetPattern = "TaskHawk-*-win-x64.zip;TaskHawk-*-Setup.exe;Taskflare-*-win-x64.zip;Taskflare-*-Setup.exe",
+        Exe = "TaskHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/taskflare/main/assets/taskhawk-256.png",
+        Server = TaskHawkServer(),
+    };
+
+    /// <summary>TaskHawk Server: self-hosted, end-to-end encrypted sync for TaskHawk tasks.</summary>
+    private static ServerDownload TaskHawkServer() => new()
+    {
+        Name = "TaskHawk Server",
+        Description = "Run your own server to keep TaskHawk tasks and lists the same on every PC, with an account for each person and a web panel to run it. Tasks are encrypted on each PC before they're sent, so the server can't read them. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        Repo = "adamglassner/taskflare",
+        TagPrefix = "server-v",
+        WindowsAsset = "TaskHawkServer-*-Setup.exe",
+        DockerImage = "ghcr.io/adamglassner/taskhawk-server",
+        Port = 8585,
+        GuideUrl = "https://github.com/adamglassner/taskflare/blob/main/server/README.md",
+        WindowsUninstallKey = "{5C766B90-DBA7-4777-BA40-FB15C862B89C}_is1",
+        WindowsDataFolder = @"%ProgramData%\TaskHawk Server",
+        LinuxAsset = "TaskHawkServer-*-linux-{arch}.tar.gz",
+        LinuxInstallDir = "/opt/taskhawk-server",
+        LinuxService = "taskhawk-server",
+        DockerName = "taskhawk",
     };
 
     /// <summary>BoardHawk (called Boardwalk until 1.2.0) — kanban boards, one per project (added in 1.3.10). The id stays "boardwalk" so installs carry over.</summary>
@@ -2062,7 +2083,7 @@ public partial class MainWindow : Window
     /// <summary>Start menu shortcuts left from apps' old names (Guardrail EHS → GuardHawk, Draftly → DraftHawk…) once their program is gone.</summary>
     private static void RemoveRenamedShortcuts()
     {
-        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk" })
+        foreach (var old in new[] { "Guardrail EHS", "Draftly", "Discshelf", "ShoreDrop", "Sumthing", "WillowWallet", "Fleetwatch", "Castaway", "Larksong", "Larksong Classic", "Boardwalk", "Taskflare" })
         {
             try
             {

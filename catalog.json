@@ -68,12 +68,28 @@
     },
     {
       "id": "taskflare",
-      "name": "Taskflare",
-      "description": "Free to-do list in the style of Microsoft To Do and Todoist: My Day, Important, Planned, lists, quick add that understands dates, reminders and Light or Dark mode. Claude, ChatGPT, Gemini, Grok, Muse and Siri can add tasks for you.",
+      "name": "TaskHawk",
+      "description": "Free to-do list in the style of Microsoft To Do and Todoist: My Day, Important, Planned, lists, quick add that understands dates, reminders and Light or Dark mode. Claude, ChatGPT, Gemini, Grok, Muse and Siri can add tasks for you. Optional TaskHawk Server syncs your tasks between PCs, end-to-end encrypted. (Formerly Taskflare.)",
       "repo": "adamglassner/taskflare",
-      "assetPattern": "Taskflare-*-win-x64.zip;Taskflare-*-Setup.exe",
-      "exe": "Taskflare.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/taskflare/main/assets/taskflare-256.png"
+      "assetPattern": "TaskHawk-*-win-x64.zip;TaskHawk-*-Setup.exe;Taskflare-*-win-x64.zip;Taskflare-*-Setup.exe",
+      "exe": "TaskHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/taskflare/main/assets/taskhawk-256.png",
+      "server": {
+        "name": "TaskHawk Server",
+        "description": "Run your own server to keep TaskHawk tasks and lists the same on every PC, with an account for each person and a web panel to run it. Tasks are encrypted on each PC before they're sent, so the server can't read them. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        "repo": "adamglassner/taskflare",
+        "tagPrefix": "server-v",
+        "windowsAsset": "TaskHawkServer-*-Setup.exe",
+        "dockerImage": "ghcr.io/adamglassner/taskhawk-server",
+        "port": 8585,
+        "guideUrl": "https://github.com/adamglassner/taskflare/blob/main/server/README.md",
+        "windowsUninstallKey": "{5C766B90-DBA7-4777-BA40-FB15C862B89C}_is1",
+        "windowsDataFolder": "%ProgramData%\\TaskHawk Server",
+        "linuxAsset": "TaskHawkServer-*-linux-{arch}.tar.gz",
+        "linuxInstallDir": "/opt/taskhawk-server",
+        "linuxService": "taskhawk-server",
+        "dockerName": "taskhawk"
+      }
     },
     {
       "id": "boardwalk",
