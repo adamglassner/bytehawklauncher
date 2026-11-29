@@ -111,6 +111,24 @@ public static class SelfTest
             }
             catch (Exception ex) { Info("KeepHawk release", false, ex.Message); }
 
+            // ---- the real SnipHawk release: must pick the Chrome/Edge zip, never the Firefox one ----
+            try
+            {
+                var sh = await GitHubService.GetLatestReleaseAsync("adamglassner/SnipHawk", null);
+                var shZip = sh.Value is { NoRelease: false } shr ? GitHubService.MatchAsset(shr.Assets, "SnipHawk-*.zip;!*-firefox.zip") : null;
+                Info("SnipHawk release has the Chrome/Edge SnipHawk-*.zip", shZip != null && !shZip.Name.Contains("firefox", StringComparison.OrdinalIgnoreCase), shZip?.Name ?? sh.Message ?? "no release yet");
+                if (shZip != null)
+                {
+                    var shDest = Path.Combine(temp, shZip.Name);
+                    await Downloader.DownloadAsync(shZip.DownloadUrl, shDest, new SyncProgress<DownloadProgress>(_ => { }), CancellationToken.None);
+                    Info("SnipHawk download verified", await AppInstaller.VerifyDownloadAsync(shDest, shZip) == null);
+                    var shBase = Path.Combine(temp, "apps", "sniphawk-real");
+                    var shRec = AppInstaller.InstallExtensionZip(shDest, shBase, sh.Value!.Tag);
+                    Info("SnipHawk unpacks with manifest.json at the top", AppInstaller.ExtensionPresent(shRec), shRec.InstallFolder ?? "");
+                }
+            }
+            catch (Exception ex) { Info("SnipHawk release", false, ex.Message); }
+
             // ---- GitHub: the first Bytehawk app, GuardHawk ----
             var (tag, answered) = await GitHubService.GetLatestTagAsync(AppRepo);
             Check("Latest tag from github.com (no API)", answered && !string.IsNullOrEmpty(tag), tag ?? "no answer");
@@ -304,6 +322,7 @@ public static class SelfTest
                 Info("GuardHawk is the first app", cat?.Apps?.FirstOrDefault()?.Repo == AppRepo, cat?.Apps?.FirstOrDefault()?.Name ?? "");
                 Info("No sample entries left", cat?.Apps?.Any(a => a.Sample || (a.Id ?? "").StartsWith("sample-")) == false);
                 Info("Online catalog lists KeepHawk as a browser extension", cat?.Apps?.Any(a => a.Key == "albumgrab" && a.Name == "KeepHawk" && a.IsExtension) == true);
+                Info("Online catalog lists SnipHawk as a browser extension", cat?.Apps?.Any(a => a.Key == "sniphawk" && a.Name == "SnipHawk" && a.IsExtension) == true);
             }
             catch (Exception ex) { Check("Online catalog.json parses", false, ex.Message); }
 

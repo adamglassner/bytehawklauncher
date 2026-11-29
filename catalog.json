@@ -373,6 +373,15 @@
       "assetPattern": "KeepHawk-*.zip;AlbumGrab-*.zip",
       "icon": "https://raw.githubusercontent.com/adamglassner/AlbumGrab/main/icons/icon128.png",
       "kind": "extension"
+    },
+    {
+      "id": "sniphawk",
+      "name": "SnipHawk",
+      "description": "Text expander for Chrome and Edge: type a short abbreviation, press Shift+Space and get the full text. Placeholders, dates and times, clipboard, math, auto-closing brackets, folders, backup and browser sync. Also available for Firefox.",
+      "repo": "adamglassner/SnipHawk",
+      "assetPattern": "SnipHawk-*.zip;!*-firefox.zip",
+      "icon": "https://raw.githubusercontent.com/adamglassner/SnipHawk/main/extension/icons/icon128.png",
+      "kind": "extension"
     }
   ]
 }

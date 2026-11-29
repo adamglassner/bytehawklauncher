@@ -245,6 +245,7 @@ public partial class MainWindow : Window
             Fleetwatch(),
             RingHawk(),
             KeepHawk(),
+            SnipHawk(),
             NoteHawk(),
             PlanHawk(),
             PaperHawk(),
@@ -610,6 +611,18 @@ public partial class MainWindow : Window
         Repo = "adamglassner/AlbumGrab",
         AssetPattern = "KeepHawk-*.zip;AlbumGrab-*.zip",
         Icon = "https://raw.githubusercontent.com/adamglassner/AlbumGrab/main/icons/icon128.png",
+        Kind = "extension",
+    };
+
+    /// <summary>SnipHawk — text expander extension for Chrome and Edge (also built for Firefox), on the Browser Extensions page (since 1.9.4).</summary>
+    private static CatalogEntry SnipHawk() => new()
+    {
+        Id = "sniphawk",
+        Name = "SnipHawk",
+        Description = "Text expander for Chrome and Edge: type a short abbreviation, press Shift+Space and get the full text. Placeholders, dates and times, clipboard, math, auto-closing brackets, folders, backup and browser sync. Also available for Firefox.",
+        Repo = "adamglassner/SnipHawk",
+        AssetPattern = "SnipHawk-*.zip;!*-firefox.zip",
+        Icon = "https://raw.githubusercontent.com/adamglassner/SnipHawk/main/extension/icons/icon128.png",
         Kind = "extension",
     };
 
