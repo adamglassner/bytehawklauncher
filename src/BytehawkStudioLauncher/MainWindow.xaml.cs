@@ -178,6 +178,16 @@ public partial class MainWindow : Window
             a.Server = d.Server;
             changed = true;
         }
+        // 1.8.11: Castaway is now CastHawk (same id "castaway"): refresh the saved copy of the entry.
+        foreach (var a in _localCatalog.Apps.Where(a => a.Key.Equals("castaway", StringComparison.OrdinalIgnoreCase) && a.Name == "Castaway"))
+        {
+            var d = defaults.First(x => x.Key == "castaway");
+            a.Name = d.Name;
+            a.Description = d.Description;
+            a.AssetPattern = d.AssetPattern;
+            a.Exe = d.Exe;
+            changed = true;
+        }
         for (int i = 0; i < defaults.Count; i++)
         {
             var d = defaults[i];
@@ -412,15 +422,16 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/sparecopy/main/assets/sparecopy-256.png",
     };
 
-    /// <summary>Castaway — media player, early preview shell (was "Coming soon" before 1.3.8).</summary>
+    /// <summary>CastHawk (called Castaway until 1.8.11; "Coming soon" before 1.3.8) — media player, early preview shell.
+    /// The id and repo keep the old name so installs carry over.</summary>
     private static CatalogEntry Castaway() => new()
     {
         Id = "castaway",
-        Name = "Castaway",
-        Description = "Media player for your own movies and shows in the style of Plex: libraries for Movies, TV Shows, Kids & Family, Documentaries, Stand-Up and Anime, in light or dark. Early preview: the Castaway server that holds and streams your media, and playback, are coming soon.",
+        Name = "CastHawk",
+        Description = "Media player for your own movies and shows in the style of Plex: libraries for Movies, TV Shows, Kids & Family, Documentaries, Stand-Up and Anime, in light or dark. Early preview: the CastHawk server that holds and streams your media, and playback, are coming soon. (Formerly Castaway.)",
         Repo = "adamglassner/Castaway",
-        AssetPattern = "Castaway-*-win-x64.zip;Castaway-*-Setup.exe",
-        Exe = "Castaway.exe",
+        AssetPattern = "CastHawk-*-win-x64.zip;CastHawk-*-Setup.exe",
+        Exe = "CastHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/Castaway/main/assets/castaway-256.png",
     };
 

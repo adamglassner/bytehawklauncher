@@ -129,11 +129,11 @@
     },
     {
       "id": "castaway",
-      "name": "Castaway",
-      "description": "Media player for your own movies and shows in the style of Plex: libraries for Movies, TV Shows, Kids & Family, Documentaries, Stand-Up and Anime, in light or dark. Early preview: the Castaway server that holds and streams your media, and playback, are coming soon.",
+      "name": "CastHawk",
+      "description": "Media player for your own movies and shows in the style of Plex: libraries for Movies, TV Shows, Kids & Family, Documentaries, Stand-Up and Anime, in light or dark. Early preview: the CastHawk server that holds and streams your media, and playback, are coming soon. (Formerly Castaway.)",
       "repo": "adamglassner/Castaway",
-      "assetPattern": "Castaway-*-win-x64.zip;Castaway-*-Setup.exe",
-      "exe": "Castaway.exe",
+      "assetPattern": "CastHawk-*-win-x64.zip;CastHawk-*-Setup.exe",
+      "exe": "CastHawk.exe",
       "icon": "https://raw.githubusercontent.com/adamglassner/Castaway/main/assets/castaway-256.png"
     },
     {
