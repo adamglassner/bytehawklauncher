@@ -259,8 +259,8 @@ public partial class MainWindow : Window
             PageHawk(),
             PrintHawk(),
             PixelHawk(),
+            VectorHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("vectorhawk", "VectorHawk", "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite."),
             ComingSoon("cliphawk", "ClipHawk", "Video editor with a multi-track timeline, titles, transitions and color tools. Part of the Bytehawk creative suite."),
             ComingSoon("flowhawk", "FlowHawk", "Motion graphics and visual effects for video. Part of the Bytehawk creative suite."),
             ComingSoon("lenshawk", "LensHawk", "Photo library and RAW photo editor for organizing and developing your pictures. Part of the Bytehawk creative suite."),
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>VectorHawk (1.9.13): vector graphics editor like Illustrator and Inkscape (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry VectorHawk() => new()
+    {
+        Id = "vectorhawk",
+        Name = "VectorHawk",
+        Description = "Vector graphics editor like Adobe Illustrator and Inkscape: paths and the pen tool, shapes and Pathfinder, type, swatches and gradients, layers, effects, symbols and artboards, with SVG, PDF and PNG export. Early preview: open sample documents in an Illustrator-style Editor to select and move objects, see anchor points, recolor with swatches and the Eyedropper, show, hide and lock layers and switch to Outline view; drawing new paths and opening your own files are coming soon.",
+        Repo = "adamglassner/VectorHawk",
+        AssetPattern = "VectorHawk-*-win-x64.zip;VectorHawk-*-Setup.exe",
+        Exe = "VectorHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/VectorHawk/main/assets/vectorhawk-256.png",
     };
 
     /// <summary>PixelHawk (1.9.12): photo editor like Photoshop and GIMP (early preview shell; was "Coming soon" before).</summary>

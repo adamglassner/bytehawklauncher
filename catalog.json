@@ -299,10 +299,11 @@
     {
       "id": "vectorhawk",
       "name": "VectorHawk",
-      "description": "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Vector graphics editor like Adobe Illustrator and Inkscape: paths and the pen tool, shapes and Pathfinder, type, swatches and gradients, layers, effects, symbols and artboards, with SVG, PDF and PNG export. Early preview: open sample documents in an Illustrator-style Editor to select and move objects, see anchor points, recolor with swatches and the Eyedropper, show, hide and lock layers and switch to Outline view; drawing new paths and opening your own files are coming soon.",
+      "repo": "adamglassner/VectorHawk",
+      "assetPattern": "VectorHawk-*-win-x64.zip;VectorHawk-*-Setup.exe",
+      "exe": "VectorHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/VectorHawk/main/assets/vectorhawk-256.png"
     },
     {
       "id": "pagehawk",
