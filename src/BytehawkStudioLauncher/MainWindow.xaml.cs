@@ -257,8 +257,8 @@ public partial class MainWindow : Window
             GridHawk(),
             InboxHawk(),
             PageHawk(),
+            PrintHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("printhawk", "PrintHawk", "Gets documents, layouts and PDFs ready for printing: an accurate print preview, page setup, booklets, posters and several pages per sheet, labels and envelopes, batch printing, and print-shop PDFs with bleed and crop marks. Part of the Bytehawk office suite."),
             ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
             ComingSoon("vectorhawk", "VectorHawk", "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite."),
             ComingSoon("cliphawk", "ClipHawk", "Video editor with a multi-track timeline, titles, transitions and color tools. Part of the Bytehawk creative suite."),
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>PrintHawk (1.9.11): gets documents, layouts and PDFs ready for printing (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry PrintHawk() => new()
+    {
+        Id = "printhawk",
+        Name = "PrintHawk",
+        Description = "Gets documents, layouts and PDFs ready for printing: an accurate print preview, page setup and scaling, fixes for layout problems, booklets, posters and several pages per sheet, labels and envelopes, batch printing, and print-shop PDFs with bleed and crop marks. Early preview shell: every section is laid out and marked coming soon.",
+        Repo = "adamglassner/PrintHawk",
+        AssetPattern = "PrintHawk-*-win-x64.zip;PrintHawk-*-Setup.exe",
+        Exe = "PrintHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/PrintHawk/main/assets/printhawk-256.png",
     };
 
     /// <summary>PageHawk (1.9.10): page layout and desktop publishing, Microsoft Publisher and Adobe InDesign in one app (early preview shell; was "Coming soon" before).</summary>

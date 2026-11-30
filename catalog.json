@@ -272,10 +272,11 @@
     {
       "id": "printhawk",
       "name": "PrintHawk",
-      "description": "Gets documents, layouts and PDFs ready for printing: an accurate print preview, page setup, booklets, posters and several pages per sheet, labels and envelopes, batch printing, and print-shop PDFs with bleed and crop marks. Part of the Bytehawk office suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Gets documents, layouts and PDFs ready for printing: an accurate print preview, page setup and scaling, fixes for layout problems, booklets, posters and several pages per sheet, labels and envelopes, batch printing, and print-shop PDFs with bleed and crop marks. Early preview shell: every section is laid out and marked coming soon.",
+      "repo": "adamglassner/PrintHawk",
+      "assetPattern": "PrintHawk-*-win-x64.zip;PrintHawk-*-Setup.exe",
+      "exe": "PrintHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/PrintHawk/main/assets/printhawk-256.png"
     },
     {
       "id": "planhawk",
