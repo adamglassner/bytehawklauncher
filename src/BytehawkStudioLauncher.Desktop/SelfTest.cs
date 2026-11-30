@@ -59,6 +59,7 @@ public static class SelfTest
             Check("DataHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "datahawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("GridHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "gridhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("InboxHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "inboxhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
+            Check("PageHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "pagehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("CraftHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "crafthawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("WriteHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "writehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("WaveHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "wavehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));

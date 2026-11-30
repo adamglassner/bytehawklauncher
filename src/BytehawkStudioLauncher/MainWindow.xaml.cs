@@ -256,11 +256,11 @@ public partial class MainWindow : Window
             SlideHawk(),
             GridHawk(),
             InboxHawk(),
+            PageHawk(),
             // Coming soon: the Bytehawk office & creative suite
             ComingSoon("printhawk", "PrintHawk", "Gets documents, layouts and PDFs ready for printing: an accurate print preview, page setup, booklets, posters and several pages per sheet, labels and envelopes, batch printing, and print-shop PDFs with bleed and crop marks. Part of the Bytehawk office suite."),
             ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
             ComingSoon("vectorhawk", "VectorHawk", "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite."),
-            ComingSoon("pagehawk", "PageHawk", "Page layout app for books, magazines and print documents. Part of the Bytehawk creative suite."),
             ComingSoon("cliphawk", "ClipHawk", "Video editor with a multi-track timeline, titles, transitions and color tools. Part of the Bytehawk creative suite."),
             ComingSoon("flowhawk", "FlowHawk", "Motion graphics and visual effects for video. Part of the Bytehawk creative suite."),
             ComingSoon("lenshawk", "LensHawk", "Photo library and RAW photo editor for organizing and developing your pictures. Part of the Bytehawk creative suite."),
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>PageHawk (1.9.10): page layout and desktop publishing, Microsoft Publisher and Adobe InDesign in one app (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry PageHawk() => new()
+    {
+        Id = "pagehawk",
+        Name = "PageHawk",
+        Description = "Page layout and desktop publishing app that combines Microsoft Publisher and Adobe InDesign: templates for flyers, newsletters, brochures, cards and calendars, plus parent pages, threaded text, paragraph and character styles, CMYK and spot colors, books, preflight and print-ready PDFs. Early preview shell: every section is laid out and marked coming soon.",
+        Repo = "adamglassner/PageHawk",
+        AssetPattern = "PageHawk-*-win-x64.zip;PageHawk-*-Setup.exe",
+        Exe = "PageHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/PageHawk/main/assets/pagehawk-256.png",
     };
 
     /// <summary>GridHawk (1.9.8): Microsoft Excel replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>

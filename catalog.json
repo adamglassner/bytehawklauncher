@@ -305,10 +305,11 @@
     {
       "id": "pagehawk",
       "name": "PageHawk",
-      "description": "Page layout app for books, magazines and print documents. Part of the Bytehawk creative suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Page layout and desktop publishing app that combines Microsoft Publisher and Adobe InDesign: templates for flyers, newsletters, brochures, cards and calendars, plus parent pages, threaded text, paragraph and character styles, CMYK and spot colors, books, preflight and print-ready PDFs. Early preview shell: every section is laid out and marked coming soon.",
+      "repo": "adamglassner/PageHawk",
+      "assetPattern": "PageHawk-*-win-x64.zip;PageHawk-*-Setup.exe",
+      "exe": "PageHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/PageHawk/main/assets/pagehawk-256.png"
     },
     {
       "id": "paperhawk",
