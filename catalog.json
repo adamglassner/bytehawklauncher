@@ -218,10 +218,11 @@
     {
       "id": "gridhawk",
       "name": "GridHawk",
-      "description": "Spreadsheet app with formulas, charts, pivot tables and .xlsx support. Part of the Bytehawk office suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Spreadsheet app that does the job of Microsoft Excel: sheets with working formulas, a formula bar and Name Box, Sum/Average/Count in the status bar, zoom, and column, bar, line, pie and doughnut charts. Early preview: browse four sample workbooks; typing into cells, formatting, saving and opening Excel files are coming soon.",
+      "repo": "adamglassner/GridHawk",
+      "assetPattern": "GridHawk-*-win-x64.zip;GridHawk-*-Setup.exe",
+      "exe": "GridHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/GridHawk/main/assets/gridhawk-256.png"
     },
     {
       "id": "slidehawk",

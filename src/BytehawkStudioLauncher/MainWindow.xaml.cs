@@ -254,8 +254,8 @@ public partial class MainWindow : Window
             WaveHawk(),
             WriteHawk(),
             SlideHawk(),
+            GridHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("gridhawk", "GridHawk", "Spreadsheet app with formulas, charts, pivot tables and .xlsx support. Part of the Bytehawk office suite."),
             ComingSoon("inboxhawk", "InboxHawk", "Email, calendar and contacts in one app. Part of the Bytehawk office suite."),
             ComingSoon("printhawk", "PrintHawk", "Desktop publishing for flyers, newsletters, cards and brochures. Part of the Bytehawk office suite."),
             ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
@@ -613,6 +613,18 @@ public partial class MainWindow : Window
         AssetPattern = "WriteHawk-*-win-x64.zip;WriteHawk-*-Setup.exe",
         Exe = "WriteHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/WriteHawk/main/assets/writehawk-256.png",
+    };
+
+    /// <summary>GridHawk (1.9.8): Microsoft Excel replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry GridHawk() => new()
+    {
+        Id = "gridhawk",
+        Name = "GridHawk",
+        Description = "Spreadsheet app that does the job of Microsoft Excel: sheets with working formulas, a formula bar and Name Box, Sum/Average/Count in the status bar, zoom, and column, bar, line, pie and doughnut charts. Early preview: browse four sample workbooks; typing into cells, formatting, saving and opening Excel files are coming soon.",
+        Repo = "adamglassner/GridHawk",
+        AssetPattern = "GridHawk-*-win-x64.zip;GridHawk-*-Setup.exe",
+        Exe = "GridHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/GridHawk/main/assets/gridhawk-256.png",
     };
 
     /// <summary>SlideHawk (1.9.7): PowerPoint replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>
