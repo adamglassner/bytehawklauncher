@@ -263,8 +263,7 @@ public partial class MainWindow : Window
             ClipHawk(),
             FlowHawk(),
             LensHawk(),
-            // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("framehawk", "FrameHawk", "2D animation app for animated graphics and cartoons. Part of the Bytehawk creative suite."),
+            FrameHawk(),
         },
     };
 
@@ -625,6 +624,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>FrameHawk (1.9.17): 2D animation like Animate (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry FrameHawk() => new()
+    {
+        Id = "framehawk",
+        Name = "FrameHawk",
+        Description = "2D animation like Adobe Animate: vector drawing with pressure-sensitive brushes, symbols (movie clips, graphics and buttons) in a Library, a frame-based timeline with keyframes, classic, motion and shape tweens, frame-by-frame animation with onion skins, character rigging, a virtual camera, sound and lip sync, JavaScript interactivity, and publishing to HTML5 Canvas, video, GIFs and sprite sheets. Early preview shell: browse sample documents in an Animate-style workspace with a Tools panel, the stage with onion skins, Properties, the Library and a timeline with keyframes, tweens, frame labels and actions; drawing, playback, animating and publishing are coming soon.",
+        Repo = "adamglassner/FrameHawk",
+        AssetPattern = "FrameHawk-*-win-x64.zip;FrameHawk-*-Setup.exe",
+        Exe = "FrameHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/FrameHawk/main/assets/framehawk-256.png",
     };
 
     /// <summary>LensHawk (1.9.16): photo management and editing like Lightroom (early preview shell; was "Coming soon" before).</summary>

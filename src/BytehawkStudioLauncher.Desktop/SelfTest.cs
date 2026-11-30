@@ -51,7 +51,9 @@ public static class SelfTest
             Info($"Coming soon to {Platform.Name}: {string.Join(", ", soon)}");
             Check("DraftHawk shows as Coming soon (no build for this OS)", vms.Any(v => v.Key == "draftly" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("DawnHawk is available", vms.Any(v => v.Key == "larksong" && !v.IsComingSoon));
-            Check("Unreleased apps (FrameHawk) show as Coming soon", vms.Any(v => v.Key == "framehawk" && v.IsComingSoon && v.ComingSoonText == "Coming soon"));
+            // Every Bytehawk app has been released (FrameHawk was the last one, in 1.9.17), so check an unreleased placeholder instead.
+            var unreleased = new AppVM(new CatalogEntry { Id = "unreleased-test", Name = "Unreleased", Repo = "", AssetPattern = "*.exe", ComingSoon = true });
+            Check("Unreleased apps show as Coming soon", unreleased.IsComingSoon && unreleased.ComingSoonText == "Coming soon");
             Check("RingHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "waylo" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("NoteHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "notehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("PlanHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "planhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
@@ -64,6 +66,7 @@ public static class SelfTest
             Check("VectorHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "vectorhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("ClipHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "cliphawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("FlowHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "flowhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
+            Check("FrameHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "framehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("LensHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "lenshawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("PageHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "pagehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             Check("CraftHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "crafthawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
