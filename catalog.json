@@ -290,10 +290,11 @@
     {
       "id": "pixelhawk",
       "name": "PixelHawk",
-      "description": "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Photo editor like Adobe Photoshop and GIMP: layers, masks, adjustments, retouching, selections, text and filters. Early preview: open sample images in a Photoshop-style Editor with a toolbox, layers, a live histogram and Quick adjust; Hand, Zoom and the Eyedropper work, and painting, filters and opening your own photos are coming soon.",
+      "repo": "adamglassner/PixelHawk",
+      "assetPattern": "PixelHawk-*-win-x64.zip;PixelHawk-*-Setup.exe",
+      "exe": "PixelHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/PixelHawk/main/assets/pixelhawk-256.png"
     },
     {
       "id": "vectorhawk",

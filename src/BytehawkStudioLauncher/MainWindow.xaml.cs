@@ -258,8 +258,8 @@ public partial class MainWindow : Window
             InboxHawk(),
             PageHawk(),
             PrintHawk(),
+            PixelHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
             ComingSoon("vectorhawk", "VectorHawk", "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite."),
             ComingSoon("cliphawk", "ClipHawk", "Video editor with a multi-track timeline, titles, transitions and color tools. Part of the Bytehawk creative suite."),
             ComingSoon("flowhawk", "FlowHawk", "Motion graphics and visual effects for video. Part of the Bytehawk creative suite."),
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>PixelHawk (1.9.12): photo editor like Photoshop and GIMP (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry PixelHawk() => new()
+    {
+        Id = "pixelhawk",
+        Name = "PixelHawk",
+        Description = "Photo editor like Adobe Photoshop and GIMP: layers, masks, adjustments, retouching, selections, text and filters. Early preview: open sample images in a Photoshop-style Editor with a toolbox, layers, a live histogram and Quick adjust; Hand, Zoom and the Eyedropper work, and painting, filters and opening your own photos are coming soon.",
+        Repo = "adamglassner/PixelHawk",
+        AssetPattern = "PixelHawk-*-win-x64.zip;PixelHawk-*-Setup.exe",
+        Exe = "PixelHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/PixelHawk/main/assets/pixelhawk-256.png",
     };
 
     /// <summary>PrintHawk (1.9.11): gets documents, layouts and PDFs ready for printing (early preview shell; was "Coming soon" before).</summary>
