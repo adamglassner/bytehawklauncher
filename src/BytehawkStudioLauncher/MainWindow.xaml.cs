@@ -252,8 +252,8 @@ public partial class MainWindow : Window
             DataHawk(),
             CraftHawk(),
             WaveHawk(),
+            WriteHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("writehawk", "WriteHawk", "Full-featured word processor for documents, reports and letters, with styles, tables, comments, track changes and .docx support. Part of the Bytehawk office suite."),
             ComingSoon("gridhawk", "GridHawk", "Spreadsheet app with formulas, charts, pivot tables and .xlsx support. Part of the Bytehawk office suite."),
             ComingSoon("slidehawk", "SlideHawk", "Presentation app for slide decks with themes, transitions, animations and presenter view, with .pptx support. Part of the Bytehawk office suite."),
             ComingSoon("inboxhawk", "InboxHawk", "Email, calendar and contacts in one app. Part of the Bytehawk office suite."),
@@ -601,6 +601,18 @@ public partial class MainWindow : Window
         AssetPattern = "WaveHawk-*-win-x64.zip;WaveHawk-*-Setup.exe",
         Exe = "WaveHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/WaveHawk/main/assets/wavehawk-256.png",
+    };
+
+    /// <summary>WriteHawk (1.9.6): the Hawk suite's full word processor, like Microsoft Word, building on DraftHawk (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry WriteHawk() => new()
+    {
+        Id = "writehawk",
+        Name = "WriteHawk",
+        Description = "Full word processor like Microsoft Word, building on DraftHawk: a Word-style ribbon over the page with fonts, styles, lists, tables, pictures, page setup, a navigation pane with search, spell check and zoom, and RTF and text files. Early preview: Word .docx files, track changes, references and mail merge are coming soon.",
+        Repo = "adamglassner/WriteHawk",
+        AssetPattern = "WriteHawk-*-win-x64.zip;WriteHawk-*-Setup.exe",
+        Exe = "WriteHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/WriteHawk/main/assets/writehawk-256.png",
     };
 
     /// <summary>KeepHawk — browser extension for Chrome and Edge, on the Browser Extensions page (called AlbumGrab until 2.3).
