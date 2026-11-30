@@ -262,8 +262,8 @@ public partial class MainWindow : Window
             VectorHawk(),
             ClipHawk(),
             FlowHawk(),
+            LensHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("lenshawk", "LensHawk", "Photo library and RAW photo editor for organizing and developing your pictures. Part of the Bytehawk creative suite."),
             ComingSoon("framehawk", "FrameHawk", "2D animation app for animated graphics and cartoons. Part of the Bytehawk creative suite."),
         },
     };
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>LensHawk (1.9.16): photo management and editing like Lightroom (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry LensHawk() => new()
+    {
+        Id = "lenshawk",
+        Name = "LensHawk",
+        Description = "Photo management and editing like Adobe Lightroom: a catalog of all your photos with folders, collections and smart collections, star ratings, pick/reject flags, color labels and keywords, non-destructive RAW editing in Develop, and People, Map, Book, Slideshow, Print, Web gallery and Export. Early preview shell: browse a sample catalog in Lightroom-style Library and Develop workspaces with a photo grid, filmstrip, ratings, flags and labels, metadata and every Develop panel and slider; importing your own photos, editing and exporting are coming soon.",
+        Repo = "adamglassner/LensHawk",
+        AssetPattern = "LensHawk-*-win-x64.zip;LensHawk-*-Setup.exe",
+        Exe = "LensHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/LensHawk/main/assets/lenshawk-256.png",
     };
 
     /// <summary>FlowHawk (1.9.15): motion graphics, visual effects and compositing like After Effects (early preview shell; was "Coming soon" before).</summary>

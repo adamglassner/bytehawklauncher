@@ -353,10 +353,11 @@
     {
       "id": "lenshawk",
       "name": "LensHawk",
-      "description": "Photo library and RAW photo editor for organizing and developing your pictures. Part of the Bytehawk creative suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Photo management and editing like Adobe Lightroom: a catalog of all your photos with folders, collections and smart collections, star ratings, pick/reject flags, color labels and keywords, non-destructive RAW editing in Develop, and People, Map, Book, Slideshow, Print, Web gallery and Export. Early preview shell: browse a sample catalog in Lightroom-style Library and Develop workspaces with a photo grid, filmstrip, ratings, flags and labels, metadata and every Develop panel and slider; importing your own photos, editing and exporting are coming soon.",
+      "repo": "adamglassner/LensHawk",
+      "assetPattern": "LensHawk-*-win-x64.zip;LensHawk-*-Setup.exe",
+      "exe": "LensHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/LensHawk/main/assets/lenshawk-256.png"
     },
     {
       "id": "framehawk",
