@@ -255,8 +255,8 @@ public partial class MainWindow : Window
             WriteHawk(),
             SlideHawk(),
             GridHawk(),
+            InboxHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("inboxhawk", "InboxHawk", "Email, calendar and contacts in one app. Part of the Bytehawk office suite."),
             ComingSoon("printhawk", "PrintHawk", "Desktop publishing for flyers, newsletters, cards and brochures. Part of the Bytehawk office suite."),
             ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
             ComingSoon("vectorhawk", "VectorHawk", "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite."),
@@ -613,6 +613,18 @@ public partial class MainWindow : Window
         AssetPattern = "WriteHawk-*-win-x64.zip;WriteHawk-*-Setup.exe",
         Exe = "WriteHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/WriteHawk/main/assets/writehawk-256.png",
+    };
+
+    /// <summary>InboxHawk (1.9.9): Microsoft Outlook and Mozilla Thunderbird replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry InboxHawk() => new()
+    {
+        Id = "inboxhawk",
+        Name = "InboxHawk",
+        Description = "Email, calendar and contacts app that does the job of Microsoft Outlook and Mozilla Thunderbird: every account in one place with All inboxes, Focused and Other, a reading pane, a week calendar and People. Early preview: browse three sample accounts, the calendar and contacts; adding real accounts, writing, sending and receiving mail are coming soon.",
+        Repo = "adamglassner/InboxHawk",
+        AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
+        Exe = "InboxHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
     };
 
     /// <summary>GridHawk (1.9.8): Microsoft Excel replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>

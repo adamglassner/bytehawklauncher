@@ -245,10 +245,11 @@
     {
       "id": "inboxhawk",
       "name": "InboxHawk",
-      "description": "Email, calendar and contacts in one app. Part of the Bytehawk office suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Email, calendar and contacts app that does the job of Microsoft Outlook and Mozilla Thunderbird: every account in one place with All inboxes, Focused and Other, a reading pane, a week calendar and People. Early preview: browse three sample accounts, the calendar and contacts; adding real accounts, writing, sending and receiving mail are coming soon.",
+      "repo": "adamglassner/InboxHawk",
+      "assetPattern": "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
+      "exe": "InboxHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png"
     },
     {
       "id": "notehawk",
