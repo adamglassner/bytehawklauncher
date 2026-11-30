@@ -226,10 +226,11 @@
     {
       "id": "slidehawk",
       "name": "SlideHawk",
-      "description": "Presentation app for slide decks with themes, transitions, animations and presenter view, with .pptx support. Part of the Bytehawk office suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Presentation app that does the job of Microsoft PowerPoint: slide decks with themes and layouts, speaker notes, a Slide Sorter, Presenter view with a timer and a full-screen slide show with transitions. Early preview: browse and present four sample decks; editing slides, saving and opening .pptx files are coming soon.",
+      "repo": "adamglassner/SlideHawk",
+      "assetPattern": "SlideHawk-*-win-x64.zip;SlideHawk-*-Setup.exe",
+      "exe": "SlideHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/SlideHawk/main/assets/slidehawk-256.png"
     },
     {
       "id": "datahawk",

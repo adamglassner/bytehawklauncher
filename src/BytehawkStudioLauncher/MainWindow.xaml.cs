@@ -253,9 +253,9 @@ public partial class MainWindow : Window
             CraftHawk(),
             WaveHawk(),
             WriteHawk(),
+            SlideHawk(),
             // Coming soon: the Bytehawk office & creative suite
             ComingSoon("gridhawk", "GridHawk", "Spreadsheet app with formulas, charts, pivot tables and .xlsx support. Part of the Bytehawk office suite."),
-            ComingSoon("slidehawk", "SlideHawk", "Presentation app for slide decks with themes, transitions, animations and presenter view, with .pptx support. Part of the Bytehawk office suite."),
             ComingSoon("inboxhawk", "InboxHawk", "Email, calendar and contacts in one app. Part of the Bytehawk office suite."),
             ComingSoon("printhawk", "PrintHawk", "Desktop publishing for flyers, newsletters, cards and brochures. Part of the Bytehawk office suite."),
             ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
@@ -613,6 +613,18 @@ public partial class MainWindow : Window
         AssetPattern = "WriteHawk-*-win-x64.zip;WriteHawk-*-Setup.exe",
         Exe = "WriteHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/WriteHawk/main/assets/writehawk-256.png",
+    };
+
+    /// <summary>SlideHawk (1.9.7): PowerPoint replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry SlideHawk() => new()
+    {
+        Id = "slidehawk",
+        Name = "SlideHawk",
+        Description = "Presentation app that does the job of Microsoft PowerPoint: slide decks with themes and layouts, speaker notes, a Slide Sorter, Presenter view with a timer and a full-screen slide show with transitions. Early preview: browse and present four sample decks; editing slides, saving and opening .pptx files are coming soon.",
+        Repo = "adamglassner/SlideHawk",
+        AssetPattern = "SlideHawk-*-win-x64.zip;SlideHawk-*-Setup.exe",
+        Exe = "SlideHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/SlideHawk/main/assets/slidehawk-256.png",
     };
 
     /// <summary>KeepHawk — browser extension for Chrome and Edge, on the Browser Extensions page (called AlbumGrab until 2.3).
