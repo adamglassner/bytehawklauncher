@@ -335,10 +335,11 @@
     {
       "id": "flowhawk",
       "name": "FlowHawk",
-      "description": "Motion graphics and visual effects for video. Part of the Bytehawk creative suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Motion graphics, visual effects and compositing like Adobe After Effects: compositions made of layers, keyframe animation with a graph editor, effects and animation presets, kinetic type and shape layers, 3D cameras and lights, masks, keying and roto, motion tracking, expressions and a render queue. Early preview shell: browse sample compositions in an After Effects-style workspace with a Project panel, composition viewer, Effects & Presets and a layer timeline with keyframes; importing, previews, animating and rendering are coming soon.",
+      "repo": "adamglassner/FlowHawk",
+      "assetPattern": "FlowHawk-*-win-x64.zip;FlowHawk-*-Setup.exe",
+      "exe": "FlowHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/FlowHawk/main/assets/flowhawk-256.png"
     },
     {
       "id": "wavehawk",

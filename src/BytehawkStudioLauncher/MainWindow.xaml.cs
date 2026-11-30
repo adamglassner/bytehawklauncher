@@ -261,8 +261,8 @@ public partial class MainWindow : Window
             PixelHawk(),
             VectorHawk(),
             ClipHawk(),
+            FlowHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("flowhawk", "FlowHawk", "Motion graphics and visual effects for video. Part of the Bytehawk creative suite."),
             ComingSoon("lenshawk", "LensHawk", "Photo library and RAW photo editor for organizing and developing your pictures. Part of the Bytehawk creative suite."),
             ComingSoon("framehawk", "FrameHawk", "2D animation app for animated graphics and cartoons. Part of the Bytehawk creative suite."),
         },
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>FlowHawk (1.9.15): motion graphics, visual effects and compositing like After Effects (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry FlowHawk() => new()
+    {
+        Id = "flowhawk",
+        Name = "FlowHawk",
+        Description = "Motion graphics, visual effects and compositing like Adobe After Effects: compositions made of layers, keyframe animation with a graph editor, effects and animation presets, kinetic type and shape layers, 3D cameras and lights, masks, keying and roto, motion tracking, expressions and a render queue. Early preview shell: browse sample compositions in an After Effects-style workspace with a Project panel, composition viewer, Effects & Presets and a layer timeline with keyframes; importing, previews, animating and rendering are coming soon.",
+        Repo = "adamglassner/FlowHawk",
+        AssetPattern = "FlowHawk-*-win-x64.zip;FlowHawk-*-Setup.exe",
+        Exe = "FlowHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/FlowHawk/main/assets/flowhawk-256.png",
     };
 
     /// <summary>ClipHawk (1.9.14): video editor like Premiere Pro, DaVinci Resolve, Final Cut Pro and CapCut (early preview shell; was "Coming soon" before).</summary>
