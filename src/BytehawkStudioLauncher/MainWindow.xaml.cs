@@ -257,7 +257,7 @@ public partial class MainWindow : Window
             GridHawk(),
             InboxHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("printhawk", "PrintHawk", "Desktop publishing for flyers, newsletters, cards and brochures. Part of the Bytehawk office suite."),
+            ComingSoon("printhawk", "PrintHawk", "Gets documents, layouts and PDFs ready for printing: an accurate print preview, page setup, booklets, posters and several pages per sheet, labels and envelopes, batch printing, and print-shop PDFs with bleed and crop marks. Part of the Bytehawk office suite."),
             ComingSoon("pixelhawk", "PixelHawk", "Photo editor with layers, masks, adjustments and retouching tools. Part of the Bytehawk creative suite."),
             ComingSoon("vectorhawk", "VectorHawk", "Vector illustration app for logos, icons and artwork. Part of the Bytehawk creative suite."),
             ComingSoon("pagehawk", "PageHawk", "Page layout app for books, magazines and print documents. Part of the Bytehawk creative suite."),
