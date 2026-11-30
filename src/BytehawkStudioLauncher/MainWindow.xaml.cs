@@ -260,8 +260,8 @@ public partial class MainWindow : Window
             PrintHawk(),
             PixelHawk(),
             VectorHawk(),
+            ClipHawk(),
             // Coming soon: the Bytehawk office & creative suite
-            ComingSoon("cliphawk", "ClipHawk", "Video editor with a multi-track timeline, titles, transitions and color tools. Part of the Bytehawk creative suite."),
             ComingSoon("flowhawk", "FlowHawk", "Motion graphics and visual effects for video. Part of the Bytehawk creative suite."),
             ComingSoon("lenshawk", "LensHawk", "Photo library and RAW photo editor for organizing and developing your pictures. Part of the Bytehawk creative suite."),
             ComingSoon("framehawk", "FrameHawk", "2D animation app for animated graphics and cartoons. Part of the Bytehawk creative suite."),
@@ -625,6 +625,18 @@ public partial class MainWindow : Window
         AssetPattern = "InboxHawk-*-win-x64.zip;InboxHawk-*-Setup.exe",
         Exe = "InboxHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/InboxHawk/main/assets/inboxhawk-256.png",
+    };
+
+    /// <summary>ClipHawk (1.9.14): video editor like Premiere Pro, DaVinci Resolve, Final Cut Pro and CapCut (early preview shell; was "Coming soon" before).</summary>
+    private static CatalogEntry ClipHawk() => new()
+    {
+        Id = "cliphawk",
+        Name = "ClipHawk",
+        Description = "Video editor like Adobe Premiere Pro, DaVinci Resolve, Final Cut Pro and CapCut: media bin, Source and Program monitors, a multitrack timeline with cuts, trims and transitions, effects and keyframes, color grading, audio mixing, titles and auto captions, and export for YouTube and social media. Early preview shell: browse sample projects in a Premiere-style Editor with a media bin, Program monitor, toolbox and timeline; importing media, playback, editing and export are coming soon.",
+        Repo = "adamglassner/ClipHawk",
+        AssetPattern = "ClipHawk-*-win-x64.zip;ClipHawk-*-Setup.exe",
+        Exe = "ClipHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/ClipHawk/main/assets/cliphawk-256.png",
     };
 
     /// <summary>VectorHawk (1.9.13): vector graphics editor like Illustrator and Inkscape (early preview shell; was "Coming soon" before).</summary>

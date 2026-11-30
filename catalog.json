@@ -326,10 +326,11 @@
     {
       "id": "cliphawk",
       "name": "ClipHawk",
-      "description": "Video editor with a multi-track timeline, titles, transitions and color tools. Part of the Bytehawk creative suite.",
-      "repo": "",
-      "assetPattern": "*.exe",
-      "comingSoon": true
+      "description": "Video editor like Adobe Premiere Pro, DaVinci Resolve, Final Cut Pro and CapCut: media bin, Source and Program monitors, a multitrack timeline with cuts, trims and transitions, effects and keyframes, color grading, audio mixing, titles and auto captions, and export for YouTube and social media. Early preview shell: browse sample projects in a Premiere-style Editor with a media bin, Program monitor, toolbox and timeline; importing media, playback, editing and export are coming soon.",
+      "repo": "adamglassner/ClipHawk",
+      "assetPattern": "ClipHawk-*-win-x64.zip;ClipHawk-*-Setup.exe",
+      "exe": "ClipHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/ClipHawk/main/assets/cliphawk-256.png"
     },
     {
       "id": "flowhawk",
