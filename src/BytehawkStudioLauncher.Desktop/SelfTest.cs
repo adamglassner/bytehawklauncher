@@ -106,6 +106,23 @@ public static class SelfTest
                 Warn($"{e.Name}: {Platform.Name} download for {Platform.ArchLabel}", asset != null, asset != null ? $"{r.Value!.Tag} → {asset.Name}" : r.Message ?? "no matching asset");
                 if (asset == null) continue;
 
+                if (e.IsExtension)
+                {
+                    // Real extension: download, unpack into apps/<id>/extension, then remove (same on macOS and Linux).
+                    var file = Path.Combine(temp, asset.Name);
+                    await Downloader.DownloadAsync(asset.DownloadUrl, file, new Progress<DownloadProgress>(_ => { }), CancellationToken.None);
+                    Check($"{e.Name}: download", File.Exists(file) && new FileInfo(file).Length == asset.Size, $"{new FileInfo(file).Length} bytes");
+                    try
+                    {
+                        var rec = await AppManager.InstallAsync(e, b, file, r.Value!.Tag, asset.Name, new Progress<string>(_ => { }));
+                        Check($"{e.Name}: unpacked for “Load unpacked”", rec.Kind == "extension" && AppManager.ExtensionPresent(rec), rec.InstallFolder ?? "");
+                        await AppManager.UninstallAsync(e, rec);
+                        Check($"{e.Name}: removed", !Directory.Exists(rec.InstallFolder!));
+                    }
+                    catch (Exception ex) { Check($"{e.Name}: install", false, ex.Message); }
+                    continue;
+                }
+
                 if (Platform.IsMac)
                 {
                     // Real install into ~/Applications, then uninstall.
