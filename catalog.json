@@ -53,6 +53,9 @@
       "macos": {
         "assetPattern": "PortHawk-*-macOS-{arch}.zip",
         "app": "PortHawk.app"
+      },
+      "linux": {
+        "assetPattern": "PortHawk-*-linux-{arch}.AppImage"
       }
     },
     {
