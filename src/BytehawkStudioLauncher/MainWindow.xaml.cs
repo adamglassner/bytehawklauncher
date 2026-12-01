@@ -535,7 +535,7 @@ public partial class MainWindow : Window
     {
         Id = "notehawk",
         Name = "NoteHawk",
-        Description = "Notes app that works like Evernote and OneNote together: notebooks with section tabs and pages, a note list and a Home dashboard. Early preview: browse three sample notebooks; editing, saving, search and sync are coming soon.",
+        Description = "Notes app that works like Evernote and OneNote together: notebooks with section tabs and pages, rich text with checklists, a Tasks page, search, a scratch pad and a Home dashboard. Notes save on your PC; tags, images and sync are coming soon.",
         Repo = "adamglassner/notehawk",
         AssetPattern = "NoteHawk-*-win-x64.zip;NoteHawk-*-Setup.exe",
         Exe = "NoteHawk.exe",
