@@ -33,7 +33,14 @@
       "repo": "adamglassner/draftly",
       "assetPattern": "DraftHawk-*-win-x64.zip;DraftHawk-*-Setup.exe",
       "exe": "DraftHawk.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/draftly/main/assets/draftly-256.png"
+      "icon": "https://raw.githubusercontent.com/adamglassner/draftly/main/assets/draftly-256.png",
+      "macos": {
+        "assetPattern": "DraftHawk-*-macOS-{arch}.zip",
+        "app": "DraftHawk.app"
+      },
+      "linux": {
+        "assetPattern": "DraftHawk-*-linux-{arch}.AppImage"
+      }
     },
     {
       "id": "shoredrop",
