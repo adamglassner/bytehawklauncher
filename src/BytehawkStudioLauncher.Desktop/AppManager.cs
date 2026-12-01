@@ -10,11 +10,13 @@ namespace Bytehawk.Launcher.Desktop;
 ///   macOS: .zip or .dmg containing an .app → copied to ~/Applications (no password needed).
 ///   Linux: .AppImage / .tar.gz / .zip → the launcher's apps folder (+ a menu entry);
 ///          .deb / .rpm → installed with the system package manager (asks for the admin password).
-/// Kinds recorded in installed.json: "mac-app", "appimage", "archive", "deb", "rpm".
+///   Browser extensions (both): the .zip is unpacked into apps/&lt;id&gt;/extension, a folder that keeps the same path on
+///          every update, so Chrome/Edge ("Load unpacked") pick up new versions by themselves.
+/// Kinds recorded in installed.json: "mac-app", "appimage", "archive", "deb", "rpm", "extension".
 /// </summary>
 public static class AppManager
 {
-    public static bool IsManagedKind(string kind) => kind is "mac-app" or "appimage" or "archive" or "deb" or "rpm";
+    public static bool IsManagedKind(string kind) => kind is "mac-app" or "appimage" or "archive" or "deb" or "rpm" or "extension";
 
     /// <summary>Installs the downloaded file. Returns the install record, or throws with a message for the user.</summary>
     public static async Task<InstalledApp> InstallAsync(CatalogEntry entry, PlatformBuild build, string downloaded, string version,
@@ -23,6 +25,16 @@ public static class AppManager
         var name = Path.GetFileName(downloaded);
         var lower = name.ToLowerInvariant();
         var record = new InstalledApp { Version = version, InstalledAt = DateTime.Now, AssetName = assetName, DownloadedFile = downloaded };
+
+        if (entry.IsExtension)
+        {
+            if (!lower.EndsWith(".zip")) throw new InvalidOperationException($"{name} isn't a .zip, so it can't be loaded into a browser.");
+            status.Report("Unpacking…");
+            record.Kind = "extension";
+            record.InstallFolder = await Task.Run(() => UnpackExtension(downloaded, ExtensionFolder(entry)));
+            record.LaunchPath = null;
+            return record;
+        }
 
         if (Platform.IsMac)
         {
@@ -85,6 +97,44 @@ public static class AppManager
             TryCreateMenuEntry(entry, record.LaunchPath!);
         return record;
     }
+
+    // ---------------- browser extensions ----------------
+
+    /// <summary>apps/&lt;id&gt;/extension — the same path on every update.</summary>
+    public static string ExtensionFolder(CatalogEntry entry) => Path.Combine(AppPaths.Apps, Safe(entry.Key), "extension");
+
+    /// <summary>
+    /// Unpacks an extension zip into <paramref name="folder"/>, replacing what was there but keeping the folder itself
+    /// (browsers remember an unpacked extension by its path). A zip with everything inside one top folder is flattened.
+    /// </summary>
+    public static string UnpackExtension(string zip, string folder)
+    {
+        var tmp = Path.Combine(Path.GetTempPath(), "bytehawk-ext-" + Guid.NewGuid().ToString("N")[..8]);
+        try
+        {
+            ZipFile.ExtractToDirectory(zip, tmp, overwriteFiles: true);
+            var root = Directory.GetFiles(tmp, "manifest.json", SearchOption.AllDirectories)
+                           .Select(Path.GetDirectoryName).OrderBy(d => d!.Length).FirstOrDefault()
+                       ?? throw new InvalidOperationException("The download has no manifest.json, so it isn't a browser extension.");
+            Directory.CreateDirectory(folder);
+            foreach (var f in Directory.GetFiles(folder)) File.Delete(f);
+            foreach (var d in Directory.GetDirectories(folder)) Directory.Delete(d, recursive: true);
+            CopyTree(root!, folder);
+            return folder;
+        }
+        finally { TryDeleteDir(tmp); }
+    }
+
+    private static void CopyTree(string from, string to)
+    {
+        Directory.CreateDirectory(to);
+        foreach (var f in Directory.GetFiles(from)) File.Copy(f, Path.Combine(to, Path.GetFileName(f)), overwrite: true);
+        foreach (var d in Directory.GetDirectories(from)) CopyTree(d, Path.Combine(to, Path.GetFileName(d)));
+    }
+
+    /// <summary>True when the unpacked extension still has its manifest.json.</summary>
+    public static bool ExtensionPresent(InstalledApp app) =>
+        app.InstallFolder is { } dir && File.Exists(Path.Combine(dir, "manifest.json"));
 
     // ---------------- macOS ----------------
 
@@ -248,7 +298,7 @@ public static class AppManager
     }
 
     /// <summary>True if the app's launch file is gone (shows "Not found — reinstall").</summary>
-    public static bool IsMissing(InstalledApp app) =>
+    public static bool IsMissing(InstalledApp app) => app.Kind == "extension" ? !ExtensionPresent(app) :
         string.IsNullOrEmpty(app.LaunchPath) || !(File.Exists(app.LaunchPath) || Directory.Exists(app.LaunchPath));
 
     public static bool IsRunning(InstalledApp app)
@@ -265,6 +315,9 @@ public static class AppManager
         {
             case "mac-app":
                 if (app.LaunchPath is { } a && Directory.Exists(a)) Directory.Delete(a, recursive: true);
+                break;
+            case "extension":
+                if (app.InstallFolder is { } ext && Directory.Exists(ext)) Directory.Delete(ext, recursive: true);
                 break;
             case "appimage":
             case "archive":

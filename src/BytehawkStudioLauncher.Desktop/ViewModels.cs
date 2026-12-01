@@ -118,12 +118,21 @@ public sealed class AppVM : Observable
     public string? Note { get => _note; set { if (Set(ref _note, value)) OnChanged(nameof(HasNote)); } }
     public bool HasNote => !string.IsNullOrEmpty(Note);
 
+    /// <summary>A browser extension (Browser Extensions page): "Add to browser" instead of Launch.</summary>
+    public bool IsExtension => Entry.IsExtension;
+    /// <summary>The unpacked extension folder to pick in the browser's "Load unpacked".</summary>
+    public string? ExtensionFolder => IsExtension ? Installed?.InstallFolder : null;
+
     public string PrimaryText =>
-        !IsInstalled ? "Download" : IsMissing ? "Not found — reinstall" : HasUpdate ? "Update" : "Launch";
+        !IsInstalled ? "Download" : IsMissing ? "Not found — reinstall" : HasUpdate ? "Update" : IsExtension ? "Add to browser" : "Launch";
+    /// <summary>Text of the second button shown next to Update.</summary>
+    public string SecondaryText => IsExtension ? "Add to browser" : "Launch";
     public bool ShowPrimary => !IsComingSoon && !IsDownloading && !Busy && (IsInstalled || Asset != null || Release == null);
     public bool ShowSecondaryLaunch => ShowPrimary && HasUpdate && !IsMissing;
     public bool CanUninstall => IsInstalled && AppManager.IsManagedKind(Installed!.Kind) && !IsDownloading && !Busy;
-    public bool CanShortcut => Platform.IsLinux && IsInstalled && !IsMissing && !IsDownloading;
+    public bool CanShortcut => Platform.IsLinux && !IsExtension && IsInstalled && !IsMissing && !IsDownloading;
+    /// <summary>Extensions: open the unpacked folder (folder button on the card).</summary>
+    public bool CanShowFolder => IsExtension && IsInstalled && !IsMissing && !IsDownloading;
     public bool HasRepo => Entry.HasRepo;
     public bool HasServer => Entry.Server != null;
     public string ReleasePageUrl => Release?.HtmlUrl ?? $"https://github.com/{Entry.Repo}/releases";

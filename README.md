@@ -1,6 +1,16 @@
 # Bytehawk Studio Launcher
 
-A Windows 10/11 launcher and downloader for Bytehawk Studio software, with room for your own programs and web apps.
+A launcher and downloader for Bytehawk Studio software on **Windows, macOS and Linux**, with room for your own programs and web apps.
+
+## Download
+
+| System | Get it |
+|---|---|
+| **Windows 10/11** | [Latest Windows release](https://github.com/adamglassner/bytehawklauncher/releases/latest) — `BytehawkStudioLauncher-*-Setup.exe` |
+| **macOS 11+** (Apple Silicon and Intel) | [macOS & Linux releases](https://github.com/adamglassner/bytehawklauncher/releases?q=desktop-v&expanded=true) — `BytehawkStudioLauncher-*-macOS-arm64.dmg` (Apple Silicon) or `-macOS-x64.dmg` (Intel) |
+| **Linux** (x64) | [macOS & Linux releases](https://github.com/adamglassner/bytehawklauncher/releases?q=desktop-v&expanded=true) — `BytehawkStudioLauncher-*-linux-x64.AppImage` or `.tar.gz` |
+
+The macOS and Linux launcher has its own releases (tags `desktop-v…`), so they don't show up as GitHub's "Latest" release, which is always the Windows one. Every launcher updates itself.
 
 | Section | What it does |
 |---|---|
@@ -12,7 +22,7 @@ A Windows 10/11 launcher and downloader for Bytehawk Studio software, with room 
 | **Downloads** | Progress, speed, cancel and "show in folder" for this session's downloads. |
 | **Settings** | Theme (Dark / Light / Follow System), download folder, update checks, automatic app updates, remote catalog URL, About. |
 
-Built with C# / WPF on .NET 8 and published as a self-contained single-file `.exe`, so the PC doesn't need .NET installed. Linux and macOS versions are coming soon (v1.0.0 is Windows only).
+Built with C# / WPF on .NET 8 and published as a self-contained single-file `.exe`, so the PC doesn't need .NET installed. The macOS and Linux launcher is a separate app (see [below](#macos-and-linux-launcher)).
 
 **Categories:** give My Software and Web Apps entries a category (Productivity, Education, Games and so on, or type your own). Cards are grouped under category headings, and filter chips at the top of each page show one category at a time. Search matches categories too.
 
@@ -85,7 +95,7 @@ Chrome and Edge only install extensions from their own stores by themselves, so 
 3. **Updates** (automatic or with **Update**) unpack the new version into the **same folder**. The browser loads it the next time it starts, or right away with the reload arrow on its Extensions page.
 4. **Uninstall** deletes the folder. Also click **Remove** on the extension in the browser.
 
-In `catalog.json` an extension is a normal entry with `"kind": "extension"` and a `.zip` asset pattern; it appears on the Browser Extensions page instead of Bytehawk Apps. The macOS and Linux launchers list it as *Coming soon* for now.
+In `catalog.json` an extension is a normal entry with `"kind": "extension"` and a `.zip` asset pattern; it appears on the Browser Extensions page instead of Bytehawk Apps. The macOS and Linux launcher (since desktop 1.1.0) has the same page: the zip is the same on every system, and **Add to browser** finds Chrome, Edge, Brave or Chromium on the Mac or Linux PC.
 
 ---
 
@@ -165,9 +175,9 @@ If GitHub can't be reached, the launcher uses the last downloaded copy, plus its
 
 ## macOS and Linux launcher
 
-`src/BytehawkStudioLauncher.Desktop` is the launcher for **macOS** (Apple Silicon and Intel, macOS 11+) and **Linux** (x64), built with [Avalonia](https://avaloniaui.net). It has the same look, theme options and sections as the Windows launcher: Bytehawk Apps, Bytehawk Servers, My Software, Web Apps, Downloads and Settings. The Windows launcher is unchanged and stays a separate WPF app. Both share the catalog, models, GitHub, download and web-app import/export code.
+`src/BytehawkStudioLauncher.Desktop` is the launcher for **macOS** (Apple Silicon and Intel, macOS 11+) and **Linux** (x64), built with [Avalonia](https://avaloniaui.net). It has the same look, theme options and sections as the Windows launcher: Bytehawk Apps, Bytehawk Servers, Browser Extensions, My Software, Web Apps, Downloads and Settings. The Windows launcher is unchanged and stays a separate WPF app. Both share the catalog, models, GitHub, download and web-app import/export code.
 
-**Every Bytehawk app is listed on every system.** An app with no build for the system you're on shows **"Coming soon to macOS"** or **"Coming soon to Linux"** and has no Download button. For example, DraftHawk shows as Coming soon on macOS until it has a Mac version. Bytehawk Servers work the same way.
+**Every Bytehawk app is listed on every system.** An app with no build for the system you're on shows **"Coming soon to macOS"** or **"Coming soon to Linux"** and has no Download button. For example, RingHawk shows as Coming soon on macOS and Linux until it has builds for them. Bytehawk Servers work the same way.
 
 How apps are installed:
 

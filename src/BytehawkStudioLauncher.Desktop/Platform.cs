@@ -21,7 +21,49 @@ public static class Platform
     public static string ArchLabel => IsMac ? (Arch == "arm64" ? "Apple Silicon" : "Intel") : (Arch == "arm64" ? "ARM64" : "x64");
 
     /// <summary>This system's build of a catalog app, or null if it has none (shown as "Coming soon").</summary>
-    public static PlatformBuild? BuildFor(CatalogEntry e) => IsMac ? e.Macos : e.Linux;
+    /// <summary>
+    /// This system's build of an app. Browser extensions are the same zip on every system (Chrome and Edge load it
+    /// unpacked), so they always have one: the entry's own asset pattern.
+    /// </summary>
+    public static PlatformBuild? BuildFor(CatalogEntry e) =>
+        e.IsExtension ? new PlatformBuild { AssetPattern = e.AssetPattern } : IsMac ? e.Macos : e.Linux;
+
+    /// <summary>Chromium-based browsers installed here that can load an unpacked extension: (name, program, extensions page).</summary>
+    public static List<(string Name, string Program, string Page)> ExtensionBrowsers()
+    {
+        var found = new List<(string, string, string)>();
+        void Mac(string name, string bundle, string exe, string page)
+        {
+            foreach (var root in new[] { "/Applications", Path.Combine(Home, "Applications") })
+            {
+                var p = Path.Combine(root, bundle, "Contents", "MacOS", exe);
+                if (File.Exists(p)) { found.Add((name, p, page)); return; }
+            }
+        }
+        void Lin(string name, string page, params string[] commands)
+        {
+            foreach (var c in commands)
+            {
+                var p = Which(c);
+                if (Path.IsPathRooted(p) && File.Exists(p)) { found.Add((name, p, page)); return; }
+            }
+        }
+        if (IsMac)
+        {
+            Mac("Google Chrome", "Google Chrome.app", "Google Chrome", "chrome://extensions/");
+            Mac("Microsoft Edge", "Microsoft Edge.app", "Microsoft Edge", "edge://extensions/");
+            Mac("Brave", "Brave Browser.app", "Brave Browser", "brave://extensions/");
+            Mac("Chromium", "Chromium.app", "Chromium", "chrome://extensions/");
+        }
+        else
+        {
+            Lin("Google Chrome", "chrome://extensions/", "google-chrome", "google-chrome-stable");
+            Lin("Microsoft Edge", "edge://extensions/", "microsoft-edge", "microsoft-edge-stable");
+            Lin("Brave", "brave://extensions/", "brave-browser", "brave");
+            Lin("Chromium", "chrome://extensions/", "chromium", "chromium-browser");
+        }
+        return found;
+    }
 
     public static string Pattern(string pattern) => pattern.Replace("{arch}", Arch, StringComparison.OrdinalIgnoreCase);
 

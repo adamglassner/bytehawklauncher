@@ -48,6 +48,9 @@
               <Button Classes="icon" Tag="app-release" ToolTip.Tip="Open release page on GitHub" IsVisible="{Binding HasRepo}">
                 <Viewbox Classes="ico"><Path Classes="ico" Data="{StaticResource IcoExternal}" /></Viewbox>
               </Button>
+              <Button Classes="icon" Tag="app-folder" ToolTip.Tip="Show the extension's folder" IsVisible="{Binding CanShowFolder}">
+                <Viewbox Classes="ico"><Path Classes="ico" Data="{StaticResource IcoFolder}" /></Viewbox>
+              </Button>
               <Button Classes="icon" Tag="app-shortcut" ToolTip.Tip="Create desktop shortcut" IsVisible="{Binding CanShortcut}">
                 <Viewbox Classes="ico"><Path Classes="ico" Data="{StaticResource IcoDesktop}" /></Viewbox>
               </Button>
@@ -57,7 +60,7 @@
             </StackPanel>
             <StackPanel Orientation="Horizontal" Spacing="8">
               <Button Classes="primary" Tag="app-primary" Content="{Binding PrimaryText}" MinWidth="96" HorizontalContentAlignment="Center" IsVisible="{Binding ShowPrimary}" />
-              <Button Tag="app-launch" Content="Launch" IsVisible="{Binding ShowSecondaryLaunch}" />
+              <Button Tag="app-launch" Content="{Binding SecondaryText}" IsVisible="{Binding ShowSecondaryLaunch}" />
               <Button Tag="app-cancel" Content="Cancel" IsVisible="{Binding IsDownloading}" />
               <TextBlock Text="{Binding BusyText}" IsVisible="{Binding ShowBusy}" VerticalAlignment="Center" Foreground="{DynamicResource TextSecondary}" />
             </StackPanel>
@@ -250,6 +253,9 @@
           <Button x:Name="NavServers" Classes="nav" Tag="nav-servers">
             <StackPanel Orientation="Horizontal" Spacing="12"><Viewbox Classes="ico"><Path Classes="ico" Data="{StaticResource IcoServer}" /></Viewbox><TextBlock Text="Bytehawk Servers" /></StackPanel>
           </Button>
+          <Button x:Name="NavExtensions" Classes="nav" Tag="nav-extensions">
+            <StackPanel Orientation="Horizontal" Spacing="12"><Viewbox Classes="ico"><Path Classes="ico" Data="{StaticResource IcoPuzzle}" /></Viewbox><TextBlock Text="Browser Extensions" /></StackPanel>
+          </Button>
           <Button x:Name="NavSoftware" Classes="nav" Tag="nav-software">
             <StackPanel Orientation="Horizontal" Spacing="12"><Viewbox Classes="ico"><Path Classes="ico" Data="{StaticResource IcoSoftware}" /></Viewbox><TextBlock Text="My Software" /></StackPanel>
           </Button>
@@ -346,6 +352,23 @@
             <StackPanel>
               <ItemsControl x:Name="ServersList" ItemTemplate="{StaticResource ServerCard}" ItemsPanel="{StaticResource Wrap}" />
               <TextBlock x:Name="ServersEmpty" Classes="subtle" IsVisible="False" Text="No servers match your search." />
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+
+        <!-- ===== Browser Extensions ===== -->
+        <Grid x:Name="PageExtensions" RowDefinitions="Auto,*" IsVisible="False">
+          <DockPanel Margin="28,24,28,16">
+            <StackPanel>
+              <TextBlock Text="Browser Extensions" Classes="title" />
+              <TextBlock x:Name="ExtensionsSubtitle" Classes="subtle" Margin="0,4,0,0" TextWrapping="Wrap"
+                         Text="Bytehawk extensions for Chrome, Edge and other Chromium browsers. Download one, then click “Add to browser” to load it. Updates go into the same folder, so your browser picks them up." />
+            </StackPanel>
+          </DockPanel>
+          <ScrollViewer Grid.Row="1" Padding="28,4,12,12">
+            <StackPanel>
+              <ItemsControl x:Name="ExtensionsList" ItemTemplate="{StaticResource AppCard}" ItemsPanel="{StaticResource Wrap}" />
+              <TextBlock x:Name="ExtensionsEmpty" Classes="subtle" IsVisible="False" Text="No extensions match your search." />
             </StackPanel>
           </ScrollViewer>
         </Grid>

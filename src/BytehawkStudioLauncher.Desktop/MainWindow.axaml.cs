@@ -32,6 +32,7 @@ public partial class MainWindow : Window
     private readonly List<SoftwareVM> _software = new();
     private readonly List<WebAppVM> _web = new();
     private readonly ObservableCollection<AppVM> _appsShown = new();
+    private readonly ObservableCollection<AppVM> _extensionsShown = new();
     private readonly ObservableCollection<ServerVM> _serversShown = new();
     private readonly ObservableCollection<SoftwareVM> _softwareShown = new();
     private readonly ObservableCollection<WebAppVM> _webShown = new();
@@ -58,6 +59,7 @@ public partial class MainWindow : Window
         UpdateLogos();
 
         AppsList.ItemsSource = _appsShown;
+        ExtensionsList.ItemsSource = _extensionsShown;
         ServersList.ItemsSource = _serversShown;
         SoftwareList.ItemsSource = _softwareShown;
         WebList.ItemsSource = _webShown;
@@ -279,7 +281,7 @@ public partial class MainWindow : Window
     /// <summary>Installs updates for apps that don't need a password (not .deb/.rpm) and aren't running.</summary>
     private async Task AutoUpdateAsync()
     {
-        foreach (var vm in _apps.Where(a => a.HasUpdate && a.Installed!.Kind is "mac-app" or "appimage" or "archive" && !a.Busy && !a.IsDownloading).ToList())
+        foreach (var vm in _apps.Where(a => a.HasUpdate && a.Installed!.Kind is "mac-app" or "appimage" or "archive" or "extension" && !a.Busy && !a.IsDownloading).ToList())
         {
             if (AppManager.IsRunning(vm.Installed!)) { vm.Note = "Update ready — close the app and click Update."; continue; }
             await InstallAppAsync(vm, automatic: true);
@@ -296,6 +298,8 @@ public partial class MainWindow : Window
         vm.Busy = true;
         vm.BusyText = "Checking GitHub…";
         DownloadVM? item = null;
+        var firstInstall = vm.Installed == null;
+        var addToBrowser = false;
         try
         {
             var e = vm.Entry;
@@ -376,6 +380,11 @@ public partial class MainWindow : Window
             Log.Info($"Installed {e.Key} {release.Tag} kind={record.Kind} at {record.LaunchPath}");
             if (!automatic && record.Kind == "mac-app")
                 vm.Note = $"Installed in {Platform.AppsInstallDir}.";
+            if (record.Kind == "extension")
+            {
+                if (firstInstall) addToBrowser = !automatic;
+                else vm.Note = $"Updated. If your browser still shows the old version, click ↻ on {vm.Name} in its Extensions page.";
+            }
         }
         catch (Exception ex)
         {
@@ -391,6 +400,7 @@ public partial class MainWindow : Window
             if (vm.Download is { IsActive: false }) vm.Download = null;
             RefreshCard(vm);
         }
+        if (addToBrowser) await ShowAddToBrowserAsync(vm, justInstalled: true);
     }
 
     private static bool VerifyDigest(string file, string? digest)
@@ -408,7 +418,8 @@ public partial class MainWindow : Window
     {
         if (vm.Installed is not { } inst) return;
         if (AppManager.IsRunning(inst)) { await Dialogs.Info(this, "Close the app first", $"Close {vm.Name}, then uninstall it."); return; }
-        var where = inst.Kind == "mac-app" ? $"\n\n{inst.LaunchPath} will be deleted." : inst.Kind is "deb" or "rpm" ? "\n\nThe system will ask for your password." : "";
+        var where = inst.Kind == "mac-app" ? $"\n\n{inst.LaunchPath} will be deleted." : inst.Kind is "deb" or "rpm" ? "\n\nThe system will ask for your password." :
+                    inst.Kind == "extension" ? $"\n\nIts folder is deleted. Also click Remove on {vm.Name} in your browser's Extensions page." : "";
         if (!await Dialogs.Confirm(this, $"Uninstall {vm.Name}?", $"The app is removed. Your own files and settings for {vm.Name} are kept.{where}", "Uninstall")) return;
         vm.Busy = true;
         vm.BusyText = "Uninstalling…";
@@ -437,6 +448,13 @@ public partial class MainWindow : Window
             await Dialogs.Info(this, "Shortcut added", $"Added “{name}” to your desktop.\n{path}");
         }
         catch (Exception ex) { await Dialogs.Info(this, "Couldn't create the shortcut", ex.Message); }
+    }
+
+    private async Task ShowAddToBrowserAsync(AppVM vm, bool justInstalled = false)
+    {
+        var folder = vm.ExtensionFolder;
+        if (folder == null || !Directory.Exists(folder)) { vm.Note = "The extension's folder is missing. Download it again."; return; }
+        await Dialogs.AddToBrowser(this, vm.Name, folder, justInstalled);
     }
 
     // =====================================================================
@@ -758,11 +776,12 @@ public partial class MainWindow : Window
     {
         PageApps.IsVisible = page == "apps";
         PageServers.IsVisible = page == "servers";
+        PageExtensions.IsVisible = page == "extensions";
         PageSoftware.IsVisible = page == "software";
         PageWeb.IsVisible = page == "web";
         PageDownloads.IsVisible = page == "downloads";
         PageSettings.IsVisible = page == "settings";
-        foreach (var (b, p) in new[] { (NavApps, "apps"), (NavServers, "servers"), (NavSoftware, "software"), (NavWeb, "web"), (NavDownloads, "downloads"), (NavSettings, "settings") })
+        foreach (var (b, p) in new[] { (NavApps, "apps"), (NavServers, "servers"), (NavExtensions, "extensions"), (NavSoftware, "software"), (NavWeb, "web"), (NavDownloads, "downloads"), (NavSettings, "settings") })
             b.Classes.Set("selected", p == page);
         if (page == "downloads") DownloadsFolderText.Text = $"Saving to {DownloadFolder}";
         if (page == "servers") _ = RefreshServerStatesAsync();
@@ -782,12 +801,15 @@ public partial class MainWindow : Window
             shown.Clear();
             foreach (var i in items) shown.Add(i);
         }
-        Fill(_appsShown, _apps.Where(a => Matches(a.Name, a.Description)));
+        Fill(_appsShown, _apps.Where(a => !a.IsExtension && Matches(a.Name, a.Description)));
+        Fill(_extensionsShown, _apps.Where(a => a.IsExtension && Matches(a.Name, a.Description)));
         Fill(_serversShown, _servers.Where(s => Matches(s.Name, s.App.Name)));
         Fill(_softwareShown, _software.Where(s => Matches(s.Name, s.Category)));
         Fill(_webShown, _web.Where(w => Matches(w.Name, w.Category, w.Host)));
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);
         AppsEmpty.IsVisible = _appsShown.Count == 0;
+        ExtensionsEmpty.IsVisible = _extensionsShown.Count == 0;
+        ExtensionsEmpty.Text = searching ? "No extensions match your search." : "No browser extensions in the catalog yet.";
         ServersEmpty.IsVisible = _serversShown.Count == 0;
         SoftwareEmpty.IsVisible = _softwareShown.Count == 0;
         SoftwareEmpty.Text = searching ? "No software matches your search." : "Nothing here yet. Use “Add software” to add any program on this computer.";
@@ -871,6 +893,7 @@ public partial class MainWindow : Window
             {
                 case "nav-apps": ShowPage("apps"); break;
                 case "nav-servers": ShowPage("servers"); break;
+                case "nav-extensions": ShowPage("extensions"); break;
                 case "nav-software": ShowPage("software"); break;
                 case "nav-web": ShowPage("web"); break;
                 case "nav-downloads": ShowPage("downloads"); break;
@@ -883,9 +906,14 @@ public partial class MainWindow : Window
                 case "apps-check": await RefreshReleasesAsync(manual: true); break;
                 case "app-primary" when ctx is AppVM a:
                     if (!a.IsInstalled || a.IsMissing || a.HasUpdate) await InstallAppAsync(a);
+                    else if (a.IsExtension) await ShowAddToBrowserAsync(a);
                     else await Report(AppManager.Launch(a.Installed!));
                     break;
-                case "app-launch" when ctx is AppVM a: await Report(AppManager.Launch(a.Installed!)); break;
+                case "app-launch" when ctx is AppVM a:
+                    if (a.IsExtension) await ShowAddToBrowserAsync(a);
+                    else await Report(AppManager.Launch(a.Installed!));
+                    break;
+                case "app-folder" when ctx is AppVM a: if (a.ExtensionFolder is { } ef) await Report(Platform.Open(ef)); break;
                 case "app-cancel" when ctx is AppVM a: a.Download?.Cts.Cancel(); break;
                 case "app-release" when ctx is AppVM a: await Report(Platform.Open(a.ReleasePageUrl)); break;
                 case "app-uninstall" when ctx is AppVM a: await UninstallAppAsync(a); break;

@@ -49,32 +49,45 @@ public static class SelfTest
             Check("Built-in catalog lists every app", vms.Count == catalog.Count && vms.Count > 5, $"{vms.Count} apps");
             Info($"Available on {Platform.Name}: {string.Join(", ", available)}");
             Info($"Coming soon to {Platform.Name}: {string.Join(", ", soon)}");
-            Check("DraftHawk shows as Coming soon (no build for this OS)", vms.Any(v => v.Key == "draftly" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
+            // Driven by the catalog, so apps gaining a macOS/Linux build don't break the test.
+            var shouldBeSoon = vms.Where(v => v.HasRepo && !v.Entry.ComingSoon && !v.IsExtension && Platform.BuildFor(v.Entry) == null).ToList();
+            Check("Apps without a build for this OS show “Coming soon to " + Platform.Name + "”",
+                  shouldBeSoon.All(v => v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"),
+                  string.Join(", ", shouldBeSoon.Select(v => v.Name)));
+            var withBuild = vms.Where(v => v.HasRepo && !v.Entry.ComingSoon && !v.IsExtension && Platform.BuildFor(v.Entry) is { AssetPattern.Length: > 0 }).ToList();
+            Check($"Apps with a {Platform.Name} build are available", withBuild.Count > 0 && withBuild.All(v => !v.IsComingSoon),
+                  string.Join(", ", withBuild.Select(v => v.Name)));
             Check("DawnHawk is available", vms.Any(v => v.Key == "larksong" && !v.IsComingSoon));
-            // Every Bytehawk app has been released (FrameHawk was the last one, in 1.9.17), so check an unreleased placeholder instead.
+            Check("RingHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "waylo" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
             var unreleased = new AppVM(new CatalogEntry { Id = "unreleased-test", Name = "Unreleased", Repo = "", AssetPattern = "*.exe", ComingSoon = true });
             Check("Unreleased apps show as Coming soon", unreleased.IsComingSoon && unreleased.ComingSoonText == "Coming soon");
-            Check("RingHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "waylo" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("NoteHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "notehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("PlanHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "planhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("PaperHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "paperhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("DataHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "datahawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("GridHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "gridhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("InboxHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "inboxhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("PrintHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "printhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("PixelHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "pixelhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("VectorHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "vectorhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("ClipHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "cliphawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("FlowHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "flowhawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("FrameHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "framehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("LensHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "lenshawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("PageHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "pagehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("CraftHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "crafthawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("WriteHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "writehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("WaveHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "wavehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            Check("SlideHawk (Windows only so far) shows as Coming soon to this OS", vms.Any(v => v.Key == "slidehawk" && v.IsComingSoon && v.ComingSoonText == $"Coming soon to {Platform.Name}"));
-            if (Platform.IsMac) Check("PortHawk is available on macOS", vms.Any(v => v.Key == "shoredrop" && !v.IsComingSoon));
-            if (Platform.IsLinux) Check("PortHawk is Coming soon on Linux", vms.Any(v => v.Key == "shoredrop" && v.IsComingSoon));
+
+            // ---- browser extensions: same zip on every system, on their own page ----
+            var extensions = vms.Where(v => v.IsExtension).ToList();
+            Check("Browser extensions are in the catalog (KeepHawk, SnipHawk)", extensions.Any(v => v.Key == "albumgrab") && extensions.Any(v => v.Key == "sniphawk"),
+                  string.Join(", ", extensions.Select(v => v.Name)));
+            Check("Browser extensions are available here (not Coming soon)", extensions.Count > 0 && extensions.All(v => !v.IsComingSoon && v.PrimaryText == "Download"));
+            {
+                var zip = Path.Combine(temp, "Ext-1.0.0.zip");
+                using (var z = System.IO.Compression.ZipFile.Open(zip, System.IO.Compression.ZipArchiveMode.Create))
+                {
+                    using (var w = new StreamWriter(z.CreateEntry("Ext/manifest.json").Open())) w.Write("{\"manifest_version\":3,\"name\":\"Ext\",\"version\":\"1.0.0\"}");
+                    using (var w = new StreamWriter(z.CreateEntry("Ext/icons/icon.txt").Open())) w.Write("x");
+                }
+                var extEntry = new CatalogEntry { Id = "selftest-ext", Name = "Self-test Extension", Repo = "x/y", AssetPattern = "Ext-*.zip", Kind = "extension" };
+                var rec = await AppManager.InstallAsync(extEntry, Platform.BuildFor(extEntry)!, zip, "v1.0.0", "Ext-1.0.0.zip", new Progress<string>());
+                var folder = AppManager.ExtensionFolder(extEntry);
+                Check("Extension zip unpacks (top folder flattened)", rec.Kind == "extension" && rec.InstallFolder == folder
+                      && File.Exists(Path.Combine(folder, "manifest.json")) && File.Exists(Path.Combine(folder, "icons", "icon.txt")), folder);
+                var vm = new AppVM(extEntry);
+                vm.Update(extEntry, rec, null);
+                Check("Installed extension offers “Add to browser”", vm.PrimaryText == "Add to browser" && vm.CanShowFolder && !vm.CanShortcut && !vm.IsMissing);
+                AppManager.UnpackExtension(zip, folder); // an update keeps the same folder
+                Check("Extension update keeps the same folder", File.Exists(Path.Combine(folder, "manifest.json")));
+                await AppManager.UninstallAsync(extEntry, rec);
+                Check("Extension uninstall removes the folder", !Directory.Exists(folder));
+                Info("Browsers found for “Add to browser”: " + string.Join(", ", Platform.ExtensionBrowsers().Select(b => b.Name).DefaultIfEmpty("none")));
+            }
             var servers = catalog.Where(e => e.Server != null).Select(e => new ServerVM(e)).ToList();
             Check("Servers available here (native or Docker)", servers.Count > 0 && servers.All(s => !s.IsComingSoon),
                   string.Join(", ", servers.Select(s => $"{s.Name}: {(s.HasNative ? "native" : "")}{(s.HasDocker ? " docker" : "")}")));

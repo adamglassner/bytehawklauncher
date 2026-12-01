@@ -102,6 +102,78 @@ public static class Dialogs
         await w.ShowDialog(owner);
     }
 
+    /// <summary>
+    /// "Add to browser" for an installed extension: the unpacked folder (copied for the browser's folder picker),
+    /// buttons that open each installed Chromium browser's Extensions page, and the steps for "Load unpacked".
+    /// </summary>
+    public static async Task AddToBrowser(Window owner, string name, string folder, bool justInstalled)
+    {
+        var title = $"Add {name} to your browser";
+        var w = MakeWindow(title, 600);
+        var status = new TextBlock { TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 0), IsVisible = false, Classes = { "subtle" } };
+        void Say(string? text) { status.Text = text ?? ""; status.IsVisible = !string.IsNullOrEmpty(text); }
+        async Task<bool> CopyFolder()
+        {
+            try { if (w.Clipboard != null) { await w.Clipboard.SetTextAsync(folder); return true; } }
+            catch { /* clipboard busy */ }
+            return false;
+        }
+
+        var box = new TextBox { Text = folder, IsReadOnly = true, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 0),
+                                FontFamily = new FontFamily("Menlo, DejaVu Sans Mono, monospace") };
+        var copy = Btn("Copy folder path");
+        copy.Click += async (_, _) => { if (await CopyFolder()) copy.Content = "Copied ✓"; };
+        var show = Btn(Platform.IsMac ? "Show in Finder" : "Open folder");
+        show.Click += (_, _) => Say(Platform.Open(folder));
+
+        var browsers = new WrapPanel { Margin = new Thickness(0, 14, 0, 0) };
+        var found = Platform.ExtensionBrowsers();
+        foreach (var (browserName, program, page) in found)
+        {
+            var b = Btn($"Open {browserName}", accent: browsers.Children.Count == 0);
+            b.Margin = new Thickness(0, 0, 8, 8);
+            b.Click += async (_, _) =>
+            {
+                await CopyFolder();
+                // Browsers only open their own chrome:// (edge://, brave://) pages when the page is passed on the command line.
+                var error = Platform.Start(program, new[] { page });
+                Say(error ?? $"Opened {browserName}'s Extensions page. The folder path is copied: paste it in the “Load unpacked” folder picker.");
+            };
+            browsers.Children.Add(b);
+        }
+        if (found.Count == 0)
+            browsers.Children.Add(new TextBlock { TextWrapping = TextWrapping.Wrap, Classes = { "subtle" },
+                Text = "No Chrome, Edge, Brave or Chromium found on this computer. Install one, or open your browser's Extensions page yourself." });
+
+        var steps = new TextBlock
+        {
+            TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 14, 0, 0),
+            Text = "1.  Open your browser's Extensions page (buttons above).\n" +
+                   "2.  Turn on Developer mode (top right).\n" +
+                   "3.  Click “Load unpacked” and choose the folder above.\n\n" +
+                   $"Updates from the launcher go into the same folder, so you only do this once. To remove {name}, click Remove on its card in the Extensions page.",
+        };
+        var close = Btn("Close");
+        close.Click += (_, _) => w.Close();
+        var heading = justInstalled ? $"{name} is downloaded. Add it to your browser" : title;
+        w.Content = new StackPanel
+        {
+            Margin = new Thickness(24, 20, 24, 22),
+            Children =
+            {
+                Heading(heading),
+                Body("Extension folder:"),
+                box,
+                new StackPanel { Orientation = Orientation.Horizontal, Spacing = 8, Margin = new Thickness(0, 8, 0, 0), Children = { copy, show } },
+                browsers,
+                steps,
+                status,
+                Buttons(close),
+            },
+        };
+        await w.ShowDialog(owner);
+    }
+
     // ---------------- forms ----------------
 
     internal sealed class Form
