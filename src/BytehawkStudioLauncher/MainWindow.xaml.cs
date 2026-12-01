@@ -326,7 +326,7 @@ public partial class MainWindow : Window
     {
         Id = "discshelf",
         Name = "DiscHawk",
-        Description = "Music player for the music on your computer: Genre, Artist and Album browsing, album art, and Light, Dark or Classic (Songbird) themes. Plays MP3, AAC, FLAC, Ogg, Opus and WAV.",
+        Description = "Music player for the music on your computer: albums, artists, playlists, Up Next, ratings, lyrics, a visualizer, gapless playback and crossfade, an equalizer, radio and Last.fm scrobbling, with a choice of interfaces in light and dark. Plays MP3, AAC, FLAC, Ogg, Opus and WAV.",
         Repo = "adamglassner/discshelf",
         AssetPattern = "DiscHawk-*-win-x64.zip;DiscHawk-*-Setup.exe",
         Exe = "DiscHawk.exe",
