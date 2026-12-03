@@ -535,11 +535,31 @@ public partial class MainWindow : Window
     {
         Id = "notehawk",
         Name = "NoteHawk",
-        Description = "Notes app that works like Evernote and OneNote together: notebook stacks, section groups, pages and subpages, tags, favorites, saved searches, links between pages and an outline. Pictures, checklists, Tasks, import from Evernote/OneNote/Word and export to Word/PDF.",
+        Description = "Notes app that works like Evernote and OneNote together: notebook stacks, section groups, pages and subpages, tags, favorites, saved searches, links between pages and an outline. Templates, a calendar with daily journal pages, meeting notes and reminders, the Trash and page history. Pictures, checklists you can link to TaskHawk, import from Evernote/OneNote/Word and export to Word/PDF. Optional NoteHawk Server syncs your notebooks between PCs and shares notebooks with other people, end-to-end encrypted.",
         Repo = "adamglassner/notehawk",
         AssetPattern = "NoteHawk-*-win-x64.zip;NoteHawk-*-Setup.exe",
         Exe = "NoteHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/notehawk/main/assets/notehawk-256.png",
+        Server = NoteHawkServer(),
+    };
+
+    /// <summary>NoteHawk Server (added in 1.9.18): self-hosted, end-to-end encrypted sync and shared notebooks for NoteHawk.</summary>
+    private static ServerDownload NoteHawkServer() => new()
+    {
+        Name = "NoteHawk Server",
+        Description = "Run your own server to keep NoteHawk notebooks the same on every PC and share notebooks with family or coworkers (can edit or can view), with an account for each person and a web panel to run it. Notes are encrypted on each PC before they're sent, so the server can't read them. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        Repo = "adamglassner/notehawk",
+        TagPrefix = "server-v",
+        WindowsAsset = "NoteHawkServer-*-Setup.exe",
+        DockerImage = "ghcr.io/adamglassner/notehawk-server",
+        Port = 8686,
+        GuideUrl = "https://github.com/adamglassner/notehawk/blob/main/server/README.md",
+        WindowsUninstallKey = "{132C0151-ED7F-4D83-A9F9-E382961B98B6}_is1",
+        WindowsDataFolder = @"%ProgramData%\NoteHawk Server",
+        LinuxAsset = "NoteHawkServer-*-linux-{arch}.tar.gz",
+        LinuxInstallDir = "/opt/notehawk-server",
+        LinuxService = "notehawk-server",
+        DockerName = "notehawk",
     };
 
     /// <summary>PlanHawk (1.8.2): Microsoft Project replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>

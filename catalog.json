@@ -264,11 +264,27 @@
     {
       "id": "notehawk",
       "name": "NoteHawk",
-      "description": "Notes app that works like Evernote and OneNote together: notebook stacks, section groups, pages and subpages, tags, favorites, saved searches, links between pages and an outline. Pictures, checklists, Tasks, import from Evernote/OneNote/Word and export to Word/PDF.",
+      "description": "Notes app that works like Evernote and OneNote together: notebook stacks, section groups, pages and subpages, tags, favorites, saved searches, links between pages and an outline. Templates, a calendar with daily journal pages, meeting notes and reminders, the Trash and page history. Pictures, checklists you can link to TaskHawk, import from Evernote/OneNote/Word and export to Word/PDF. Optional NoteHawk Server syncs your notebooks between PCs and shares notebooks with other people, end-to-end encrypted.",
       "repo": "adamglassner/notehawk",
       "assetPattern": "NoteHawk-*-win-x64.zip;NoteHawk-*-Setup.exe",
       "exe": "NoteHawk.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/notehawk/main/assets/notehawk-256.png"
+      "icon": "https://raw.githubusercontent.com/adamglassner/notehawk/main/assets/notehawk-256.png",
+      "server": {
+        "name": "NoteHawk Server",
+        "description": "Run your own server to keep NoteHawk notebooks the same on every PC and share notebooks with family or coworkers (can edit or can view), with an account for each person and a web panel to run it. Notes are encrypted on each PC before they're sent, so the server can't read them. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        "repo": "adamglassner/notehawk",
+        "tagPrefix": "server-v",
+        "windowsAsset": "NoteHawkServer-*-Setup.exe",
+        "dockerImage": "ghcr.io/adamglassner/notehawk-server",
+        "port": 8686,
+        "guideUrl": "https://github.com/adamglassner/notehawk/blob/main/server/README.md",
+        "windowsUninstallKey": "{132C0151-ED7F-4D83-A9F9-E382961B98B6}_is1",
+        "windowsDataFolder": "%ProgramData%\\NoteHawk Server",
+        "linuxAsset": "NoteHawkServer-*-linux-{arch}.tar.gz",
+        "linuxInstallDir": "/opt/notehawk-server",
+        "linuxService": "notehawk-server",
+        "dockerName": "notehawk"
+      }
     },
     {
       "id": "crafthawk",
