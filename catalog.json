@@ -395,6 +395,15 @@
       "icon": "https://raw.githubusercontent.com/adamglassner/FrameHawk/main/assets/framehawk-256.png"
     },
     {
+      "id": "vaulthawk",
+      "name": "VaultHawk",
+      "description": "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault locked by your master password, with a password and passphrase generator, one-time codes and a Security report for weak, reused and old passwords. Early preview shell: a made-up sample vault (any password unlocks it) where revealing and copying secrets, live one-time codes, search, the generator and the Security report work; your own encrypted vault, autofill, passkeys, sharing and sync are coming soon.",
+      "repo": "adamglassner/VaultHawk",
+      "assetPattern": "VaultHawk-*-win-x64.zip;VaultHawk-*-Setup.exe",
+      "exe": "VaultHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/assets/vaulthawk-256.png"
+    },
+    {
       "id": "waylo",
       "name": "RingHawk",
       "description": "Video calls, voice calls and chat with your family and friends. Early preview: the Chats page shows sample conversations, and calling, chatting, contacts, meetings and voicemail are coming soon.",

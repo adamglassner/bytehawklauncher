@@ -264,6 +264,7 @@ public partial class MainWindow : Window
             FlowHawk(),
             LensHawk(),
             FrameHawk(),
+            VaultHawk(),
         },
     };
 
@@ -656,6 +657,18 @@ public partial class MainWindow : Window
         AssetPattern = "FrameHawk-*-win-x64.zip;FrameHawk-*-Setup.exe",
         Exe = "FrameHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/FrameHawk/main/assets/framehawk-256.png",
+    };
+
+    /// <summary>VaultHawk (1.9.19): password manager (early preview shell).</summary>
+    private static CatalogEntry VaultHawk() => new()
+    {
+        Id = "vaulthawk",
+        Name = "VaultHawk",
+        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault locked by your master password, with a password and passphrase generator, one-time codes and a Security report for weak, reused and old passwords. Early preview shell: a made-up sample vault (any password unlocks it) where revealing and copying secrets, live one-time codes, search, the generator and the Security report work; your own encrypted vault, autofill, passkeys, sharing and sync are coming soon.",
+        Repo = "adamglassner/VaultHawk",
+        AssetPattern = "VaultHawk-*-win-x64.zip;VaultHawk-*-Setup.exe",
+        Exe = "VaultHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/assets/vaulthawk-256.png",
     };
 
     /// <summary>LensHawk (1.9.16): photo management and editing like Lightroom (early preview shell; was "Coming soon" before).</summary>
