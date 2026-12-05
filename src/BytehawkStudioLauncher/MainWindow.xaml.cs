@@ -665,11 +665,31 @@ public partial class MainWindow : Window
     {
         Id = "vaulthawk",
         Name = "VaultHawk",
-        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Unlock with Windows Hello, import from browsers and other password managers, encrypted backups, breach checks, auto-type, passkeys, one-time codes, password history and a Security report. The VaultHawk browser extension (on the Browser Extensions page) fills logins and passkeys in Chrome, Edge, Brave and Firefox.",
+        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Unlock with Windows Hello, import from browsers and other password managers, encrypted backups, breach checks, auto-type, passkeys, one-time codes, password history and a Security report. Optional VaultHawk Server syncs your vault between PCs, end-to-end encrypted, with shared family collections, Secure Send links and emergency access. The VaultHawk browser extension (on the Browser Extensions page) fills logins and passkeys in Chrome, Edge, Brave and Firefox.",
         Repo = "adamglassner/VaultHawk",
         AssetPattern = "VaultHawk-*-win-x64.zip;VaultHawk-*-Setup.exe",
         Exe = "VaultHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/assets/vaulthawk-256.png",
+        Server = VaultHawkServer(),
+    };
+
+    /// <summary>VaultHawk Server (1.9.21): self-hosted, end-to-end encrypted sync, sharing, Secure Send and emergency access for VaultHawk.</summary>
+    private static ServerDownload VaultHawkServer() => new()
+    {
+        Name = "VaultHawk Server",
+        Description = "Run your own server to keep your VaultHawk vault the same on every PC, share collections with your family, send passwords and files with links that expire, and set up emergency access, with an account for each person and a web panel to run it. Everything is encrypted on each PC before it's sent, so the server can't read it. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        Repo = "adamglassner/VaultHawk",
+        TagPrefix = "server-v",
+        WindowsAsset = "VaultHawkServer-*-Setup.exe",
+        DockerImage = "ghcr.io/adamglassner/vaulthawk-server",
+        Port = 8590,
+        GuideUrl = "https://github.com/adamglassner/VaultHawk/blob/main/server/README.md",
+        WindowsUninstallKey = "{686AB63D-5A70-4066-8D06-DD3F5ECFAC64}_is1",
+        WindowsDataFolder = @"%ProgramData%\VaultHawk Server",
+        LinuxAsset = "VaultHawkServer-*-linux-{arch}.tar.gz",
+        LinuxInstallDir = "/opt/vaulthawk-server",
+        LinuxService = "vaulthawk-server",
+        DockerName = "vaulthawk",
     };
 
     /// <summary>LensHawk (1.9.16): photo management and editing like Lightroom (early preview shell; was "Coming soon" before).</summary>

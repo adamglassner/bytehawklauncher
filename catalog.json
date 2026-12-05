@@ -397,11 +397,27 @@
     {
       "id": "vaulthawk",
       "name": "VaultHawk",
-      "description": "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Unlock with Windows Hello, import from browsers and other password managers, encrypted backups, breach checks, auto-type, passkeys, one-time codes, password history and a Security report. The VaultHawk browser extension (on the Browser Extensions page) fills logins and passkeys in Chrome, Edge, Brave and Firefox.",
+      "description": "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Unlock with Windows Hello, import from browsers and other password managers, encrypted backups, breach checks, auto-type, passkeys, one-time codes, password history and a Security report. Optional VaultHawk Server syncs your vault between PCs, end-to-end encrypted, with shared family collections, Secure Send links and emergency access. The VaultHawk browser extension (on the Browser Extensions page) fills logins and passkeys in Chrome, Edge, Brave and Firefox.",
       "repo": "adamglassner/VaultHawk",
       "assetPattern": "VaultHawk-*-win-x64.zip;VaultHawk-*-Setup.exe",
       "exe": "VaultHawk.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/assets/vaulthawk-256.png"
+      "icon": "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/assets/vaulthawk-256.png",
+      "server": {
+        "name": "VaultHawk Server",
+        "description": "Run your own server to keep your VaultHawk vault the same on every PC, share collections with your family, send passwords and files with links that expire, and set up emergency access, with an account for each person and a web panel to run it. Everything is encrypted on each PC before it's sent, so the server can't read it. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        "repo": "adamglassner/VaultHawk",
+        "tagPrefix": "server-v",
+        "windowsAsset": "VaultHawkServer-*-Setup.exe",
+        "dockerImage": "ghcr.io/adamglassner/vaulthawk-server",
+        "port": 8590,
+        "guideUrl": "https://github.com/adamglassner/VaultHawk/blob/main/server/README.md",
+        "windowsUninstallKey": "{686AB63D-5A70-4066-8D06-DD3F5ECFAC64}_is1",
+        "windowsDataFolder": "%ProgramData%\\VaultHawk Server",
+        "linuxAsset": "VaultHawkServer-*-linux-{arch}.tar.gz",
+        "linuxInstallDir": "/opt/vaulthawk-server",
+        "linuxService": "vaulthawk-server",
+        "dockerName": "vaulthawk"
+      }
     },
     {
       "id": "waylo",
