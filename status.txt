@@ -1,0 +1,6 @@
+commit=5306331b0f08bd673444873070094ab60ca2853a
+version=1.2.0
+release=true
+macos=success
+linux=success
+run=https://github.com/adamglassner/bytehawklauncher/actions/runs/47535964370
