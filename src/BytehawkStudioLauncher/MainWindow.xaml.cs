@@ -267,6 +267,7 @@ public partial class MainWindow : Window
             LensHawk(),
             FrameHawk(),
             VaultHawk(),
+            DayHawk(),
         },
     };
 
@@ -659,6 +660,18 @@ public partial class MainWindow : Window
         AssetPattern = "FrameHawk-*-win-x64.zip;FrameHawk-*-Setup.exe",
         Exe = "FrameHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/FrameHawk/main/assets/framehawk-256.png",
+    };
+
+    /// <summary>DayHawk (1.9.24): calendar that links with the other Bytehawk apps' calendars (early preview shell).</summary>
+    private static CatalogEntry DayHawk() => new()
+    {
+        Id = "dayhawk",
+        Name = "DayHawk",
+        Description = "Calendar that works on its own or links with the calendars and dates in your other Bytehawk apps: TaskHawk due dates, PlanHawk milestones, NoteHawk reminders, InboxHawk meetings, GuardHawk inspections, LedgerHawk bills, BoardHawk cards and more, on one calendar with two-way sync. Early preview shell: a sample calendar on the Home, Month, Agenda and Linked apps pages, with event details, show/hide calendars and linked-app sample dates; adding events, saving, real linking and the Day, Week and Year views are coming soon.",
+        Repo = "adamglassner/DayHawk",
+        AssetPattern = "DayHawk-*-win-x64.zip;DayHawk-*-Setup.exe",
+        Exe = "DayHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/DayHawk/main/assets/dayhawk-256.png",
     };
 
     /// <summary>VaultHawk (1.9.19): password manager (early preview shell).</summary>

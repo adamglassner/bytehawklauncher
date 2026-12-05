@@ -420,6 +420,15 @@
       }
     },
     {
+      "id": "dayhawk",
+      "name": "DayHawk",
+      "description": "Calendar that works on its own or links with the calendars and dates in your other Bytehawk apps: TaskHawk due dates, PlanHawk milestones, NoteHawk reminders, InboxHawk meetings, GuardHawk inspections, LedgerHawk bills, BoardHawk cards and more, on one calendar with two-way sync. Early preview shell: a sample calendar on the Home, Month, Agenda and Linked apps pages, with event details, show/hide calendars and linked-app sample dates; adding events, saving, real linking and the Day, Week and Year views are coming soon.",
+      "repo": "adamglassner/DayHawk",
+      "assetPattern": "DayHawk-*-win-x64.zip;DayHawk-*-Setup.exe",
+      "exe": "DayHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/DayHawk/main/assets/dayhawk-256.png"
+    },
+    {
       "id": "waylo",
       "name": "RingHawk",
       "description": "Video calls, voice calls and chat with your family and friends. Early preview: the Chats page shows sample conversations, and calling, chatting, contacts, meetings and voicemail are coming soon.",
