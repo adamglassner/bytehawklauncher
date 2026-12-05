@@ -664,7 +664,7 @@ public partial class MainWindow : Window
     {
         Id = "vaulthawk",
         Name = "VaultHawk",
-        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault locked by your master password, with a password and passphrase generator, one-time codes and a Security report for weak, reused and old passwords. Early preview shell: a made-up sample vault (any password unlocks it) where revealing and copying secrets, live one-time codes, search, the generator and the Security report work; your own encrypted vault, autofill, passkeys, sharing and sync are coming soon.",
+        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Add and edit items, one-time codes, password history, a Trash, a password and passphrase generator and a Security report for weak, reused and old passwords. Locks itself after 15 minutes idle, when Windows locks and when the PC sleeps. Early preview: autofill, passkeys, importing, sharing and sync are coming soon.",
         Repo = "adamglassner/VaultHawk",
         AssetPattern = "VaultHawk-*-win-x64.zip;VaultHawk-*-Setup.exe",
         Exe = "VaultHawk.exe",
