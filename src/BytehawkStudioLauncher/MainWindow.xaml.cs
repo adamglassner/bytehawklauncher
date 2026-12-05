@@ -268,6 +268,7 @@ public partial class MainWindow : Window
             FrameHawk(),
             VaultHawk(),
             DayHawk(),
+            ContactHawk(),
         },
     };
 
@@ -660,6 +661,18 @@ public partial class MainWindow : Window
         AssetPattern = "FrameHawk-*-win-x64.zip;FrameHawk-*-Setup.exe",
         Exe = "FrameHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/FrameHawk/main/assets/framehawk-256.png",
+    };
+
+    /// <summary>ContactHawk (1.9.25): contacts app that stores locally or syncs with a server and links with the other Bytehawk apps (early preview shell).</summary>
+    private static CatalogEntry ContactHawk() => new()
+    {
+        Id = "contacthawk",
+        Name = "ContactHawk",
+        Description = "Contacts app that keeps people on this PC or syncs them with your own ContactHawk Server, and can link with the other Bytehawk apps: InboxHawk, RingHawk, DayHawk, VaultHawk, LedgerHawk and TaskHawk. Early preview shell: a sample address book with groups, live search, contact cards with copyable details, favorites, related people and a Birthdays page; adding and editing contacts, saving, server sync, importing and real app links are coming soon.",
+        Repo = "adamglassner/ContactHawk",
+        AssetPattern = "ContactHawk-*-win-x64.zip;ContactHawk-*-Setup.exe",
+        Exe = "ContactHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/ContactHawk/main/assets/contacthawk-256.png",
     };
 
     /// <summary>DayHawk (1.9.24): calendar that links with the other Bytehawk apps' calendars (early preview shell).</summary>

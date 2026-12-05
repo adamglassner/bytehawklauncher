@@ -429,6 +429,15 @@
       "icon": "https://raw.githubusercontent.com/adamglassner/DayHawk/main/assets/dayhawk-256.png"
     },
     {
+      "id": "contacthawk",
+      "name": "ContactHawk",
+      "description": "Contacts app that keeps people on this PC or syncs them with your own ContactHawk Server, and can link with the other Bytehawk apps: InboxHawk, RingHawk, DayHawk, VaultHawk, LedgerHawk and TaskHawk. Early preview shell: a sample address book with groups, live search, contact cards with copyable details, favorites, related people and a Birthdays page; adding and editing contacts, saving, server sync, importing and real app links are coming soon.",
+      "repo": "adamglassner/ContactHawk",
+      "assetPattern": "ContactHawk-*-win-x64.zip;ContactHawk-*-Setup.exe",
+      "exe": "ContactHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/ContactHawk/main/assets/contacthawk-256.png"
+    },
+    {
       "id": "waylo",
       "name": "RingHawk",
       "description": "Video calls, voice calls and chat with your family and friends. Early preview: the Chats page shows sample conversations, and calling, chatting, contacts, meetings and voicemail are coming soon.",
