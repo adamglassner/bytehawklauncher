@@ -246,6 +246,7 @@ public partial class MainWindow : Window
             RingHawk(),
             KeepHawk(),
             SnipHawk(),
+            VaultHawkExtension(),
             NoteHawk(),
             PlanHawk(),
             PaperHawk(),
@@ -664,7 +665,7 @@ public partial class MainWindow : Window
     {
         Id = "vaulthawk",
         Name = "VaultHawk",
-        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Add and edit items, one-time codes, password history, a Trash, a password and passphrase generator and a Security report for weak, reused and old passwords. Locks itself after 15 minutes idle, when Windows locks and when the PC sleeps. Early preview: autofill, passkeys, importing, sharing and sync are coming soon.",
+        Description = "Password manager: logins, payment cards, identities, secure notes, SSH keys, Wi-Fi networks, software licenses and bank accounts in one vault, saved on your PC and encrypted with AES-256 using a key made from your master password with Argon2id. Unlock with Windows Hello, import from browsers and other password managers, encrypted backups, breach checks, auto-type, passkeys, one-time codes, password history and a Security report. The VaultHawk browser extension (on the Browser Extensions page) fills logins and passkeys in Chrome, Edge, Brave and Firefox.",
         Repo = "adamglassner/VaultHawk",
         AssetPattern = "VaultHawk-*-win-x64.zip;VaultHawk-*-Setup.exe",
         Exe = "VaultHawk.exe",
@@ -801,6 +802,18 @@ public partial class MainWindow : Window
         Repo = "adamglassner/SnipHawk",
         AssetPattern = "SnipHawk-*.zip;!*-firefox.zip",
         Icon = "https://raw.githubusercontent.com/adamglassner/SnipHawk/main/extension/icons/icon128.png",
+        Kind = "extension",
+    };
+
+    /// <summary>VaultHawk extension — the VaultHawk password manager's browser extension, on the Browser Extensions page (since 1.9.20).</summary>
+    private static CatalogEntry VaultHawkExtension() => new()
+    {
+        Id = "vaulthawk-extension",
+        Name = "VaultHawk extension",
+        Description = "Browser extension for the VaultHawk password manager (Chrome, Edge and Brave): fills logins, one-time codes, cards and addresses on the right sites, saves new logins and password changes, suggests strong passwords, and keeps your passkeys in VaultHawk. Needs the VaultHawk app (0.4 or later). Also available for Firefox.",
+        Repo = "adamglassner/VaultHawk",
+        AssetPattern = "VaultHawk-Extension-*.zip;!*-firefox.zip",
+        Icon = "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/extension/icons/icon128.png",
         Kind = "extension",
     };
 
