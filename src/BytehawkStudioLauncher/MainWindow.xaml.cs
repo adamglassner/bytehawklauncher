@@ -269,6 +269,7 @@ public partial class MainWindow : Window
             VaultHawk(),
             DayHawk(),
             ContactHawk(),
+            GlobeHawk(),
         },
     };
 
@@ -661,6 +662,18 @@ public partial class MainWindow : Window
         AssetPattern = "FrameHawk-*-win-x64.zip;FrameHawk-*-Setup.exe",
         Exe = "FrameHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/FrameHawk/main/assets/framehawk-256.png",
+    };
+
+    /// <summary>GlobeHawk (1.9.26): Earth and maps in one app, like Google Earth and Google Maps (early preview shell).</summary>
+    private static CatalogEntry GlobeHawk() => new()
+    {
+        Id = "globehawk",
+        Name = "GlobeHawk",
+        Description = "Earth and maps in one app, like Google Earth and Google Maps together: a 3D globe you can spin, zoom and fly around with guided tours, and a flat world map with search, map styles, saved places and a scale bar in miles and kilometers. Early preview shell: a simplified built-in world with 80 cities and 27 sample places, where flying to places, search, tours, saved lists and the Default, Satellite and Terrain styles work; real imagery, street maps, directions, Street View, explore nearby, projects, measuring, world holidays and offline maps are coming soon.",
+        Repo = "adamglassner/GlobeHawk",
+        AssetPattern = "GlobeHawk-*-win-x64.zip;GlobeHawk-*-Setup.exe",
+        Exe = "GlobeHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/GlobeHawk/main/assets/globehawk-256.png",
     };
 
     /// <summary>ContactHawk (1.9.25): contacts app that stores locally or syncs with a server and links with the other Bytehawk apps (early preview shell).</summary>
