@@ -1,0 +1,82 @@
+Bytehawk Studio Launcher 1.9.22 self-test 2026-12-05 15:24:55Z
+PASS  Version is set  — 1.9.22
+PASS  Parse repo URL  — owner/repo
+PASS  Parse repo /releases URL  — owner/repo
+PASS  Parse owner/repo  — owner/repo
+PASS  Reject non-repo text
+PASS  Version compare v1.3.0 > 1.2.0
+PASS  Version compare 1.10 > 1.9
+PASS  Sort by name (A–Z, ignoring case)  — alpha,Bravo,Charlie
+PASS  Sort by last used (newest first, never used last)  — Bravo,Charlie,alpha
+PASS  Sort by last updated (newest first, unknown last)  — alpha,Charlie,Bravo
+PASS  Unknown sort setting falls back to name
+PASS  Version compare v1.0.0 == 1.0.0
+PASS  URL without scheme gets https://
+PASS  URL with path kept
+PASS  URL localhost:3000 accepted
+PASS  Invalid URL rejected  — A web address can't contain spaces.
+PASS  Host without dot rejected
+PASS  Asset pattern with exclude
+PASS  Asset pattern zip
+PASS  Asset pattern no match
+PASS  JSON save/load
+PASS  Extension unpacked with its manifest.json  — C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-fb8b75c4\apps\albumgrab\extension
+PASS  Extension keeps the same folder on update  — C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-fb8b75c4\apps\albumgrab\extension
+PASS  Extension update replaced its files
+PASS  Only the extension folder is kept
+PASS  Catalog kind "extension" is recognized
+PASS  Extension uninstall
+PASS  KeepHawk release has KeepHawk-*.zip  — KeepHawk-2.3.0.zip
+PASS  KeepHawk download verified
+PASS  KeepHawk unpacks with manifest.json at the top  — C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-fb8b75c4\apps\albumgrab-real\extension
+PASS  SnipHawk release has the Chrome/Edge SnipHawk-*.zip  — SnipHawk-1.3.0.zip
+PASS  SnipHawk download verified
+PASS  SnipHawk unpacks with manifest.json at the top  — C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-fb8b75c4\apps\sniphawk-real\extension
+PASS  Latest tag from github.com (no API)  — v0.16.0
+PASS  GitHub repo lookup  — guardrailehs
+PASS  GitHub latest release  — v0.16.0
+PASS  Tag check agrees with the API  — v0.16.0 vs v0.16.0
+PASS  Conditional request (ETag)  — NotModified
+PASS  Catalog pattern picks the Setup .exe  — GuardHawk-0.16.0-Setup.exe
+PASS  Portable .zip asset present  — GuardHawk-0.16.0-win-x64.zip
+PASS  Download Setup .exe from GitHub  — 112194667 of 112194667 bytes, 23 progress reports
+PASS  Progress reported total
+PASS  Download size + SHA-256 verified  — sha256:2b0720b28cbef67ac5c89c777b049710de36508fa65903b01c46b9e5c4ccf358
+PASS  Corrupted download rejected  — the downloaded file is damaged (checksum mismatch)
+PASS  Detects Inno Setup  — inno
+PASS  Silent install  — C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-fb8b75c4\apps\guardrail-ehs\app\GuardHawk.exe
+PASS  Finds GuardHawk.exe
+PASS  Not reported as running
+PASS  Icon read from installed program
+PASS  Reinstall over existing copy (update path)
+PASS  Uninstall removes the app folder
+PASS  Zip size + SHA-256 verified
+PASS  Zip install finds GuardHawk.exe  — C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-fb8b75c4\apps\guardrail-zip\v0.16.0\GuardHawk.exe
+PASS  Zip uninstall
+PASS  Cancel download cleans up
+PASS  Icon links parsed (SVG skipped, touch icon preferred)  — /f32.png=132, /touch.png=300
+PASS  Web app icon from https://github.com  — 9080 bytes
+PASS  Web app icon from https://www.wikipedia.org  — 1859 bytes
+PASS  No icon for unreachable site
+PASS  Store app version from package name
+PASS  Store app id detection
+PASS  List installed Store apps  — 6 found, 6 with icons; e.g. Feedback Hub, Get Started, Settings
+PASS  Installed Store app is detected  — Microsoft.WindowsFeedbackHub_8wekyb3d8bbwe!App
+PASS  Missing Store app is detected as missing
+PASS  Version read from an .exe  — notepad.exe = 10.0.26100.32860
+PASS  Create .lnk shortcut  — C:\Windows\System32\notepad.exe
+PASS  Shortcut run-as-admin flag
+PASS  Create .url shortcut with icon
+PASS  Start menu lookup runs
+PASS  Web apps JSON export/import
+PASS  Web apps bookmarks.html export/import  — Example|Productivity|https://example.com/; Docs & Notes||https://docs.example.org/a?b=1
+PASS  Import browser bookmarks (folders → categories, skips javascript:)  — Mail|; Learning & More|School
+PASS  Duplicate detection ignores www/scheme/slash
+PASS  Online catalog.json parses  — 37 apps, 0 coming soon
+PASS  GuardHawk is the first app  — GuardHawk
+PASS  No sample entries left
+PASS  Online catalog lists KeepHawk as a browser extension
+PASS  Online catalog lists SnipHawk as a browser extension
+PASS  Launcher update repo reachable  — latest v1.9.21, newer than 1.9.22: False
+PASS  Launcher release has a Setup .exe  — BytehawkStudioLauncher-1.9.21-Setup.exe
+ALL PASSED
