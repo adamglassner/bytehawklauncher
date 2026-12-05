@@ -178,6 +178,7 @@ public partial class SoftwareDialog : Window
             {
                 Id = _editing?.Id ?? Guid.NewGuid().ToString("N"),
                 AddedAt = _editing?.AddedAt ?? DateTime.Now,
+                LastLaunched = _editing?.LastLaunched,
                 AppId = _appId,
                 Path = "",
                 Name = NameBox.Text.Trim(),
@@ -204,6 +205,7 @@ public partial class SoftwareDialog : Window
         {
             Id = _editing?.Id ?? Guid.NewGuid().ToString("N"),
             AddedAt = _editing?.AddedAt ?? DateTime.Now,
+                LastLaunched = _editing?.LastLaunched,
             Path = path,
             Name = NameBox.Text.Trim(),
             Arguments = ArgsBox.Text.Trim(),

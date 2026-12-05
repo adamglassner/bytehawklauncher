@@ -85,6 +85,8 @@ public partial class WebAppDialog : Window
         {
             Id = _editing?.Id ?? Guid.NewGuid().ToString("N"),
             AddedAt = _editing?.AddedAt ?? DateTime.Now,
+            LastLaunched = _editing?.LastLaunched,
+            UpdatedAt = _editing != null ? DateTime.Now : null,
             Name = name,
             Url = url,
             Description = DescriptionBox.Text.Trim(),

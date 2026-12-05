@@ -24,6 +24,8 @@ The macOS and Linux launcher has its own releases (tags `desktop-v…`), so they
 
 Built with C# / WPF on .NET 8 and published as a self-contained single-file `.exe`, so the PC doesn't need .NET installed. The macOS and Linux launcher is a separate app (see [below](#macos-and-linux-launcher)).
 
+**Sorting:** Bytehawk Apps, Browser Extensions, My Software and Web Apps each have **Sort by** chips under the page title: **Name** (A–Z, the default), **Last used** (what you started from the launcher most recently first; never-used items after them) and **Last updated** (Bytehawk apps: when their latest release came out; My Software: when the program file last changed, so updated software moves up; Web Apps: when you last edited the bookmark, or added it). Each page remembers its choice (Windows 1.9.22, macOS/Linux 1.2.0). "Coming soon" apps always come after the ones you can get, and on Windows My Software and Web Apps stay grouped by category, sorted inside each group.
+
 **Categories:** give My Software and Web Apps entries a category (Productivity, Education, Games and so on, or type your own). Cards are grouped under category headings, and filter chips at the top of each page show one category at a time. Search matches categories too.
 
 **Shortcuts:** every card has a **Create desktop shortcut** button (monitor icon). Programs get a `.lnk`, keeping their arguments and "Run as administrator". Store apps get a `.lnk` that opens them by app ID. Web apps get a `.url` that opens in your browser, with the site's icon. When the launcher installs a Bytehawk app, it adds the app to the **Start menu** (`Programs\Bytehawk Studio\`) unless the app's own installer already did. Uninstalling from the launcher removes that entry again.

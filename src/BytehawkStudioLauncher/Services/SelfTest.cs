@@ -44,6 +44,18 @@ public static class SelfTest
             Check("Reject non-repo text", !GitHubService.TryParseRepo("hello world", out _));
             Check("Version compare v1.3.0 > 1.2.0", GitHubService.CompareVersions("v1.3.0", "1.2.0") > 0);
             Check("Version compare 1.10 > 1.9", GitHubService.CompareVersions("1.10", "1.9") > 0);
+
+            // ---- sort orders (Name / Last used / Last updated) ----
+            {
+                var now = DateTime.Now;
+                var items = new (string N, DateTime? U, DateTime? D)[] { ("Charlie", now.AddDays(-1), now.AddDays(-30)), ("alpha", null, now), ("Bravo", now, null) };
+                string Order(string mode) => string.Join(",", items.Order(Comparer<(string N, DateTime? U, DateTime? D)>.Create((a, b) =>
+                    SortModes.Compare(mode, a.N, a.U, a.D, b.N, b.U, b.D))).Select(i => i.N));
+                Check("Sort by name (A–Z, ignoring case)", Order(SortModes.Name) == "alpha,Bravo,Charlie", Order(SortModes.Name));
+                Check("Sort by last used (newest first, never used last)", Order(SortModes.LastUsed) == "Bravo,Charlie,alpha", Order(SortModes.LastUsed));
+                Check("Sort by last updated (newest first, unknown last)", Order(SortModes.LastUpdated) == "alpha,Charlie,Bravo", Order(SortModes.LastUpdated));
+                Check("Unknown sort setting falls back to name", SortModes.Normalize("Whatever") == SortModes.Name && SortModes.Normalize(null) == SortModes.Name);
+            }
             Check("Version compare v1.0.0 == 1.0.0", GitHubService.CompareVersions("v1.0.0", "1.0.0") == 0);
             Check("URL without scheme gets https://", WebAppDialog.NormalizeUrl("example.com", out _) == "https://example.com/");
             Check("URL with path kept", WebAppDialog.NormalizeUrl("http://example.com/app?x=1", out _) == "http://example.com/app?x=1");

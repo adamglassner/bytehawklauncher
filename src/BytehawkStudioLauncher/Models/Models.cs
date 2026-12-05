@@ -19,6 +19,12 @@ public sealed class AppSettings
     /// <summary>Optional URL of a catalog JSON file (same format as catalog.json). Defaults to the catalog in the launcher's GitHub repo.</summary>
     public string RemoteCatalogUrl { get; set; } = "";
 
+    /// <summary>Sort order of each app page: "Name", "LastUsed" or "LastUpdated" (see <see cref="SortModes"/>).</summary>
+    public string SortApps { get; set; } = SortModes.Name;
+    public string SortExtensions { get; set; } = SortModes.Name;
+    public string SortSoftware { get; set; } = SortModes.Name;
+    public string SortWebApps { get; set; } = SortModes.Name;
+
     /// <summary>Used to migrate older settings files (0 = written by 1.0.0).</summary>
     public int SettingsVersion { get; set; }
 
@@ -129,6 +135,8 @@ public sealed class InstalledApp
 {
     public string Version { get; set; } = "";
     public DateTime InstalledAt { get; set; }
+    /// <summary>When the launcher last started this app (for "Last used"). Kept across updates.</summary>
+    public DateTime? LastLaunched { get; set; }
     public string AssetName { get; set; } = "";
     /// <summary>"inno" or "nsis" (setup run silently by the launcher), "zip" (unpacked by the launcher),
     /// or "exe"/"msi" (setup the user ran themselves; the launcher can't update or uninstall those).</summary>
@@ -186,6 +194,8 @@ public sealed class LibraryEntry
     /// <summary>For Microsoft Store / packaged apps: the AppUserModelID (Path is empty). Started via shell:AppsFolder.</summary>
     public string AppId { get; set; } = "";
     public DateTime AddedAt { get; set; } = DateTime.Now;
+    /// <summary>When it was last started from the launcher (for "Last used").</summary>
+    public DateTime? LastLaunched { get; set; }
 }
 
 /// <summary>webapps.json — "Web Apps" bookmarks.</summary>
@@ -199,4 +209,8 @@ public sealed class WebAppEntry
     /// <summary>Optional category, e.g. "Productivity" or "Education". Empty = Uncategorized.</summary>
     public string Category { get; set; } = "";
     public DateTime AddedAt { get; set; } = DateTime.Now;
+    /// <summary>When it was last opened from the launcher (for "Last used").</summary>
+    public DateTime? LastLaunched { get; set; }
+    /// <summary>When the entry was last edited (for "Last updated"; null = never, use AddedAt).</summary>
+    public DateTime? UpdatedAt { get; set; }
 }

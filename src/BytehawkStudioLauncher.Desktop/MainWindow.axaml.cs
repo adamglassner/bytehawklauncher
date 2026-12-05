@@ -81,6 +81,7 @@ public partial class MainWindow : Window
         AutoUpdateBox.IsCheckedChanged += (_, _) => { if (!_loadingSettings) { App.Settings.AutoUpdateApps = AutoUpdateBox.IsChecked == true; App.SaveSettings(); } };
 
         LoadSettingsIntoUi();
+        BuildSortBars();
         LoadData();
         RebuildApps();
         RebuildServers();
@@ -256,6 +257,7 @@ public partial class MainWindow : Window
         finally
         {
             foreach (var vm in _apps) RefreshCard(vm);
+            ApplySearch(); // release dates may have changed ("Last updated")
             _refreshing = false;
             CheckUpdatesButton.IsEnabled = true;
             CheckUpdatesText.Text = "Check for updates";
@@ -375,6 +377,7 @@ public partial class MainWindow : Window
             if (Platform.IsLinux) await IconCache.EnsureCatalogIconAsync(e); // for the menu entry
             var status = new Progress<string>(s => vm.BusyText = s);
             var record = await AppManager.InstallAsync(e, b, dest, release.Tag, asset.Name, status);
+            record.LastLaunched ??= _installed.TryGetValue(e.Key, out var before) ? before.LastLaunched : null;
             _installed[e.Key] = record;
             TrySave(AppPaths.Installed, _installed);
             Log.Info($"Installed {e.Key} {release.Tag} kind={record.Kind} at {record.LaunchPath}");
@@ -794,6 +797,61 @@ public partial class MainWindow : Window
         return string.IsNullOrEmpty(q) || fields.Any(f => f?.Contains(q, StringComparison.CurrentCultureIgnoreCase) == true);
     }
 
+    // ---------------- sorting (Name / Last used / Last updated, per page, kept in settings) ----------------
+
+    private void BuildSortBars()
+    {
+        var s = App.Settings;
+        BuildSortBar(AppsSortBar, () => s.SortApps, m => s.SortApps = m);
+        BuildSortBar(ExtensionsSortBar, () => s.SortExtensions, m => s.SortExtensions = m);
+        BuildSortBar(SoftwareSortBar, () => s.SortSoftware, m => s.SortSoftware = m);
+        BuildSortBar(WebSortBar, () => s.SortWebApps, m => s.SortWebApps = m);
+    }
+
+    /// <summary>"Sort by" chips (the same segmented buttons as the theme switcher). No Tag, so OnClick ignores them.</summary>
+    private void BuildSortBar(StackPanel bar, Func<string> get, Action<string> set)
+    {
+        bar.Children.Clear();
+        bar.Children.Add(new TextBlock { Text = "Sort by", VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                                         Margin = new Thickness(0, 0, 4, 0), Classes = { "subtle" } });
+        var buttons = new List<(string Key, Button Button)>();
+        void Sync()
+        {
+            var current = SortModes.Normalize(get());
+            foreach (var (key, b) in buttons) b.Classes.Set("selected", key == current);
+        }
+        foreach (var (key, label, _) in SortModes.All)
+        {
+            var b = new Button { Content = label, Classes = { "seg" } };
+            b.Click += (_, _) =>
+            {
+                set(key);
+                App.SaveSettings();
+                Sync();
+                ApplySearch();
+            };
+            buttons.Add((key, b));
+            bar.Children.Add(b);
+        }
+        Sync();
+    }
+
+    /// <summary>Re-sorts the page if it's sorted by "Last used" (after something was started).</summary>
+    private void ResortIfLastUsed(string mode)
+    {
+        if (SortModes.Normalize(mode) == SortModes.LastUsed) ApplySearch();
+    }
+
+    private async Task LaunchAppAsync(AppVM a)
+    {
+        var error = AppManager.Launch(a.Installed!);
+        await Report(error);
+        if (error != null || a.Installed == null) return;
+        a.Installed.LastLaunched = DateTime.Now;
+        TrySave(AppPaths.Installed, _installed);
+        ResortIfLastUsed(App.Settings.SortApps);
+    }
+
     private void ApplySearch()
     {
         static void Fill<T>(ObservableCollection<T> shown, IEnumerable<T> items)
@@ -801,11 +859,18 @@ public partial class MainWindow : Window
             shown.Clear();
             foreach (var i in items) shown.Add(i);
         }
-        Fill(_appsShown, _apps.Where(a => !a.IsExtension && Matches(a.Name, a.Description)));
-        Fill(_extensionsShown, _apps.Where(a => a.IsExtension && Matches(a.Name, a.Description)));
-        Fill(_serversShown, _servers.Where(s => Matches(s.Name, s.App.Name)));
-        Fill(_softwareShown, _software.Where(s => Matches(s.Name, s.Category)));
-        Fill(_webShown, _web.Where(w => Matches(w.Name, w.Category, w.Host)));
+        var s = App.Settings;
+        // Apps you can get on this system come before "Coming soon"; then the page's sort order.
+        IEnumerable<AppVM> SortApps(IEnumerable<AppVM> items, string mode) => items.Order(Comparer<AppVM>.Create((a, b) =>
+            a.IsComingSoon != b.IsComingSoon ? (a.IsComingSoon ? 1 : -1)
+                : SortModes.Compare(mode, a.Name, a.LastUsed, a.LastUpdated, b.Name, b.LastUsed, b.LastUpdated)));
+        Fill(_appsShown, SortApps(_apps.Where(a => !a.IsExtension && Matches(a.Name, a.Description)), s.SortApps));
+        Fill(_extensionsShown, SortApps(_apps.Where(a => a.IsExtension && Matches(a.Name, a.Description)), s.SortExtensions));
+        Fill(_serversShown, _servers.Where(x => Matches(x.Name, x.App.Name)));
+        Fill(_softwareShown, _software.Where(x => Matches(x.Name, x.Category)).Order(Comparer<SoftwareVM>.Create((a, b) =>
+            SortModes.Compare(s.SortSoftware, a.Name, a.LastUsed, a.LastUpdated, b.Name, b.LastUsed, b.LastUpdated))));
+        Fill(_webShown, _web.Where(x => Matches(x.Name, x.Category, x.Host)).Order(Comparer<WebAppVM>.Create((a, b) =>
+            SortModes.Compare(s.SortWebApps, a.Name, a.LastUsed, a.LastUpdated, b.Name, b.LastUsed, b.LastUpdated))));
         var searching = !string.IsNullOrWhiteSpace(SearchBox.Text);
         AppsEmpty.IsVisible = _appsShown.Count == 0;
         ExtensionsEmpty.IsVisible = _extensionsShown.Count == 0;
@@ -907,11 +972,11 @@ public partial class MainWindow : Window
                 case "app-primary" when ctx is AppVM a:
                     if (!a.IsInstalled || a.IsMissing || a.HasUpdate) await InstallAppAsync(a);
                     else if (a.IsExtension) await ShowAddToBrowserAsync(a);
-                    else await Report(AppManager.Launch(a.Installed!));
+                    else await LaunchAppAsync(a);
                     break;
                 case "app-launch" when ctx is AppVM a:
                     if (a.IsExtension) await ShowAddToBrowserAsync(a);
-                    else await Report(AppManager.Launch(a.Installed!));
+                    else await LaunchAppAsync(a);
                     break;
                 case "app-folder" when ctx is AppVM a: if (a.ExtensionFolder is { } ef) await Report(Platform.Open(ef)); break;
                 case "app-cancel" when ctx is AppVM a: a.Download?.Cts.Cancel(); break;
@@ -933,7 +998,15 @@ public partial class MainWindow : Window
 
                 // my software
                 case "sw-add": await AddSoftwareAsync(); break;
-                case "sw-launch" when ctx is SoftwareVM s: await Report(LaunchSoftware(s.Entry)); s.Reload(); break;
+                case "sw-launch" when ctx is SoftwareVM s:
+                {
+                    var error = LaunchSoftware(s.Entry);
+                    await Report(error);
+                    if (error == null) { s.Entry.LastLaunched = DateTime.Now; TrySave(AppPaths.Library, _library); }
+                    s.Reload();
+                    ResortIfLastUsed(App.Settings.SortSoftware);
+                    break;
+                }
                 case "sw-website" when ctx is SoftwareVM s: await Report(Platform.Open(s.Website)); break;
                 case "sw-reveal" when ctx is SoftwareVM s: await Report(Platform.Reveal(s.Entry.Path)); break;
                 case "sw-shortcut" when ctx is SoftwareVM s: await SoftwareShortcutAsync(s); break;
@@ -965,7 +1038,13 @@ public partial class MainWindow : Window
                     _ = FetchWebIconAsync(w);
                     break;
                 }
-                case "web-launch" when ctx is WebAppVM w: await Report(Platform.Open(w.Url)); break;
+                case "web-launch" when ctx is WebAppVM w:
+                {
+                    var error = Platform.Open(w.Url);
+                    await Report(error);
+                    if (error == null) { w.Entry.LastLaunched = DateTime.Now; TrySave(AppPaths.WebApps, _webApps); ResortIfLastUsed(App.Settings.SortWebApps); }
+                    break;
+                }
                 case "web-icon" when ctx is WebAppVM w:
                     if (!await FetchWebIconAsync(w.Entry))
                         await Dialogs.Info(this, "No icon found", $"Couldn't get an icon from {w.Host}. The site may be offline or only offer an SVG icon.");

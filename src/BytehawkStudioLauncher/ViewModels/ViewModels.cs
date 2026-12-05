@@ -83,6 +83,10 @@ public sealed class BytehawkAppVM : ObservableObject
     public string Description => string.IsNullOrWhiteSpace(Entry.Description) ? "No description." : Entry.Description;
     public bool IsSample => Entry.Sample;
     public bool IsComingSoon => Entry.ComingSoon;
+    /// <summary>Sorting: when the launcher last started it (null = never).</summary>
+    public DateTime? LastUsed => Installed?.LastLaunched;
+    /// <summary>Sorting: when its latest release came out, or when it was installed if that isn't known yet.</summary>
+    public DateTime? LastUpdated => IsComingSoon ? null : Release?.PublishedAt ?? Installed?.InstalledAt;
     public bool HasRepo => Entry.HasRepo;
     public bool HasServer => Entry.Server != null && !Entry.ComingSoon;
     /// <summary>A browser extension (Browser Extensions page): "Add to browser" instead of Launch.</summary>
@@ -279,6 +283,10 @@ public sealed class SoftwareVM : ObservableObject
 
     public string Name => Entry.Name;
     public string Path => Entry.Path;
+    /// <summary>Sorting: when it was last started from the launcher.</summary>
+    public DateTime? LastUsed => Entry.LastLaunched;
+    /// <summary>Sorting: when the program file last changed (it was installed or updated); Store apps: when added.</summary>
+    public DateTime? LastUpdated { get; private set; }
     public string Category => (Entry.Category ?? "").Trim();
     /// <summary>Group name on the page ("Uncategorized" when empty).</summary>
     public string CategoryDisplay => Category.Length == 0 ? "Uncategorized" : Category;
@@ -319,6 +327,7 @@ public sealed class SoftwareVM : ObservableObject
     public void Reload()
     {
         _exists = IsStoreApp ? StoreApps.Exists(Entry.AppId) : File.Exists(Entry.Path);
+        LastUpdated = !IsStoreApp && _exists ? File.GetLastWriteTime(Entry.Path) : Entry.AddedAt;
         Icon = IsStoreApp ? StoreApps.GetIcon(Entry.AppId) : ShellHelper.GetFileIcon(Entry.Path);
         RefreshAll();
     }
@@ -334,6 +343,10 @@ public sealed class WebAppVM : ObservableObject
     public string Name => Entry.Name;
     public string Url => Entry.Url;
     public string Host => Uri.TryCreate(Entry.Url, UriKind.Absolute, out var u) ? u.Host : Entry.Url;
+    /// <summary>Sorting: when it was last opened from the launcher.</summary>
+    public DateTime? LastUsed => Entry.LastLaunched;
+    /// <summary>Sorting: when the bookmark was last edited, or added.</summary>
+    public DateTime? LastUpdated => Entry.UpdatedAt ?? Entry.AddedAt;
     public string Category => (Entry.Category ?? "").Trim();
     /// <summary>Group name on the page ("Uncategorized" when empty).</summary>
     public string CategoryDisplay => Category.Length == 0 ? "Uncategorized" : Category;

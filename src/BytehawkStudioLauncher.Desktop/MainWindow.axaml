@@ -324,6 +324,7 @@
             <StackPanel>
               <TextBlock Text="Bytehawk Apps" Classes="title" />
               <TextBlock x:Name="AppsSubtitle" Classes="subtle" Margin="0,4,0,0" />
+              <StackPanel x:Name="AppsSortBar" Orientation="Horizontal" Spacing="4" Margin="0,12,0,0" />
             </StackPanel>
           </DockPanel>
           <Border x:Name="AppsBanner" Grid.Row="1" Margin="28,0,28,12" Padding="14,10" CornerRadius="8" Background="{DynamicResource WarningSoft}" IsVisible="False">
@@ -363,6 +364,7 @@
               <TextBlock Text="Browser Extensions" Classes="title" />
               <TextBlock x:Name="ExtensionsSubtitle" Classes="subtle" Margin="0,4,0,0" TextWrapping="Wrap"
                          Text="Bytehawk extensions for Chrome, Edge and other Chromium browsers. Download one, then click “Add to browser” to load it. Updates go into the same folder, so your browser picks them up." />
+              <StackPanel x:Name="ExtensionsSortBar" Orientation="Horizontal" Spacing="4" Margin="0,12,0,0" />
             </StackPanel>
           </DockPanel>
           <ScrollViewer Grid.Row="1" Padding="28,4,12,12">
@@ -382,6 +384,7 @@
             <StackPanel>
               <TextBlock Text="My Software" Classes="title" />
               <TextBlock x:Name="SoftwareSubtitle" Classes="subtle" Margin="0,4,0,0" />
+              <StackPanel x:Name="SoftwareSortBar" Orientation="Horizontal" Spacing="4" Margin="0,12,0,0" />
             </StackPanel>
           </DockPanel>
           <ScrollViewer Grid.Row="1" Padding="28,4,12,12">
@@ -409,6 +412,7 @@
             <StackPanel>
               <TextBlock Text="Web Apps" Classes="title" />
               <TextBlock Classes="subtle" Margin="0,4,0,0" Text="Bookmarks that open in your default browser." />
+              <StackPanel x:Name="WebSortBar" Orientation="Horizontal" Spacing="4" Margin="0,12,0,0" />
             </StackPanel>
           </DockPanel>
           <ScrollViewer Grid.Row="1" Padding="28,4,12,12">

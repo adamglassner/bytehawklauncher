@@ -73,6 +73,10 @@ public sealed class AppVM : Observable
 
     public string Key => Entry.Key;
     public string Name => Entry.Name;
+    /// <summary>Sorting: when the launcher last started it (null = never).</summary>
+    public DateTime? LastUsed => Installed?.LastLaunched;
+    /// <summary>Sorting: when its latest release came out, or when it was installed if that isn't known yet.</summary>
+    public DateTime? LastUpdated => IsComingSoon ? null : Release?.PublishedAt ?? Installed?.InstalledAt;
     public string Description => string.IsNullOrWhiteSpace(Entry.Description) ? "" : Entry.Description;
     public Bitmap? Icon { get => _icon; set { Set(ref _icon, value); OnChanged(nameof(HasIcon)); OnChanged(nameof(NoIcon)); } }
     public bool HasIcon => Icon != null;
@@ -212,6 +216,10 @@ public sealed class SoftwareVM : Observable
 
     public string Name => Entry.Name;
     public string Location => Entry.Path;
+    /// <summary>Sorting: when it was last started from the launcher.</summary>
+    public DateTime? LastUsed => Entry.LastLaunched;
+    /// <summary>Sorting: when the program last changed on disk (installed or updated), else when it was added.</summary>
+    public DateTime? LastUpdated { get; private set; }
     public string Description => Entry.Description ?? "";
     public bool HasDescription => !string.IsNullOrWhiteSpace(Entry.Description);
     public string Category => (Entry.Category ?? "").Trim();
@@ -239,6 +247,8 @@ public sealed class SoftwareVM : Observable
     public void Reload()
     {
         _exists = File.Exists(Entry.Path) || Directory.Exists(Entry.Path);
+        LastUpdated = File.Exists(Entry.Path) ? File.GetLastWriteTime(Entry.Path)
+                    : Directory.Exists(Entry.Path) ? Directory.GetLastWriteTime(Entry.Path) : Entry.AddedAt;
         Icon = _exists ? IconCache.ProgramIcon(Entry.Path) : null;
         RefreshAll();
     }
@@ -254,6 +264,10 @@ public sealed class WebAppVM : Observable
     public string Name => Entry.Name;
     public string Url => Entry.Url;
     public string Host => Uri.TryCreate(Entry.Url, UriKind.Absolute, out var u) ? u.Host : Entry.Url;
+    /// <summary>Sorting: when it was last opened from the launcher.</summary>
+    public DateTime? LastUsed => Entry.LastLaunched;
+    /// <summary>Sorting: when the bookmark was last edited, or added.</summary>
+    public DateTime? LastUpdated => Entry.UpdatedAt ?? Entry.AddedAt;
     public string Description => Entry.Description ?? "";
     public bool HasDescription => !string.IsNullOrWhiteSpace(Entry.Description);
     public string Category => (Entry.Category ?? "").Trim();

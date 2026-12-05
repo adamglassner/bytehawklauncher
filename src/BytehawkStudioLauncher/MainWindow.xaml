@@ -380,6 +380,7 @@
             <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0">
               <Run Text="Software released by Bytehawk Studio, downloaded from GitHub Releases." />
             </TextBlock>
+            <WrapPanel x:Name="AppsSortBar" Margin="0,12,0,0" />
           </StackPanel>
         </DockPanel>
         <Border x:Name="BytehawkBanner" Grid.Row="1" Margin="28,0,28,12" Padding="14,10" CornerRadius="8"
@@ -443,6 +444,7 @@
             <TextBlock Text="Browser Extensions" Style="{StaticResource PageTitle}" />
             <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0" TextWrapping="Wrap"
                        Text="Bytehawk Studio extensions for Google Chrome and Microsoft Edge. Download one, then use “Add to browser”. Updates go into the same folder, so your browser picks them up by itself." />
+            <WrapPanel x:Name="ExtensionsSortBar" Margin="0,12,0,0" />
           </StackPanel>
         </DockPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,4,12,12">
@@ -478,7 +480,8 @@
             <TextBlock Text="My Software" Style="{StaticResource PageTitle}" />
             <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0"
                        Text="Any program on this PC — .exe, .msi or shortcut. Works fully offline. Removing an entry never deletes the file." />
-            <WrapPanel x:Name="SoftwareCategoryBar" Margin="0,12,0,0" Visibility="Collapsed" />
+            <WrapPanel x:Name="SoftwareSortBar" Margin="0,12,0,0" />
+            <WrapPanel x:Name="SoftwareCategoryBar" Margin="0,4,0,0" Visibility="Collapsed" />
           </StackPanel>
         </DockPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,4,12,12">
@@ -523,7 +526,8 @@
           <StackPanel>
             <TextBlock Text="Web Apps" Style="{StaticResource PageTitle}" />
             <TextBlock Style="{StaticResource Subtle}" Margin="0,4,0,0" Text="Bookmarks that open in your default browser." />
-            <WrapPanel x:Name="WebCategoryBar" Margin="0,12,0,0" Visibility="Collapsed" />
+            <WrapPanel x:Name="WebSortBar" Margin="0,12,0,0" />
+            <WrapPanel x:Name="WebCategoryBar" Margin="0,4,0,0" Visibility="Collapsed" />
           </StackPanel>
         </DockPanel>
         <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="28,4,12,12">

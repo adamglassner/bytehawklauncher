@@ -12,7 +12,7 @@
     <BuiltInComInteropSupport>false</BuiltInComInteropSupport>
     <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
 
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
     <InformationalVersion>1.0.0</InformationalVersion>
@@ -37,6 +37,7 @@
   <!-- Shared with the Windows launcher: plain .NET code only -->
   <ItemGroup>
     <Compile Include="..\BytehawkStudioLauncher\Models\Models.cs" Link="Shared\Models.cs" />
+    <Compile Include="..\BytehawkStudioLauncher\Models\Sorting.cs" Link="Shared\Sorting.cs" />
     <Compile Include="..\BytehawkStudioLauncher\Services\Storage.cs" Link="Shared\Storage.cs" />
     <Compile Include="..\BytehawkStudioLauncher\Services\GitHubService.cs" Link="Shared\GitHubService.cs" />
     <Compile Include="..\BytehawkStudioLauncher\Services\Downloader.cs" Link="Shared\Downloader.cs" />

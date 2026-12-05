@@ -311,6 +311,7 @@ public static class Dialogs
             {
                 Id = editing?.Id ?? Guid.NewGuid().ToString("N"),
                 AddedAt = editing?.AddedAt ?? DateTime.Now,
+                LastLaunched = editing?.LastLaunched,
                 Path = p,
                 Name = name.Text!.Trim(),
                 Description = (desc.Text ?? "").Trim(),
@@ -347,6 +348,8 @@ public static class Dialogs
             {
                 Id = editing?.Id ?? Guid.NewGuid().ToString("N"),
                 AddedAt = editing?.AddedAt ?? DateTime.Now,
+                LastLaunched = editing?.LastLaunched,
+                UpdatedAt = editing != null ? DateTime.Now : null,
                 Url = u,
                 Name = string.IsNullOrWhiteSpace(name.Text) ? WebAppDialog.SuggestName(new Uri(u).Host) : name.Text!.Trim(),
                 Description = (desc.Text ?? "").Trim(),

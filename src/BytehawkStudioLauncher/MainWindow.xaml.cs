@@ -73,13 +73,10 @@ public partial class MainWindow : Window
             MatchesCategory(_softwareCategory, v.CategoryDisplay) && (MatchesSearch(v.Name) || MatchesSearch(v.Category));
         CollectionViewSource.GetDefaultView(_web).Filter = o => o is WebAppVM v &&
             MatchesCategory(_webCategory, v.CategoryDisplay) && (MatchesSearch(v.Name) || MatchesSearch(v.Category));
-        // Group My Software and Web Apps cards by category (Uncategorized last), A–Z inside each group.
+        // Group My Software and Web Apps cards by category (Uncategorized last); inside each group the page's sort order.
         foreach (var view in new[] { CollectionViewSource.GetDefaultView(_software), CollectionViewSource.GetDefaultView(_web) })
-        {
             view.GroupDescriptions.Add(new PropertyGroupDescription(nameof(SoftwareVM.CategoryDisplay)));
-            view.SortDescriptions.Add(new SortDescription(nameof(SoftwareVM.CategorySortKey), ListSortDirection.Ascending));
-            view.SortDescriptions.Add(new SortDescription(nameof(SoftwareVM.Name), ListSortDirection.Ascending));
-        }
+        SetUpSorting();
 
         LoadSettingsIntoUi();
         LoadLocalData();
@@ -1090,6 +1087,7 @@ public partial class MainWindow : Window
             }
             vm.Update(e, Installed(e), Release(e));
         }
+        if (IsLoaded) ResortApps();
         RebuildServerCards();
         UpdateEmptyStates();
     }
@@ -1536,7 +1534,90 @@ public partial class MainWindow : Window
         var path = vm.Installed?.LaunchPath;
         if (string.IsNullOrEmpty(path)) { ChooseLaunchFile(vm); return; }
         if (!File.Exists(path)) { RefreshCard(vm); return; } // card switches to "Not found — reinstall"
-        ReportError(ShellHelper.Launch(path));
+        var error = ShellHelper.Launch(path);
+        ReportError(error);
+        if (error == null) MarkUsed(vm);
+    }
+
+    // =====================================================================
+    // Sorting (Name / Last used / Last updated, per page, kept in settings)
+    // =====================================================================
+
+    /// <summary>Compares cards with the page's current sort order; null category = no grouping.</summary>
+    private sealed class CardSorter : System.Collections.IComparer
+    {
+        private readonly Func<string> _mode;
+        public CardSorter(Func<string> mode) => _mode = mode;
+
+        public int Compare(object? x, object? y)
+        {
+            var (a, b) = (Key(x), Key(y));
+            // Grouped pages: keep each category together (Uncategorized last), then sort inside it.
+            var c = string.CompareOrdinal(a.Group, b.Group);
+            if (c != 0) return c;
+            // Bytehawk Apps: apps you can get come before "Coming soon".
+            c = a.Later.CompareTo(b.Later);
+            if (c != 0) return c;
+            return SortModes.Compare(_mode(), a.Name, a.Used, a.Updated, b.Name, b.Used, b.Updated);
+        }
+
+        private static (string Group, bool Later, string Name, DateTime? Used, DateTime? Updated) Key(object? o) => o switch
+        {
+            BytehawkAppVM v => ("", v.IsComingSoon, v.Name, v.LastUsed, v.LastUpdated),
+            SoftwareVM v => (v.CategorySortKey, false, v.Name, v.LastUsed, v.LastUpdated),
+            WebAppVM v => (v.CategorySortKey, false, v.Name, v.LastUsed, v.LastUpdated),
+            _ => ("", false, "", null, null),
+        };
+    }
+
+    private void SetUpSorting()
+    {
+        var s = App.Settings;
+        ((ListCollectionView)CollectionViewSource.GetDefaultView(_apps)).CustomSort = new CardSorter(() => s.SortApps);
+        _extensionsView.CustomSort = new CardSorter(() => s.SortExtensions);
+        ((ListCollectionView)CollectionViewSource.GetDefaultView(_software)).CustomSort = new CardSorter(() => s.SortSoftware);
+        ((ListCollectionView)CollectionViewSource.GetDefaultView(_web)).CustomSort = new CardSorter(() => s.SortWebApps);
+
+        BuildSortBar(AppsSortBar, s.SortApps, m => { s.SortApps = m; ResortApps(); });
+        BuildSortBar(ExtensionsSortBar, s.SortExtensions, m => { s.SortExtensions = m; ResortApps(); });
+        BuildSortBar(SoftwareSortBar, s.SortSoftware, m => { s.SortSoftware = m; CollectionViewSource.GetDefaultView(_software).Refresh(); });
+        BuildSortBar(WebSortBar, s.SortWebApps, m => { s.SortWebApps = m; CollectionViewSource.GetDefaultView(_web).Refresh(); });
+    }
+
+    /// <summary>"Sort by" chips: Name, Last used, Last updated. The choice is saved right away.</summary>
+    private void BuildSortBar(WrapPanel bar, string current, Action<string> onSelect)
+    {
+        current = SortModes.Normalize(current);
+        bar.Children.Clear();
+        bar.Children.Add(new TextBlock { Text = "Sort by", VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 6, 4),
+                                         Style = (Style)FindResource("Subtle") });
+        var style = (Style)FindResource("SegmentItem");
+        foreach (var (key, label, glyph) in SortModes.All)
+        {
+            var rb = new RadioButton { Content = label, Tag = glyph, GroupName = bar.Name, Style = style, Margin = new Thickness(0, 0, 4, 4),
+                                       IsChecked = key == current };
+            rb.Checked += (_, _) =>
+            {
+                onSelect(key);
+                TrySave(AppPaths.Settings, App.Settings);
+            };
+            bar.Children.Add(rb);
+        }
+    }
+
+    private void ResortApps()
+    {
+        CollectionViewSource.GetDefaultView(_apps).Refresh();
+        _extensionsView.Refresh();
+    }
+
+    /// <summary>Remembers that a Bytehawk app was just started (for "Last used").</summary>
+    private void MarkUsed(BytehawkAppVM vm)
+    {
+        if (vm.Installed == null) return;
+        vm.Installed.LastLaunched = DateTime.Now;
+        TrySave(AppPaths.Installed, _installed);
+        if (SortModes.Normalize(App.Settings.SortApps) == SortModes.LastUsed) ResortApps();
     }
 
     private void ChooseLaunchFile(BytehawkAppVM vm)
@@ -1754,6 +1835,7 @@ public partial class MainWindow : Window
                     record.LaunchPath = null; // card shows "Choose launch file" once setup finishes
             }
 
+            record.LastLaunched ??= previous?.LastLaunched;
             _installed[vm.Entry.Key] = record;
             await EnsureStartMenuAsync(vm.Name, vm.Entry.Description, record);
             RemoveRenamedShortcuts();
@@ -1930,10 +2012,17 @@ public partial class MainWindow : Window
     {
         var vm = Ctx<SoftwareVM>(sender);
         if (vm == null) return;
-        ReportError(vm.IsStoreApp
+        var error = vm.IsStoreApp
             ? (StoreApps.Exists(vm.Entry.AppId) ? StoreApps.Launch(vm.Entry.AppId) : $"{vm.Name} isn't installed anymore. Reinstall it from the Microsoft Store.")
-            : ShellHelper.Launch(vm.Entry.Path, vm.Entry.Arguments, vm.Entry.RunAsAdmin));
+            : ShellHelper.Launch(vm.Entry.Path, vm.Entry.Arguments, vm.Entry.RunAsAdmin);
+        ReportError(error);
+        if (error == null)
+        {
+            vm.Entry.LastLaunched = DateTime.Now;
+            TrySave(AppPaths.Library, _library);
+        }
         vm.Reload();
+        if (SortModes.Normalize(App.Settings.SortSoftware) == SortModes.LastUsed) CollectionViewSource.GetDefaultView(_software).Refresh();
     }
 
     private void SwOpenLocation_Click(object sender, RoutedEventArgs e)
@@ -2039,10 +2128,20 @@ public partial class MainWindow : Window
         RebuildWebCards();
     }
 
+    private void OpenWebApp(WebAppVM vm)
+    {
+        var error = ShellHelper.OpenUrl(vm.Url);
+        ReportError(error);
+        if (error != null) return;
+        vm.Entry.LastLaunched = DateTime.Now;
+        TrySave(AppPaths.WebApps, _webApps);
+        if (SortModes.Normalize(App.Settings.SortWebApps) == SortModes.LastUsed) CollectionViewSource.GetDefaultView(_web).Refresh();
+    }
+
     private void WebLaunch_Click(object sender, RoutedEventArgs e)
     {
         var vm = Ctx<WebAppVM>(sender);
-        if (vm != null) ReportError(ShellHelper.OpenUrl(vm.Url));
+        if (vm != null) OpenWebApp(vm);
     }
 
     private void WebCard_MouseUp(object sender, MouseButtonEventArgs e)
@@ -2051,7 +2150,7 @@ public partial class MainWindow : Window
         if (e.Handled) return;
         if (e.OriginalSource is DependencyObject d && FindParent<Button>(d) != null) return;
         var vm = Ctx<WebAppVM>(sender);
-        if (vm != null) ReportError(ShellHelper.OpenUrl(vm.Url));
+        if (vm != null) OpenWebApp(vm);
     }
 
     private void WebEdit_Click(object sender, RoutedEventArgs e)

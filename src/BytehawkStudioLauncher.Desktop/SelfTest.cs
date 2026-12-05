@@ -197,6 +197,18 @@ public static class SelfTest
             var apps = new List<WebAppEntry> { new() { Name = "Example", Url = "https://example.com/", Category = "Productivity" } };
             Check("Web apps export/import", WebAppTransfer.Read(WebAppTransfer.ToJson(apps)).Single().Category == "Productivity");
             Check("URL rules", WebAppDialog.NormalizeUrl("example.com", out _) == "https://example.com/" && WebAppDialog.NormalizeUrl("not a url", out _) == null);
+
+            // ---- sort orders (Name / Last used / Last updated) ----
+            {
+                var now = DateTime.Now;
+                var items = new (string N, DateTime? U, DateTime? D)[] { ("Charlie", now.AddDays(-1), now.AddDays(-30)), ("alpha", null, now), ("Bravo", now, null) };
+                string Order(string mode) => string.Join(",", items.Order(Comparer<(string N, DateTime? U, DateTime? D)>.Create((a, b) =>
+                    SortModes.Compare(mode, a.N, a.U, a.D, b.N, b.U, b.D))).Select(i => i.N));
+                Check("Sort by name (A–Z, ignoring case)", Order(SortModes.Name) == "alpha,Bravo,Charlie", Order(SortModes.Name));
+                Check("Sort by last used (newest first, never used last)", Order(SortModes.LastUsed) == "Bravo,Charlie,alpha", Order(SortModes.LastUsed));
+                Check("Sort by last updated (newest first, unknown last)", Order(SortModes.LastUpdated) == "alpha,Charlie,Bravo", Order(SortModes.LastUpdated));
+                Check("Unknown sort setting falls back to name", SortModes.Normalize("Whatever") == SortModes.Name && SortModes.Normalize(null) == SortModes.Name);
+            }
             Check("Launch arguments split", Platform.SplitArgs("--a \"b c\" d").SequenceEqual(new[] { "--a", "b c", "d" }));
 
             // ---- launcher self-update source ----
