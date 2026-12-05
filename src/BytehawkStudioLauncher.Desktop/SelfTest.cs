@@ -205,7 +205,15 @@ public static class SelfTest
                 string Order(string mode) => string.Join(",", items.Order(Comparer<(string N, DateTime? U, DateTime? D)>.Create((a, b) =>
                     SortModes.Compare(mode, a.N, a.U, a.D, b.N, b.U, b.D))).Select(i => i.N));
                 Check("Sort by name (A–Z, ignoring case)", Order(SortModes.Name) == "alpha,Bravo,Charlie", Order(SortModes.Name));
-                Check("Sort by last used (newest first, never used last)", Order(SortModes.LastUsed) == "Bravo,Charlie,alpha", Order(SortModes.LastUsed));
+                Check("Sort by last opened (newest first, never used last)", Order(SortModes.LastUsed) == "Bravo,Charlie,alpha", Order(SortModes.LastUsed));
+                Check("Last opened: reads macOS Spotlight dates", Platform.ParseMdlsDate("2026-12-05 20:20:11 +0000") == new DateTimeOffset(2026, 12, 5, 20, 20, 11, TimeSpan.Zero).LocalDateTime
+                      && Platform.ParseMdlsDate("(null)") == null);
+                {
+                    // Real lookup: an app/program that's on every machine (may have no date on a fresh CI machine).
+                    var probe = Platform.IsMac ? "/System/Applications/Calculator.app" : "/bin/sh";
+                    var got = Platform.SystemLastOpened(new[] { probe });
+                    Info($"Last opened for {probe}: " + (got.TryGetValue(probe, out var seen) ? seen.ToString("g") : "no record"));
+                }
                 Check("Sort by last updated (newest first, unknown last)", Order(SortModes.LastUpdated) == "alpha,Charlie,Bravo", Order(SortModes.LastUpdated));
                 Check("Unknown sort setting falls back to name", SortModes.Normalize("Whatever") == SortModes.Name && SortModes.Normalize(null) == SortModes.Name);
             }

@@ -83,8 +83,13 @@ public sealed class BytehawkAppVM : ObservableObject
     public string Description => string.IsNullOrWhiteSpace(Entry.Description) ? "No description." : Entry.Description;
     public bool IsSample => Entry.Sample;
     public bool IsComingSoon => Entry.ComingSoon;
-    /// <summary>Sorting: when the launcher last started it (null = never).</summary>
-    public DateTime? LastUsed => Installed?.LastLaunched;
+    /// <summary>
+    /// Sorting ("Last opened"): the later of when the launcher started it and when Windows last saw it opened
+    /// (Start menu, taskbar, desktop shortcut…). Null = never.
+    /// </summary>
+    public DateTime? LastUsed => Installed == null ? null : Latest(Installed.LastLaunched,
+        OpenHistory.ForProgram(Installed.LaunchPath, Name, System.IO.Path.GetFileNameWithoutExtension(Installed.LaunchPath ?? "")));
+    internal static DateTime? Latest(DateTime? a, DateTime? b) => a == null ? b : b == null ? a : a > b ? a : b;
     /// <summary>Sorting: when its latest release came out, or when it was installed if that isn't known yet.</summary>
     public DateTime? LastUpdated => IsComingSoon ? null : Release?.PublishedAt ?? Installed?.InstalledAt;
     public bool HasRepo => Entry.HasRepo;
@@ -283,8 +288,9 @@ public sealed class SoftwareVM : ObservableObject
 
     public string Name => Entry.Name;
     public string Path => Entry.Path;
-    /// <summary>Sorting: when it was last started from the launcher.</summary>
-    public DateTime? LastUsed => Entry.LastLaunched;
+    /// <summary>Sorting ("Last opened"): from the launcher, or anywhere Windows records it (Start menu, taskbar, shortcuts).</summary>
+    public DateTime? LastUsed => BytehawkAppVM.Latest(Entry.LastLaunched,
+        IsStoreApp ? OpenHistory.ForStoreApp(Entry.AppId) : OpenHistory.ForProgram(Entry.Path, Name));
     /// <summary>Sorting: when the program file last changed (it was installed or updated); Store apps: when added.</summary>
     public DateTime? LastUpdated { get; private set; }
     public string Category => (Entry.Category ?? "").Trim();

@@ -59,7 +59,11 @@ public partial class MainWindow : Window
         ServersList.ItemsSource = _servers;
         CollectionViewSource.GetDefaultView(_servers).Filter = o => MatchesSearch(((ServerCardVM)o).Name) || MatchesSearch(((ServerCardVM)o).App.Name);
         // A server installed or uninstalled outside the launcher shows up when you come back to it
-        Activated += (_, _) => { foreach (var c in _servers) c.Refresh(); };
+        Activated += (_, _) =>
+        {
+            foreach (var c in _servers) c.Refresh();
+            ResortLastOpened(); // you may have opened apps from the Start menu or taskbar meanwhile
+        };
         SoftwareList.ItemsSource = _software;
         WebList.ItemsSource = _web;
         DownloadsList.ItemsSource = _downloads;
@@ -1551,23 +1555,29 @@ public partial class MainWindow : Window
 
         public int Compare(object? x, object? y)
         {
-            var (a, b) = (Key(x), Key(y));
+            var mode = SortModes.Normalize(_mode());
+            var (a, b) = (Key(x, mode), Key(y, mode));
             // Grouped pages: keep each category together (Uncategorized last), then sort inside it.
             var c = string.CompareOrdinal(a.Group, b.Group);
             if (c != 0) return c;
             // Bytehawk Apps: apps you can get come before "Coming soon".
             c = a.Later.CompareTo(b.Later);
             if (c != 0) return c;
-            return SortModes.Compare(_mode(), a.Name, a.Used, a.Updated, b.Name, b.Used, b.Updated);
+            return SortModes.Compare(mode, a.Name, a.Used, a.Updated, b.Name, b.Used, b.Updated);
         }
 
-        private static (string Group, bool Later, string Name, DateTime? Used, DateTime? Updated) Key(object? o) => o switch
+        // "Last opened" reads Windows' open history, so it's only looked up when sorting by it.
+        private static (string Group, bool Later, string Name, DateTime? Used, DateTime? Updated) Key(object? o, string mode)
         {
-            BytehawkAppVM v => ("", v.IsComingSoon, v.Name, v.LastUsed, v.LastUpdated),
-            SoftwareVM v => (v.CategorySortKey, false, v.Name, v.LastUsed, v.LastUpdated),
-            WebAppVM v => (v.CategorySortKey, false, v.Name, v.LastUsed, v.LastUpdated),
-            _ => ("", false, "", null, null),
-        };
+            var opened = mode == SortModes.LastUsed;
+            return o switch
+            {
+                BytehawkAppVM v => ("", v.IsComingSoon, v.Name, opened ? v.LastUsed : null, v.LastUpdated),
+                SoftwareVM v => (v.CategorySortKey, false, v.Name, opened ? v.LastUsed : null, v.LastUpdated),
+                WebAppVM v => (v.CategorySortKey, false, v.Name, opened ? v.LastUsed : null, v.LastUpdated),
+                _ => ("", false, "", null, null),
+            };
+        }
     }
 
     private void SetUpSorting()
@@ -1598,11 +1608,24 @@ public partial class MainWindow : Window
                                        IsChecked = key == current };
             rb.Checked += (_, _) =>
             {
+                if (key == SortModes.LastUsed) OpenHistory.Invalidate();
                 onSelect(key);
                 TrySave(AppPaths.Settings, App.Settings);
             };
             bar.Children.Add(rb);
         }
+    }
+
+    /// <summary>Re-reads Windows' open history and re-sorts the pages sorted by "Last opened".</summary>
+    private void ResortLastOpened()
+    {
+        var s = App.Settings;
+        bool Opened(string m) => SortModes.Normalize(m) == SortModes.LastUsed;
+        if (!(Opened(s.SortApps) || Opened(s.SortExtensions) || Opened(s.SortSoftware) || Opened(s.SortWebApps))) return;
+        OpenHistory.Invalidate();
+        if (Opened(s.SortApps) || Opened(s.SortExtensions)) ResortApps();
+        if (Opened(s.SortSoftware)) CollectionViewSource.GetDefaultView(_software).Refresh();
+        if (Opened(s.SortWebApps)) CollectionViewSource.GetDefaultView(_web).Refresh();
     }
 
     private void ResortApps()

@@ -7,6 +7,7 @@ namespace Bytehawk.Launcher.Models;
 public static class SortModes
 {
     public const string Name = "Name";
+    /// <summary>"Last opened" (stored as "LastUsed", so saved choices keep working).</summary>
     public const string LastUsed = "LastUsed";
     public const string LastUpdated = "LastUpdated";
 
@@ -14,7 +15,7 @@ public static class SortModes
     public static readonly (string Key, string Label, string Glyph)[] All =
     {
         (Name, "Name", ""),
-        (LastUsed, "Last used", ""),
+        (LastUsed, "Last opened", ""),
         (LastUpdated, "Last updated", ""),
     };
 

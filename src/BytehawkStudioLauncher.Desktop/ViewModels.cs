@@ -73,8 +73,11 @@ public sealed class AppVM : Observable
 
     public string Key => Entry.Key;
     public string Name => Entry.Name;
-    /// <summary>Sorting: when the launcher last started it (null = never).</summary>
-    public DateTime? LastUsed => Installed?.LastLaunched;
+    /// <summary>When macOS/Linux last saw it opened outside the launcher (set by the window; see Platform.SystemLastOpened).</summary>
+    public DateTime? SystemOpened { get; set; }
+    /// <summary>Sorting ("Last opened"): the later of the launcher's own record and the system's. Null = never.</summary>
+    public DateTime? LastUsed => Installed == null ? null : Latest(Installed.LastLaunched, SystemOpened);
+    internal static DateTime? Latest(DateTime? a, DateTime? b) => a == null ? b : b == null ? a : a > b ? a : b;
     /// <summary>Sorting: when its latest release came out, or when it was installed if that isn't known yet.</summary>
     public DateTime? LastUpdated => IsComingSoon ? null : Release?.PublishedAt ?? Installed?.InstalledAt;
     public string Description => string.IsNullOrWhiteSpace(Entry.Description) ? "" : Entry.Description;
@@ -216,8 +219,10 @@ public sealed class SoftwareVM : Observable
 
     public string Name => Entry.Name;
     public string Location => Entry.Path;
-    /// <summary>Sorting: when it was last started from the launcher.</summary>
-    public DateTime? LastUsed => Entry.LastLaunched;
+    /// <summary>When macOS/Linux last saw it opened outside the launcher (set by the window).</summary>
+    public DateTime? SystemOpened { get; set; }
+    /// <summary>Sorting ("Last opened"): from the launcher, or wherever the system saw it opened.</summary>
+    public DateTime? LastUsed => AppVM.Latest(Entry.LastLaunched, SystemOpened);
     /// <summary>Sorting: when the program last changed on disk (installed or updated), else when it was added.</summary>
     public DateTime? LastUpdated { get; private set; }
     public string Description => Entry.Description ?? "";

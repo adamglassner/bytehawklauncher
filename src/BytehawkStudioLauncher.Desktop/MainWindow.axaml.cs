@@ -89,6 +89,7 @@ public partial class MainWindow : Window
         RebuildWeb();
 
         Opened += async (_, _) => await StartupAsync();
+        Activated += async (_, _) => await RefreshLastOpenedAsync(); // apps may have been opened from the Dock or menu meanwhile
     }
 
     private void UpdateLogos()
@@ -823,17 +824,43 @@ public partial class MainWindow : Window
         foreach (var (key, label, _) in SortModes.All)
         {
             var b = new Button { Content = label, Classes = { "seg" } };
-            b.Click += (_, _) =>
+            b.Click += async (_, _) =>
             {
                 set(key);
                 App.SaveSettings();
                 Sync();
                 ApplySearch();
+                if (key == SortModes.LastUsed) await RefreshLastOpenedAsync(force: true);
             };
             buttons.Add((key, b));
             bar.Children.Add(b);
         }
         Sync();
+    }
+
+    private bool _readingOpened;
+
+    /// <summary>
+    /// Reads when the system last saw each installed app and program opened (Spotlight on macOS, access times on Linux)
+    /// and re-sorts the pages that are sorted by "Last opened". Skipped when no page uses it.
+    /// </summary>
+    private async Task RefreshLastOpenedAsync(bool force = false)
+    {
+        var s = App.Settings;
+        bool Opened(string m) => SortModes.Normalize(m) == SortModes.LastUsed;
+        if (_readingOpened || !(force || Opened(s.SortApps) || Opened(s.SortExtensions) || Opened(s.SortSoftware))) return;
+        _readingOpened = true;
+        try
+        {
+            static string? AppPath(AppVM a) => a.Installed?.LaunchPath ?? a.Installed?.InstallFolder;
+            var paths = _apps.Select(AppPath).Concat(_software.Select(x => (string?)x.Entry.Path)).OfType<string>().ToList();
+            var map = await Task.Run(() => Platform.SystemLastOpened(paths));
+            foreach (var a in _apps) a.SystemOpened = AppPath(a) is { } p && map.TryGetValue(p, out var t) ? t : null;
+            foreach (var x in _software) x.SystemOpened = map.TryGetValue(x.Entry.Path ?? "", out var t) ? t : null;
+            ApplySearch();
+        }
+        catch (Exception ex) { Log.Info("Reading last-opened dates failed: " + ex.Message); }
+        finally { _readingOpened = false; }
     }
 
     /// <summary>Re-sorts the page if it's sorted by "Last used" (after something was started).</summary>

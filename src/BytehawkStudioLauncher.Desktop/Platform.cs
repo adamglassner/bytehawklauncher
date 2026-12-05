@@ -132,6 +132,55 @@ public static class Platform
 
     public static RunResult Run(string file, string arg, int timeoutMs = 120_000) => Run(file, new[] { arg }, timeoutMs);
 
+    /// <summary>
+    /// When the system last saw each program opened, however it was opened (Dock, Launchpad, Finder, app menu…).
+    /// macOS: Spotlight's “Last opened” date (kMDItemLastUsedDate), all paths in one mdls call.
+    /// Linux: the file's last access time when it's newer than its last change (most file systems update it at
+    /// least once a day when the program runs). Paths with no record are left out. Slow-ish: call off the UI thread.
+    /// </summary>
+    public static Dictionary<string, DateTime> SystemLastOpened(IEnumerable<string> paths)
+    {
+        var map = new Dictionary<string, DateTime>(StringComparer.Ordinal);
+        var list = paths.Where(p => !string.IsNullOrEmpty(p) && (File.Exists(p) || Directory.Exists(p))).Distinct().ToList();
+        if (list.Count == 0) return map;
+        try
+        {
+            if (IsMac)
+            {
+                var args = new List<string> { "-raw", "-name", "kMDItemLastUsedDate" };
+                args.AddRange(list);
+                var r = Run("/usr/bin/mdls", args, 10_000);
+                var values = r.Output.Split('\0');
+                for (var i = 0; i < list.Count && i < values.Length; i++)
+                    if (ParseMdlsDate(values[i]) is { } t) map[list[i]] = t;
+            }
+            else
+            {
+                foreach (var p in list)
+                {
+                    if (!File.Exists(p)) continue;
+                    var accessed = File.GetLastAccessTime(p);
+                    if (accessed > File.GetLastWriteTime(p).AddMinutes(1) && accessed <= DateTime.Now.AddMinutes(5)) map[p] = accessed;
+                }
+            }
+        }
+        catch { /* no record: the launcher's own one still works */ }
+        return map;
+    }
+
+    /// <summary>mdls dates look like "2026-12-05 20:20:11 +0000"; "(null)" when never opened.</summary>
+    public static DateTime? ParseMdlsDate(string? value)
+    {
+        value = value?.Trim();
+        if (string.IsNullOrEmpty(value) || value.Length < 25 || value[19] != ' ') return null;
+        if (!DateTime.TryParseExact(value[..19], "yyyy-MM-dd HH:mm:ss", System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.None, out var local)) return null;
+        var off = value[20..].Trim();
+        if (off.Length != 5 || (off[0] != '+' && off[0] != '-') || !int.TryParse(off[1..3], out var h) || !int.TryParse(off[3..5], out var m)) return null;
+        var offset = new TimeSpan(h, m, 0) * (off[0] == '-' ? -1 : 1);
+        return new DateTimeOffset(local, offset).LocalDateTime;
+    }
+
     public static Task<RunResult> RunAsync(string file, IEnumerable<string> args, int timeoutMs = 600_000, string? workingDir = null) =>
         Task.Run(() => Run(file, args.ToList(), timeoutMs, workingDir));
 

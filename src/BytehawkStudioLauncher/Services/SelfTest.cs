@@ -52,7 +52,33 @@ public static class SelfTest
                 string Order(string mode) => string.Join(",", items.Order(Comparer<(string N, DateTime? U, DateTime? D)>.Create((a, b) =>
                     SortModes.Compare(mode, a.N, a.U, a.D, b.N, b.U, b.D))).Select(i => i.N));
                 Check("Sort by name (A–Z, ignoring case)", Order(SortModes.Name) == "alpha,Bravo,Charlie", Order(SortModes.Name));
-                Check("Sort by last used (newest first, never used last)", Order(SortModes.LastUsed) == "Bravo,Charlie,alpha", Order(SortModes.LastUsed));
+                Check("Sort by last opened (newest first, never used last)", Order(SortModes.LastUsed) == "Bravo,Charlie,alpha", Order(SortModes.LastUsed));
+
+                // "Last opened" also reads Windows' own open history (UserAssist): write a test entry and read it back.
+                const string testKey = @"Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{BYTEHAWK-SELFTEST}\Count";
+                try
+                {
+                    var exe = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "BytehawkSelfTest", "SortTest.exe");
+                    var stored = "{F1B32785-6FBA-4FCF-9D55-7B8E7F157091}\\BytehawkSelfTest\\SortTest.exe";
+                    var when = new DateTime(2026, 6, 1, 14, 30, 0, DateTimeKind.Local);
+                    byte[] Data(DateTime t) { var d = new byte[72]; BitConverter.GetBytes(t.ToFileTime()).CopyTo(d, 60); return d; }
+                    using (var k = Microsoft.Win32.Registry.CurrentUser.CreateSubKey(testKey))
+                    {
+                        k.SetValue(OpenHistory.Rot13(stored), Data(when), Microsoft.Win32.RegistryValueKind.Binary);
+                        k.SetValue(OpenHistory.Rot13(@"C:\Somewhere\Sort Test App.lnk"), Data(when.AddHours(2)), Microsoft.Win32.RegistryValueKind.Binary);
+                    }
+                    OpenHistory.Invalidate();
+                    var direct = OpenHistory.ForProgram(exe);
+                    Check("Last opened: reads Windows' open history (known-folder path)", direct == when, direct?.ToString("g") ?? "not found");
+                    var viaShortcut = OpenHistory.ForProgram(exe, "Sort Test App");
+                    Check("Last opened: counts opens from a Start menu/taskbar shortcut", viaShortcut == when.AddHours(2), viaShortcut?.ToString("g") ?? "not found");
+                    Info("Windows open history entries on this machine", true, OpenHistory.Read().Count.ToString());
+                }
+                finally
+                {
+                    Microsoft.Win32.Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Windows\CurrentVersion\Explorer\UserAssist\{BYTEHAWK-SELFTEST}", throwOnMissingSubKey: false);
+                    OpenHistory.Invalidate();
+                }
                 Check("Sort by last updated (newest first, unknown last)", Order(SortModes.LastUpdated) == "alpha,Charlie,Bravo", Order(SortModes.LastUpdated));
                 Check("Unknown sort setting falls back to name", SortModes.Normalize("Whatever") == SortModes.Name && SortModes.Normalize(null) == SortModes.Name);
             }
