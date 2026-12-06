@@ -1,0 +1,20 @@
+2026-12-06 15:28:34 [INFO] Running C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-f03f90cf\GuardHawk-0.16.0-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOICONS /DIR="C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-f03f90cf\apps\guardrail-ehs\app"
+2026-12-06 15:28:44 [INFO] Running C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-f03f90cf\GuardHawk-0.16.0-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOICONS /DIR="C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-f03f90cf\apps\guardrail-ehs\app"
+2026-12-06 15:28:55 [INFO] Icon for https://github.com from https://github.com/fluidicon.png (128px)
+2026-12-06 15:28:55 [INFO] Icon for https://www.wikipedia.org from https://www.wikipedia.org/static/apple-touch/wikipedia.png (128px)
+2026-12-06 15:28:55 [INFO] Icon page fetch failed for https://bytehawk-launcher-test.invalid: No such host is known. (bytehawk-launcher-test.invalid:443)
+2026-12-06 15:28:55 [INFO] Icon candidate https://bytehawk-launcher-test.invalid/apple-touch-icon.png failed: No such host is known. (bytehawk-launcher-test.invalid:443)
+2026-12-06 15:28:55 [INFO] Icon candidate https://bytehawk-launcher-test.invalid/favicon.ico failed: No such host is known. (bytehawk-launcher-test.invalid:443)
+2026-12-06 15:28:55 [INFO] Shortcut C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-f03f90cf\Test App.lnk -> C:\Windows\system32\notepad.exe /A
+2026-12-06 15:28:55 [INFO] Shortcut C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-f03f90cf\Example.url -> https://example.com/
+2026-12-06 15:28:57 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:29:20 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:29:37 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:29:54 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:30:12 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:30:23 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:30:37 [INFO] Ran C:\Program Files\LedgerHawk Server\unins000.exe /SILENT /SUPPRESSMSGBOXES /NORESTART /DELETEDATA=1 (exit 0)
+2026-12-06 15:30:46 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:30:58 [INFO] Starting Bytehawk Studio Launcher 1.9.27
+2026-12-06 15:31:11 [INFO] Ran C:\Program Files\Guardrail Server\unins000.exe /SILENT /SUPPRESSMSGBOXES /NORESTART /DELETEDATA=1 (exit 0)
+2026-12-06 15:31:26 [INFO] Ran C:\Windows\system32\cmd.exe /c rmdir /s /q "C:\ProgramData\Guardrail Server" (exit 0)
