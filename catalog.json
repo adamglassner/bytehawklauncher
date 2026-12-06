@@ -456,7 +456,7 @@
     {
       "id": "globehawk",
       "name": "GlobeHawk",
-      "description": "Earth and maps in one app, like Google Earth and Google Maps together: a 3D globe you can spin, zoom and fly around with guided tours, and a flat world map with search, map styles, saved places and a scale bar in miles and kilometers. Early preview shell: a simplified built-in world with 80 cities and 27 sample places, where flying to places, search, tours, saved lists and the Default, Satellite and Terrain styles work; real imagery, street maps, directions, Street View, explore nearby, projects, measuring, world holidays and offline maps are coming soon.",
+      "description": "Earth and maps in one app, like Google Earth and Google Maps together: a 3D globe you can spin, zoom and fly around with guided tours, a flat world map with search, map styles and saved places, and World holidays: every 2026 public holiday, religious holiday and observance for 242 countries and territories on a map or globe with real borders, with live local times, country facts and color-coded faith holidays that open to their stories. Early preview: real imagery, street maps, directions, Street View, explore nearby, projects, measuring and offline maps are coming soon.",
       "repo": "adamglassner/GlobeHawk",
       "assetPattern": "GlobeHawk-*-win-x64.zip;GlobeHawk-*-Setup.exe",
       "exe": "GlobeHawk.exe",
