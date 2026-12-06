@@ -1,0 +1,63 @@
+Bytehawk Studio Launcher 1.2.1 self-test on macOS Apple Silicon, 2026-12-06 23:50:52Z
+PASS  Running on macOS or Linux  — macOS
+PASS  {arch} pattern
+PASS  Online catalog parses  — 40 apps
+PASS  Built-in catalog lists every app  — 40 apps
+INFO  Available on macOS: DraftHawk, PortHawk, DawnHawk, KeepHawk, SnipHawk, VaultHawk extension
+INFO  Coming soon to macOS: GuardHawk, DiscHawk, SumHawk, TaskHawk, BoardHawk, LedgerHawk, ShutterHawk, SafeHawk, CastHawk, DawnHawk Classic, FleetHawk, WriteHawk, GridHawk, SlideHawk, DataHawk, InboxHawk, NoteHawk, CraftHawk, PrintHawk, PlanHawk, PixelHawk, VectorHawk, PageHawk, PaperHawk, ClipHawk, FlowHawk, WaveHawk, LensHawk, FrameHawk, VaultHawk, DayHawk, ContactHawk, GlobeHawk, RingHawk
+PASS  Apps without a build for this OS show “Coming soon to macOS”  — GuardHawk, DiscHawk, SumHawk, TaskHawk, BoardHawk, LedgerHawk, ShutterHawk, SafeHawk, CastHawk, DawnHawk Classic, FleetHawk, WriteHawk, GridHawk, SlideHawk, DataHawk, InboxHawk, NoteHawk, CraftHawk, PrintHawk, PlanHawk, PixelHawk, VectorHawk, PageHawk, PaperHawk, ClipHawk, FlowHawk, WaveHawk, LensHawk, FrameHawk, VaultHawk, DayHawk, ContactHawk, GlobeHawk, RingHawk
+PASS  Apps with a macOS build are available  — DraftHawk, PortHawk, DawnHawk
+PASS  DawnHawk is available
+PASS  RingHawk (Windows only so far) shows as Coming soon to this OS
+PASS  Unreleased apps show as Coming soon
+PASS  Browser extensions are in the catalog (KeepHawk, SnipHawk)  — KeepHawk, SnipHawk, VaultHawk extension
+PASS  Browser extensions are available here (not Coming soon)
+PASS  Extension zip unpacks (top folder flattened)  — /Users/runner/Library/Application Support/BytehawkStudio/Launcher/apps/selftest-ext/extension
+PASS  Installed extension offers “Add to browser”
+PASS  Extension update keeps the same folder
+PASS  Extension uninstall removes the folder
+INFO  Browsers found for “Add to browser”: Google Chrome, Microsoft Edge
+PASS  Servers available here (native or Docker)  — GuardHawk Server:  docker, TaskHawk Server:  docker, BoardHawk Server:  docker, LedgerHawk Server:  docker, NoteHawk Server:  docker, VaultHawk Server:  docker, ContactHawk Server:  docker
+PASS  Docker command  — docker run -d --name guardrail-server --restart unless-stopped -p 5080:5080 -v guardrail-server-data:/data ghcr.io/adamglassner/guardrail-server:latest
+PASS  DraftHawk: macOS download for Apple Silicon  — v5.3.1 → DraftHawk-5.3.1-macOS-arm64.zip
+PASS  DraftHawk: download  — 49382206 bytes
+PASS  DraftHawk: installed to Applications  — /Users/runner/Applications/DraftHawk.app
+PASS  DraftHawk: app version readable  — 5.3.1
+PASS  DraftHawk: code signature intact after install
+PASS  DraftHawk: uninstalled
+PASS  PortHawk: macOS download for Apple Silicon  — v5.0.0 → PortHawk-5.0.0-macOS-arm64.zip
+PASS  PortHawk: download  — 48870339 bytes
+PASS  PortHawk: installed to Applications  — /Users/runner/Applications/PortHawk.app
+PASS  PortHawk: app version readable  — 5.0.0
+PASS  PortHawk: code signature intact after install
+PASS  PortHawk: uninstalled
+PASS  DawnHawk: macOS download for Apple Silicon  — macos-v3.1.0 → DawnHawk-3.1.0-arm64.dmg
+PASS  DawnHawk: download  — 100825120 bytes
+PASS  DawnHawk: installed to Applications  — /Users/runner/Applications/DawnHawk.app
+PASS  DawnHawk: app version readable  — 3.1.0
+PASS  DawnHawk: code signature intact after install
+PASS  DawnHawk: uninstalled
+PASS  KeepHawk: macOS download for Apple Silicon  — v2.6.0 → KeepHawk-2.6.0.zip
+PASS  KeepHawk: download  — 56326 bytes
+PASS  KeepHawk: unpacked for “Load unpacked”  — /Users/runner/Library/Application Support/BytehawkStudio/Launcher/apps/albumgrab/extension
+PASS  KeepHawk: removed
+PASS  SnipHawk: macOS download for Apple Silicon  — v1.3.0 → SnipHawk-1.3.0.zip
+PASS  SnipHawk: download  — 100498 bytes
+PASS  SnipHawk: unpacked for “Load unpacked”  — /Users/runner/Library/Application Support/BytehawkStudio/Launcher/apps/sniphawk/extension
+PASS  SnipHawk: removed
+PASS  VaultHawk extension: macOS download for Apple Silicon  — v0.5.0 → VaultHawk-Extension-0.5.0.zip
+PASS  VaultHawk extension: download  — 49385 bytes
+PASS  VaultHawk extension: unpacked for “Load unpacked”  — /Users/runner/Library/Application Support/BytehawkStudio/Launcher/apps/vaulthawk-extension/extension
+PASS  VaultHawk extension: removed
+PASS  Web apps export/import
+PASS  URL rules
+PASS  Sort by name (A–Z, ignoring case)  — alpha,Bravo,Charlie
+PASS  Sort by last opened (newest first, never used last)  — Bravo,Charlie,alpha
+PASS  Last opened: reads macOS Spotlight dates
+INFO  Last opened for /System/Applications/Calculator.app: no record
+PASS  Sort by last updated (newest first, unknown last)  — alpha,Charlie,Bravo
+PASS  Unknown sort setting falls back to name
+PASS  Launch arguments split
+PASS  Launcher update repo reachable  — desktop-v1.2.1
+PASS  Launcher release has a download for this system  — BytehawkStudioLauncher-*-macOS-arm64.zip
+ALL PASSED
