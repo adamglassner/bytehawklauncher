@@ -681,11 +681,31 @@ public partial class MainWindow : Window
     {
         Id = "contacthawk",
         Name = "ContactHawk",
-        Description = "Contacts app that keeps people on this PC or syncs them with your own ContactHawk Server, and can link with the other Bytehawk apps: InboxHawk, RingHawk, DayHawk, VaultHawk, LedgerHawk and TaskHawk. Early preview shell: a sample address book with groups, live search, contact cards with copyable details, favorites, related people and a Birthdays page; adding and editing contacts, saving, server sync, importing and real app links are coming soon.",
+        Description = "Contacts app: your address book saved on your PC, with photos, groups and smart groups, favorites, My card, businesses, birthdays and reminders, import and export (vCard, Google and Outlook CSV), printing, merge and clean up, and links with the other Bytehawk apps (InboxHawk, RingHawk, DayHawk, GlobeHawk, TaskHawk and more). Optional ContactHawk Server syncs your contacts between PCs, with shared family address books and CardDAV for phones.",
         Repo = "adamglassner/ContactHawk",
         AssetPattern = "ContactHawk-*-win-x64.zip;ContactHawk-*-Setup.exe",
         Exe = "ContactHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/ContactHawk/main/assets/contacthawk-256.png",
+        Server = ContactHawkServer(),
+    };
+
+    /// <summary>ContactHawk Server (1.9.27): self-hosted contacts sync, shared address books and CardDAV for ContactHawk.</summary>
+    private static ServerDownload ContactHawkServer() => new()
+    {
+        Name = "ContactHawk Server",
+        Description = "Run your own contacts server: keep your ContactHawk address book the same on every PC, give each person an account, share address books (like Family), and sync phones and other apps over CardDAV, with a web panel to run it. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        Repo = "adamglassner/ContactHawk",
+        TagPrefix = "server-v",
+        WindowsAsset = "ContactHawkServer-*-Setup.exe",
+        DockerImage = "ghcr.io/adamglassner/contacthawk-server",
+        Port = 8592,
+        GuideUrl = "https://github.com/adamglassner/ContactHawk/blob/main/server/README.md",
+        WindowsUninstallKey = "{1A2A36E5-8BA1-42C6-B3E4-C196FD6347BF}_is1",
+        WindowsDataFolder = @"%ProgramData%\ContactHawk Server",
+        LinuxAsset = "ContactHawkServer-*-linux-{arch}.tar.gz",
+        LinuxInstallDir = "/opt/contacthawk-server",
+        LinuxService = "contacthawk-server",
+        DockerName = "contacthawk",
     };
 
     /// <summary>DayHawk (1.9.24): calendar that links with the other Bytehawk apps' calendars (early preview shell).</summary>
