@@ -343,7 +343,7 @@
     {
       "id": "paperhawk",
       "name": "PaperHawk",
-      "description": "PDF reader and editor that does the job of Adobe Acrobat. Open your own PDFs (password-protected ones too) to read, find, select and copy, highlight and comment, and fill in and sign with a saved signature. Add text, pictures, watermarks and page numbers; organize, combine and split pages; create PDFs from pictures or text; export pages as pictures or text; compress, password-protect and redact; recognize text in scans; read aloud; print. Editing the existing text and exporting to Word, Excel and PowerPoint are coming soon.",
+      "description": "PDF reader and editor that does the job of Adobe Acrobat. Read, search, highlight and comment; edit the text already in a PDF; fill in forms and make fillable ones; sign with your saved signature or a digital ID, and request signatures from others. Export to Word, Excel and PowerPoint; compare versions, measure drawings, translate and check accessibility; organize, combine, compress, password-protect and redact; scan from a scanner and recognize text; read aloud; print.",
       "repo": "adamglassner/PaperHawk",
       "assetPattern": "PaperHawk-*-win-x64.zip;PaperHawk-*-Setup.exe",
       "exe": "PaperHawk.exe",
