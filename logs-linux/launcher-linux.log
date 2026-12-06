@@ -1,0 +1,17 @@
+2026-12-06 15:28:43 [INFO] Starting Bytehawk Studio Launcher 1.2.1 for Linux (x64)
+2026-12-06 15:28:44 [ERROR] Icon /home/runner/.config/BytehawkStudio/Launcher/cache/icons/app-vaulthawk-extension.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /home/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:28:46 [ERROR] Icon /home/runner/.config/BytehawkStudio/Launcher/cache/icons/app-crafthawk.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /home/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:28:47 [ERROR] Icon /home/runner/.config/BytehawkStudio/Launcher/cache/icons/app-waylo.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /home/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:05 [INFO] Starting Bytehawk Studio Launcher 1.2.1 for Linux (x64)

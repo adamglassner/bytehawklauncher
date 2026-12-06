@@ -1,0 +1,75 @@
+Bytehawk Studio Launcher 1.2.1 self-test on Linux x64, 2026-12-06 15:28:17Z
+PASS  Running on macOS or Linux  — Linux
+PASS  {arch} pattern
+PASS  Online catalog parses  — 40 apps
+PASS  Built-in catalog lists every app  — 40 apps
+INFO  Available on Linux: DraftHawk, PortHawk, DawnHawk, KeepHawk, SnipHawk, VaultHawk extension
+INFO  Coming soon to Linux: GuardHawk, DiscHawk, SumHawk, TaskHawk, BoardHawk, LedgerHawk, ShutterHawk, SafeHawk, CastHawk, DawnHawk Classic, FleetHawk, WriteHawk, GridHawk, SlideHawk, DataHawk, InboxHawk, NoteHawk, CraftHawk, PrintHawk, PlanHawk, PixelHawk, VectorHawk, PageHawk, PaperHawk, ClipHawk, FlowHawk, WaveHawk, LensHawk, FrameHawk, VaultHawk, DayHawk, ContactHawk, GlobeHawk, RingHawk
+PASS  Apps without a build for this OS show “Coming soon to Linux”  — GuardHawk, DiscHawk, SumHawk, TaskHawk, BoardHawk, LedgerHawk, ShutterHawk, SafeHawk, CastHawk, DawnHawk Classic, FleetHawk, WriteHawk, GridHawk, SlideHawk, DataHawk, InboxHawk, NoteHawk, CraftHawk, PrintHawk, PlanHawk, PixelHawk, VectorHawk, PageHawk, PaperHawk, ClipHawk, FlowHawk, WaveHawk, LensHawk, FrameHawk, VaultHawk, DayHawk, ContactHawk, GlobeHawk, RingHawk
+PASS  Apps with a Linux build are available  — DraftHawk, PortHawk, DawnHawk
+PASS  DawnHawk is available
+PASS  RingHawk (Windows only so far) shows as Coming soon to this OS
+PASS  Unreleased apps show as Coming soon
+PASS  Browser extensions are in the catalog (KeepHawk, SnipHawk)  — KeepHawk, SnipHawk, VaultHawk extension
+PASS  Browser extensions are available here (not Coming soon)
+PASS  Extension zip unpacks (top folder flattened)  — /home/runner/.config/BytehawkStudio/Launcher/apps/selftest-ext/extension
+PASS  Installed extension offers “Add to browser”
+PASS  Extension update keeps the same folder
+PASS  Extension uninstall removes the folder
+INFO  Browsers found for “Add to browser”: Google Chrome, Microsoft Edge, Chromium
+PASS  Servers available here (native or Docker)  — GuardHawk Server: native docker, TaskHawk Server: native docker, BoardHawk Server: native docker, LedgerHawk Server: native docker, NoteHawk Server: native docker, VaultHawk Server: native docker, ContactHawk Server: native docker
+PASS  Docker command  — docker run -d --name guardrail-server --restart unless-stopped -p 5080:5080 -v guardrail-server-data:/data ghcr.io/adamglassner/guardrail-server:latest
+PASS  DraftHawk: Linux download for x64  — v5.3.1 → DraftHawk-5.3.1-linux-x64.AppImage
+PASS  PortHawk: Linux download for x64  — v5.0.0 → PortHawk-5.0.0-linux-x64.AppImage
+PASS  DawnHawk: Linux download for x64  — linux-v3.1.0 → dawnhawk_3.1.0_amd64.deb
+PASS  DawnHawk: .deb package name matches the catalog  — dawnhawk
+PASS  DawnHawk: .deb contains /opt/dawnhawk/bin/DawnHawk  — /opt/dawnhawk/bin/DawnHawk
+PASS  KeepHawk: Linux download for x64  — v2.6.0 → KeepHawk-2.6.0.zip
+PASS  KeepHawk: download  — 56326 bytes
+PASS  KeepHawk: unpacked for “Load unpacked”  — /home/runner/.config/BytehawkStudio/Launcher/apps/albumgrab/extension
+PASS  KeepHawk: removed
+PASS  SnipHawk: Linux download for x64  — v1.3.0 → SnipHawk-1.3.0.zip
+PASS  SnipHawk: download  — 100498 bytes
+PASS  SnipHawk: unpacked for “Load unpacked”  — /home/runner/.config/BytehawkStudio/Launcher/apps/sniphawk/extension
+PASS  SnipHawk: removed
+PASS  VaultHawk extension: Linux download for x64  — v0.5.0 → VaultHawk-Extension-0.5.0.zip
+PASS  VaultHawk extension: download  — 49385 bytes
+PASS  VaultHawk extension: unpacked for “Load unpacked”  — /home/runner/.config/BytehawkStudio/Launcher/apps/vaulthawk-extension/extension
+PASS  VaultHawk extension: removed
+PASS  GuardHawk Server: Linux package in latest release  — GuardHawkServer-0.1.1-linux-x64.tar.gz
+PASS  GuardHawk Server: package has install.sh and uninstall.sh
+PASS  GuardHawk Server: install.sh installs to /opt/guardrail-server
+PASS  TaskHawk Server: Linux package in latest release  — TaskHawkServer-1.0.0-linux-x64.tar.gz
+PASS  TaskHawk Server: package has install.sh and uninstall.sh
+PASS  TaskHawk Server: install.sh installs to /opt/taskhawk-server
+PASS  BoardHawk Server: Linux package in latest release  — BoardHawkServer-1.0.0-linux-x64.tar.gz
+PASS  BoardHawk Server: package has install.sh and uninstall.sh
+PASS  BoardHawk Server: install.sh installs to /opt/boardhawk-server
+PASS  LedgerHawk Server: Linux package in latest release  — LedgerHawkServer-1.7.2-linux-x64.tar.gz
+PASS  LedgerHawk Server: package has install.sh and uninstall.sh
+PASS  LedgerHawk Server: install.sh installs to /opt/willowwallet-server
+PASS  NoteHawk Server: Linux package in latest release  — NoteHawkServer-1.2.0-linux-x64.tar.gz
+PASS  NoteHawk Server: package has install.sh and uninstall.sh
+PASS  NoteHawk Server: install.sh installs to /opt/notehawk-server
+PASS  VaultHawk Server: Linux package in latest release  — VaultHawkServer-1.0.0-linux-x64.tar.gz
+PASS  VaultHawk Server: package has install.sh and uninstall.sh
+PASS  VaultHawk Server: install.sh installs to /opt/vaulthawk-server
+PASS  ContactHawk Server: Linux package in latest release  — ContactHawkServer-1.0.0-linux-x64.tar.gz
+PASS  ContactHawk Server: package has install.sh and uninstall.sh
+PASS  ContactHawk Server: install.sh installs to /opt/contacthawk-server
+PASS  Find program in extracted folder
+PASS  chmod +x
+PASS  .desktop file
+PASS  .desktop file read back
+PASS  Web apps export/import
+PASS  URL rules
+PASS  Sort by name (A–Z, ignoring case)  — alpha,Bravo,Charlie
+PASS  Sort by last opened (newest first, never used last)  — Bravo,Charlie,alpha
+PASS  Last opened: reads macOS Spotlight dates
+INFO  Last opened for /bin/sh: 12/06/2026 15:27
+PASS  Sort by last updated (newest first, unknown last)  — alpha,Charlie,Bravo
+PASS  Unknown sort setting falls back to name
+PASS  Launch arguments split
+PASS  Launcher update repo reachable  — desktop-v1.2.1
+PASS  Launcher release has a download for this system  — BytehawkStudioLauncher-*-linux-x64.tar.gz
+ALL PASSED

@@ -1,0 +1,34 @@
+2026-12-06 15:29:09 [INFO] Starting Bytehawk Studio Launcher 1.2.1 for macOS (Apple Silicon)
+2026-12-06 15:29:11 [ERROR] Icon /Users/runner/Library/Application Support/BytehawkStudio/Launcher/cache/icons/app-draftly.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /Users/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:11 [INFO] GitHub rate limited until 2026-12-06 15:39:08Z
+2026-12-06 15:29:12 [ERROR] Icon /Users/runner/Library/Application Support/BytehawkStudio/Launcher/cache/icons/app-albumgrab.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /Users/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:13 [ERROR] Icon /Users/runner/Library/Application Support/BytehawkStudio/Launcher/cache/icons/app-guardrail-ehs.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /Users/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:13 [ERROR] Icon /Users/runner/Library/Application Support/BytehawkStudio/Launcher/cache/icons/app-gridhawk.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /Users/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:13 [ERROR] Icon /Users/runner/Library/Application Support/BytehawkStudio/Launcher/cache/icons/app-dayhawk.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /Users/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:13 [ERROR] Icon /Users/runner/Library/Application Support/BytehawkStudio/Launcher/cache/icons/app-contacthawk.img: System.ArgumentException: Unable to load bitmap from provided data
+   at Avalonia.Skia.ImmutableBitmap..ctor(Stream stream)
+   at Avalonia.Skia.PlatformRenderInterface.LoadBitmap(Stream stream)
+   at Avalonia.Media.Imaging.Bitmap..ctor(Stream stream)
+   at Bytehawk.Launcher.Desktop.IconCache.Load(String path) in /Users/runner/work/bytehawklauncher/bytehawklauncher/src/BytehawkStudioLauncher.Desktop/IconCache.cs:line 32
+2026-12-06 15:29:32 [INFO] Starting Bytehawk Studio Launcher 1.2.1 for macOS (Apple Silicon)
+2026-12-06 15:29:33 [INFO] GitHub rate limited until 2026-12-06 15:39:08Z
