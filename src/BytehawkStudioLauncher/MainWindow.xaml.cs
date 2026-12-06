@@ -866,7 +866,7 @@ public partial class MainWindow : Window
     {
         Id = "albumgrab",
         Name = "KeepHawk",
-        Description = "Chrome and Edge extension that saves photos and whole albums from Facebook, Instagram, Reddit and other sites, at full size, straight into a folder you choose.",
+        Description = "Chrome and Edge extension that saves photos, videos and whole albums from Facebook, Instagram, Reddit and almost any site, at full size, straight into a folder you choose.",
         Repo = "adamglassner/AlbumGrab",
         AssetPattern = "KeepHawk-*.zip;AlbumGrab-*.zip",
         Icon = "https://raw.githubusercontent.com/adamglassner/AlbumGrab/main/icons/icon128.png",

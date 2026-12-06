@@ -474,7 +474,7 @@
     {
       "id": "albumgrab",
       "name": "KeepHawk",
-      "description": "Chrome and Edge extension that saves photos and whole albums from Facebook, Instagram, Reddit and other sites, at full size, straight into a folder you choose.",
+      "description": "Chrome and Edge extension that saves photos, videos and whole albums from Facebook, Instagram, Reddit and almost any site, at full size, straight into a folder you choose.",
       "repo": "adamglassner/AlbumGrab",
       "assetPattern": "KeepHawk-*.zip;AlbumGrab-*.zip",
       "icon": "https://raw.githubusercontent.com/adamglassner/AlbumGrab/main/icons/icon128.png",
