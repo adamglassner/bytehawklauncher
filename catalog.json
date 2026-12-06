@@ -422,7 +422,7 @@
     {
       "id": "dayhawk",
       "name": "DayHawk",
-      "description": "Calendar that works on its own or links with the calendars and dates in your other Bytehawk apps: TaskHawk due dates, PlanHawk milestones, NoteHawk reminders, InboxHawk meetings, GuardHawk inspections, LedgerHawk bills, BoardHawk cards and more, on one calendar with two-way sync. Early preview shell: a sample calendar on the Home, Month, Agenda and Linked apps pages, with event details, show/hide calendars and linked-app sample dates; adding events, saving, real linking and the Day, Week and Year views are coming soon.",
+      "description": "Calendar that works on its own and will link with the dates in your other Bytehawk apps. Day, Week, Month, Year and Agenda views with drag and drop; events with repeats (every week on chosen days, the 2nd Tuesday or last Friday of the month, yearly…) and reminders that pop up with Snooze; your own calendars with colors and icons; subscribe to online calendars (Google, Outlook.com, iCloud, holidays) and import or export .ics files; search, Find a time in your work hours, light and dark mode, everything saved on your PC. Linking with TaskHawk due dates, PlanHawk milestones, LedgerHawk bills, GuardHawk inspections and more is coming next (preview it with sample dates).",
       "repo": "adamglassner/DayHawk",
       "assetPattern": "DayHawk-*-win-x64.zip;DayHawk-*-Setup.exe",
       "exe": "DayHawk.exe",
