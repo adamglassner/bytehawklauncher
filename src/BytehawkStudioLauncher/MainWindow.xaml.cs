@@ -268,6 +268,7 @@ public partial class MainWindow : Window
             RingHawk(),
             KeepHawk(),
             SnipHawk(),
+            SnipHawkDesktop(),
             VaultHawkExtension(),
             NoteHawk(),
             PlanHawk(),
@@ -916,6 +917,18 @@ public partial class MainWindow : Window
         AssetPattern = "VaultHawk-Extension-*.zip;!*-firefox.zip",
         Icon = "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/extension/icons/icon128.png",
         Kind = "extension",
+    };
+
+    /// <summary>SnipHawk Desktop — the SnipHawk text expander for every Windows app (since 1.9.29).</summary>
+    private static CatalogEntry SnipHawkDesktop() => new()
+    {
+        Id = "sniphawkdesktop",
+        Name = "SnipHawk Desktop",
+        Description = "Your SnipHawk snippets in every Windows app (Outlook, Teams, Word, Notepad and more): type an abbreviation, press Shift+Space and get the full text. Same snippets and macros as the SnipHawk extension, including dates, fill-in forms, My info and formatted signatures, plus a snippet picker. Runs by the clock.",
+        Repo = "adamglassner/SnipHawkDesktop",
+        AssetPattern = "SnipHawkDesktop-*-win-x64.zip",
+        Exe = "SnipHawkDesktop.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/SnipHawkDesktop/main/src/SnipHawkDesktop/Assets/icon128.png",
     };
 
     /// <summary>The two Notepad++ "Sample — replace me" entries that 1.0.x shipped.</summary>

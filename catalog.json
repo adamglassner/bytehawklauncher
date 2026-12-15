@@ -490,6 +490,15 @@
       "kind": "extension"
     },
     {
+      "id": "sniphawkdesktop",
+      "name": "SnipHawk Desktop",
+      "description": "Your SnipHawk snippets in every Windows app (Outlook, Teams, Word, Notepad and more): type an abbreviation, press Shift+Space and get the full text. Same snippets and macros as the SnipHawk extension, including dates, fill-in forms, My info and formatted signatures, plus a snippet picker. Runs by the clock.",
+      "repo": "adamglassner/SnipHawkDesktop",
+      "assetPattern": "SnipHawkDesktop-*-win-x64.zip",
+      "exe": "SnipHawkDesktop.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/SnipHawkDesktop/main/src/SnipHawkDesktop/Assets/icon128.png"
+    },
+    {
       "id": "vaulthawk-extension",
       "name": "VaultHawk extension",
       "description": "Browser extension for the VaultHawk password manager (Chrome, Edge and Brave): fills logins, one-time codes, cards and addresses on the right sites, saves new logins and password changes, suggests strong passwords, and keeps your passkeys in VaultHawk. Needs the VaultHawk app (0.4 or later). Also available for Firefox.",
