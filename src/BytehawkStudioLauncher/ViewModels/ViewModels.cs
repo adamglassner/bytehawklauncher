@@ -83,6 +83,7 @@ public sealed class BytehawkAppVM : ObservableObject
     public string Description => string.IsNullOrWhiteSpace(Entry.Description) ? "No description." : Entry.Description;
     public bool IsSample => Entry.Sample;
     public bool IsComingSoon => Entry.ComingSoon;
+    public bool IsAdminOnly => Entry.AdminOnly;
     /// <summary>
     /// Sorting ("Last opened"): the later of when the launcher started it and when Windows last saw it opened
     /// (Start menu, taskbar, desktop shortcut…). Null = never.

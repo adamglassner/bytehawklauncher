@@ -160,6 +160,21 @@ An entry can have a `server` that goes with the app. Servers get their own **Byt
 
 Publish a GitHub Release (not a draft or pre-release) whose assets include an **Inno Setup or NSIS setup program** or a **Windows .zip**. The setup program must support a silent per-user install: for Inno Setup, `PrivilegesRequired=lowest` and no reboot. Guardrail EHS's [workflow](https://github.com/adamglassner/guardrailehs/blob/main/.github/workflows/build-release.yml) is a working example: every release is built, installed silently the same way the launcher does it, launched and uninstalled before it's published.
 
+### Admin apps (hidden until the admin password is entered)
+
+Since Windows 1.9.28 some Bytehawk apps are **admin apps**: they don't appear on any page until someone enters the admin password in **Settings → Admin apps** (or presses **Ctrl+Shift+A**). Once unlocked they show under Bytehawk Apps with an **Admin** badge and download, install, update and uninstall like any other app. **Lock admin apps** hides them again. **Keep admin apps unlocked on this PC** saves the password encrypted for your Windows account (DPAPI) so they stay visible, and keep updating automatically, after a restart; without it they're hidden again the next time the launcher starts.
+
+Admin apps live in catalog.json's `locked` list, encrypted with the password (PBKDF2-SHA256 with 600,000 iterations, AES-256 and HMAC-SHA256), so neither catalog.json nor the launcher contains the apps or the password in readable form. Older launchers and the macOS/Linux launcher ignore `locked`, so admin apps stay hidden there. To add or change one (needs `pip install cryptography`):
+
+```
+python tools/lock_catalog.py show > admin-apps.json    # asks for the password
+# edit admin-apps.json (same format as entries in "apps")
+python tools/lock_catalog.py lock admin-apps.json      # asks for the password twice
+del admin-apps.json                                     # never commit the plain-text file
+```
+
+Changing the password works the same way: `show` with the old one, `lock` with the new one. This hides the app in the launcher; the app's own GitHub repo and releases are still public, so anyone who finds the repo can download it there.
+
 ### The online catalog (managed in this GitHub repo)
 
 By default the launcher loads the Bytehawk Apps list from **`catalog.json` at the root of this repo**:

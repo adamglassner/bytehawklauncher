@@ -25,6 +25,9 @@ public sealed class AppSettings
     public string SortSoftware { get; set; } = SortModes.Name;
     public string SortWebApps { get; set; } = SortModes.Name;
 
+    /// <summary>The admin password, encrypted for this Windows account (DPAPI), when "Keep admin apps unlocked on this PC" is on.</summary>
+    public string? AdminUnlock { get; set; }
+
     /// <summary>Used to migrate older settings files (0 = written by 1.0.0).</summary>
     public int SettingsVersion { get; set; }
 
@@ -39,6 +42,26 @@ public sealed class CatalogFile
     public List<CatalogEntry> Apps { get; set; } = new();
     /// <summary>Ids of built-in entries the user removed, so they aren't added back.</summary>
     public List<string> RemovedDefaults { get; set; } = new();
+    /// <summary>
+    /// Admin apps (since Windows 1.9.28): catalog entries encrypted with the admin password, so they're hidden from the
+    /// launcher, and from anyone reading catalog.json, until the password is entered. Older launchers ignore this.
+    /// </summary>
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+    public List<LockedCatalog>? Locked { get; set; }
+}
+
+/// <summary>
+/// One encrypted block of admin-only catalog entries: PBKDF2-SHA256(password, salt, iterations) gives a 64-byte key,
+/// the first half for AES-256-CBC (PKCS7), the second for HMAC-SHA256 over iv + data. The plain text is a JSON array of
+/// catalog entries. Made with tools/lock_catalog.py.
+/// </summary>
+public sealed class LockedCatalog
+{
+    public string Salt { get; set; } = "";
+    public int Iterations { get; set; }
+    public string Iv { get; set; } = "";
+    public string Data { get; set; } = "";
+    public string Mac { get; set; } = "";
 }
 
 public sealed class CatalogEntry
@@ -81,6 +104,10 @@ public sealed class CatalogEntry
     /// <summary>Set at runtime for entries that came from the remote catalog URL.</summary>
     [JsonIgnore]
     public bool FromRemote { get; set; }
+
+    /// <summary>Set at runtime for admin apps (unlocked with the admin password; see <see cref="CatalogFile.Locked"/>).</summary>
+    [JsonIgnore]
+    public bool AdminOnly { get; set; }
 }
 
 /// <summary>

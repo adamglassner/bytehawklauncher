@@ -44,6 +44,13 @@
                 <Border Style="{StaticResource Badge}" Visibility="{Binding IsComingSoon, Converter={StaticResource BoolToVis}}">
                   <TextBlock Text="Coming soon" FontSize="11" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" />
                 </Border>
+                <Border Style="{StaticResource Badge}" Visibility="{Binding IsAdminOnly, Converter={StaticResource BoolToVis}}"
+                        ToolTip="Admin app: only shown after the admin password is entered (Settings → Admin apps)">
+                  <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE72E;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="{DynamicResource Accent}" Margin="0,0,4,0" VerticalAlignment="Center" />
+                    <TextBlock Text="Admin" FontSize="11" Foreground="{DynamicResource Accent}" FontWeight="SemiBold" />
+                  </StackPanel>
+                </Border>
                 <TextBlock Text="{Binding RepoText}" FontSize="11" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
               </StackPanel>
             </StackPanel>
@@ -627,6 +634,17 @@
               <StackPanel Orientation="Horizontal" Margin="0,14,0,0">
                 <Button Content="Open catalog.json" Click="OpenCatalogFile_Click" Margin="0,0,8,0" />
                 <Button Content="Reload catalog" Click="ReloadCatalog_Click" />
+              </StackPanel>
+            </StackPanel>
+          </Border>
+
+          <Border Style="{StaticResource Card}" Margin="0,0,0,16">
+            <StackPanel>
+              <TextBlock Text="Admin apps" Style="{StaticResource SectionTitle}" />
+              <TextBlock x:Name="AdminAppsStatus" Style="{StaticResource Subtle}" TextWrapping="Wrap"
+                         Text="Some Bytehawk apps are only for admins. They're hidden until you enter the admin password." />
+              <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                <Button x:Name="AdminAppsButton" Content="Unlock admin apps…" Click="AdminApps_Click" ToolTip="Ctrl+Shift+A" />
               </StackPanel>
             </StackPanel>
           </Border>

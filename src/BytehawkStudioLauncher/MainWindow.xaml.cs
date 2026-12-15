@@ -41,6 +41,11 @@ public partial class MainWindow : Window
     private ListCollectionView? _extensionsView;
 
     private bool _syncingTheme;
+
+    // Admin apps (hidden until the admin password is entered)
+    private List<LockedCatalog> _locked = new();
+    private List<CatalogEntry> _adminEntries = new();
+    private string? _adminPassword;
     private bool _refreshing;
     private bool _loadingSettings;
 
@@ -89,6 +94,15 @@ public partial class MainWindow : Window
         RebuildWebCards();
         UpdateEmptyStates();
 
+        PreviewKeyDown += (_, e) =>
+        {
+            if (e.Key == Key.A && Keyboard.Modifiers == (ModifierKeys.Control | ModifierKeys.Shift))
+            {
+                e.Handled = true;
+                ToggleAdminApps();
+            }
+        };
+
         Loaded += async (_, _) => await StartupAsync();
     }
 
@@ -119,7 +133,14 @@ public partial class MainWindow : Window
 
         // Use the last successfully downloaded remote catalog until a fresh one arrives.
         if (!string.IsNullOrWhiteSpace(App.Settings.RemoteCatalogUrl) && File.Exists(AppPaths.RemoteCatalogCache))
-            _remoteEntries = ParseRemoteCatalog(File.ReadAllText(AppPaths.RemoteCatalogCache)) ?? new();
+        {
+            var cached = File.ReadAllText(AppPaths.RemoteCatalogCache);
+            _remoteEntries = ParseRemoteCatalog(cached) ?? new();
+            _locked = AdminApps.ParseLocked(cached);
+        }
+        // "Keep admin apps unlocked on this PC"
+        _adminPassword = AdminApps.Unprotect(App.Settings.AdminUnlock);
+        ReopenAdminApps();
 
         if (JsonStore.LastLoadError is { } err)
         {
@@ -1052,8 +1073,77 @@ public partial class MainWindow : Window
     private IEnumerable<CatalogEntry> AllEntries()
     {
         var remoteKeys = new HashSet<string>(_remoteEntries.Select(e => e.Key), StringComparer.OrdinalIgnoreCase);
-        return _remoteEntries.Concat(_localCatalog.Apps.Where(e => !remoteKeys.Contains(e.Key)))
-                             .Where(e => e.HasRepo || e.ComingSoon);
+        var normal = _remoteEntries.Concat(_localCatalog.Apps.Where(e => !remoteKeys.Contains(e.Key)))
+                                   .Where(e => e.HasRepo || e.ComingSoon).ToList();
+        var keys = new HashSet<string>(normal.Select(e => e.Key), StringComparer.OrdinalIgnoreCase);
+        return normal.Concat(_adminEntries.Where(e => !keys.Contains(e.Key)));
+    }
+
+    // =====================================================================
+    // Admin apps
+    // =====================================================================
+
+    private bool AdminUnlocked => _adminPassword != null && _adminEntries.Count > 0;
+
+    /// <summary>Decrypts the admin apps again with the password in use (after a catalog reload or at startup).</summary>
+    private void ReopenAdminApps()
+    {
+        _adminEntries = _adminPassword == null ? new() : AdminApps.Unlock(_locked, _adminPassword) ?? new();
+        if (_adminPassword != null && _locked.Count > 0 && _adminEntries.Count == 0)
+        {
+            // The password no longer opens the catalog (it was changed): forget it.
+            _adminPassword = null;
+            if (App.Settings.AdminUnlock != null) { App.Settings.AdminUnlock = null; TrySave(AppPaths.Settings, App.Settings); }
+        }
+        UpdateAdminUi();
+    }
+
+    private void UpdateAdminUi()
+    {
+        if (AdminAppsButton == null) return;
+        if (AdminUnlocked)
+        {
+            var names = string.Join(", ", _adminEntries.Select(e => e.Name));
+            AdminAppsStatus.Text = $"Unlocked: {names} {(_adminEntries.Count == 1 ? "is" : "are")} shown under Bytehawk Apps" +
+                                   (App.Settings.AdminUnlock != null ? " and stay unlocked on this PC." : " until you close the launcher.");
+            AdminAppsButton.Content = "Lock admin apps";
+        }
+        else
+        {
+            AdminAppsStatus.Text = "Some Bytehawk apps are only for admins. They're hidden until you enter the admin password.";
+            AdminAppsButton.Content = "Unlock admin apps…";
+        }
+    }
+
+    private void AdminApps_Click(object sender, RoutedEventArgs e) => ToggleAdminApps();
+
+    private async void ToggleAdminApps()
+    {
+        if (AdminUnlocked)
+        {
+            _adminPassword = null;
+            _adminEntries = new();
+            App.Settings.AdminUnlock = null;
+            TrySave(AppPaths.Settings, App.Settings);
+            UpdateAdminUi();
+            RebuildAppCards();
+            return;
+        }
+        if (_locked.Count == 0)
+        {
+            // Maybe the catalog hasn't been downloaded yet.
+            try { await LoadRemoteCatalogAsync(showResult: false); } catch (Exception ex) { Log.Error("Admin apps: catalog", ex); }
+        }
+        var dlg = new AdminUnlockDialog(password => _locked.Count > 0 && AdminApps.Unlock(_locked, password) != null,
+                                        _locked.Count == 0) { Owner = this };
+        if (dlg.ShowDialog() != true || dlg.Password == null) return;
+        _adminPassword = dlg.Password;
+        App.Settings.AdminUnlock = dlg.Remember ? AdminApps.Protect(dlg.Password) : null;
+        TrySave(AppPaths.Settings, App.Settings);
+        ReopenAdminApps();
+        RebuildAppCards();
+        NavBytehawk.IsChecked = true;
+        await RefreshReleasesAsync(manual: false);
     }
 
     /// <summary>
@@ -1097,6 +1187,8 @@ public partial class MainWindow : Window
         if (string.IsNullOrEmpty(url))
         {
             _remoteEntries = new();
+            _locked = new();
+            ReopenAdminApps();
             RebuildAppCards();
             return;
         }
@@ -1112,6 +1204,8 @@ public partial class MainWindow : Window
             else
             {
                 _remoteEntries = entries;
+                _locked = AdminApps.ParseLocked(json);
+                ReopenAdminApps();
                 TryWriteText(AppPaths.RemoteCatalogCache, json);
                 RemoteCatalogStatus.Text = $"Remote catalog loaded: {entries.Count} app(s), {DateTime.Now:t}.";
             }
