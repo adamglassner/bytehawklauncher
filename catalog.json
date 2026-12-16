@@ -456,7 +456,7 @@
     {
       "id": "globehawk",
       "name": "GlobeHawk",
-      "description": "Earth and maps app (Google Earth and Google Maps in one): a 3D globe and a world map with real OpenStreetMap street maps, NASA satellite imagery, yesterday's clouds, night lights, terrain, transit and biking maps, optional live traffic and wildfires, search for any address or business, What's here?, tours, saved lists and every 2026 holiday for 242 countries. Directions, Street View and more coming soon.",
+      "description": "Earth and maps app (Google Earth and Google Maps in one): a 3D globe and a world map with OpenStreetMap street maps, NASA satellite imagery, clouds, night lights, terrain, transit and biking maps, search for any address or business, directions (drive, walk, bike, fly) with turn-by-turn steps, explore nearby, my location, measuring with elevation, tours, saved lists and every 2026 holiday for 242 countries. Street View, projects and offline maps coming soon.",
       "repo": "adamglassner/GlobeHawk",
       "assetPattern": "GlobeHawk-*-win-x64.zip;GlobeHawk-*-Setup.exe",
       "exe": "GlobeHawk.exe",
