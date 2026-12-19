@@ -289,6 +289,7 @@ public partial class MainWindow : Window
             LensHawk(),
             FrameHawk(),
             VaultHawk(),
+            IronHawk(),
             DayHawk(),
             ContactHawk(),
             GlobeHawk(),
@@ -753,6 +754,18 @@ public partial class MainWindow : Window
         Exe = "VaultHawk.exe",
         Icon = "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/assets/vaulthawk-256.png",
         Server = VaultHawkServer(),
+    };
+
+    /// <summary>IronHawk (1.9.30): local-only authenticator for two-step sign-in codes (TOTP), with an Android app.</summary>
+    private static CatalogEntry IronHawk() => new()
+    {
+        Id = "ironhawk",
+        Name = "IronHawk",
+        Description = "Authenticator for two-step sign-in codes (like Google Authenticator), local only: add a site by scanning its setup QR code right off your screen, from a picture or the clipboard, or by typing the setup key, then click a card to copy its code. Live codes with a countdown, search, colors, Show QR code to move an account to your phone, encrypted backups that IronHawk for Android opens too, and an optional IronHawk password with auto-lock. Your accounts are encrypted on your PC and IronHawk never connects to the internet.",
+        Repo = "adamglassner/IronHawk",
+        AssetPattern = "IronHawk-*-win-x64.zip;IronHawk-*-Setup.exe",
+        Exe = "IronHawk.exe",
+        Icon = "https://raw.githubusercontent.com/adamglassner/IronHawk/main/assets/ironhawk-256.png",
     };
 
     /// <summary>VaultHawk Server (1.9.21): self-hosted, end-to-end encrypted sync, sharing, Secure Send and emergency access for VaultHawk.</summary>

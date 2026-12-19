@@ -420,6 +420,15 @@
       }
     },
     {
+      "id": "ironhawk",
+      "name": "IronHawk",
+      "description": "Authenticator for two-step sign-in codes (like Google Authenticator), local only: add a site by scanning its setup QR code right off your screen, from a picture or the clipboard, or by typing the setup key, then click a card to copy its code. Live codes with a countdown, search, colors, Show QR code to move an account to your phone, encrypted backups that IronHawk for Android opens too, and an optional IronHawk password with auto-lock. Your accounts are encrypted on your PC and IronHawk never connects to the internet.",
+      "repo": "adamglassner/IronHawk",
+      "assetPattern": "IronHawk-*-win-x64.zip;IronHawk-*-Setup.exe",
+      "exe": "IronHawk.exe",
+      "icon": "https://raw.githubusercontent.com/adamglassner/IronHawk/main/assets/ironhawk-256.png"
+    },
+    {
       "id": "dayhawk",
       "name": "DayHawk",
       "description": "Calendar that works on its own and will link with the dates in your other Bytehawk apps. Day, Week, Month, Year and Agenda views with drag and drop; events with repeats (every week on chosen days, the 2nd Tuesday or last Friday of the month, yearly…) and reminders that pop up with Snooze; your own calendars with colors and icons; subscribe to online calendars (Google, Outlook.com, iCloud, holidays) and import or export .ics files; search, Find a time in your work hours, light and dark mode, everything saved on your PC. Linking with TaskHawk due dates, PlanHawk milestones, LedgerHawk bills, GuardHawk inspections and more is coming next (preview it with sample dates).",
