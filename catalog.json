@@ -237,7 +237,7 @@
     {
       "id": "slidehawk",
       "name": "SlideHawk",
-      "description": "Presentation app that does the job of Microsoft PowerPoint: edit slides with text, shapes, pictures, icons, tables, charts, video and sound; themes, layouts, transitions, Morph and animations with an animation pane; Outline view and templates; open and save .slidehawk and PowerPoint .pptx files; export PDF and pictures; print; and present full screen with pen, laser pointer and zoom, or in Presenter view.",
+      "description": "Presentation app that does the job of Microsoft PowerPoint: slides with text, shapes, pictures, tables, charts, diagrams, video and sound; themes, transitions, Morph and animations; Outline view and templates; rehearse timings and record narration; comments, version history, compare and an accessibility checker; .slidehawk and PowerPoint .pptx files, PDF export and printing; and a slide show with pen, laser pointer and zoom, or Presenter view.",
       "repo": "adamglassner/SlideHawk",
       "assetPattern": "SlideHawk-*-win-x64.zip;SlideHawk-*-Setup.exe",
       "exe": "SlideHawk.exe",
