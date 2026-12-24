@@ -1,0 +1,25 @@
+2026-12-24 21:01:54 [INFO] Running C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-7b2db94e\GuardHawk-0.16.0-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOICONS /DIR="C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-7b2db94e\apps\guardrail-ehs\app"
+2026-12-24 21:02:07 [INFO] Running C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-7b2db94e\GuardHawk-0.16.0-Setup.exe /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /NOICONS /DIR="C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-7b2db94e\apps\guardrail-ehs\app"
+2026-12-24 21:02:25 [INFO] Icon for https://github.com from https://github.com/fluidicon.png (128px)
+2026-12-24 21:02:25 [INFO] Icon for https://www.wikipedia.org from https://www.wikipedia.org/static/apple-touch/wikipedia.png (128px)
+2026-12-24 21:02:25 [INFO] Icon page fetch failed for https://bytehawk-launcher-test.invalid: No such host is known. (bytehawk-launcher-test.invalid:443)
+2026-12-24 21:02:25 [INFO] Icon candidate https://bytehawk-launcher-test.invalid/apple-touch-icon.png failed: No such host is known. (bytehawk-launcher-test.invalid:443)
+2026-12-24 21:02:25 [INFO] Icon candidate https://bytehawk-launcher-test.invalid/favicon.ico failed: No such host is known. (bytehawk-launcher-test.invalid:443)
+2026-12-24 21:02:26 [INFO] Shortcut C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-7b2db94e\Test App.lnk -> C:\Windows\system32\notepad.exe /A
+2026-12-24 21:02:26 [INFO] Shortcut C:\Users\runneradmin\AppData\Local\Temp\bytehawk-selftest-7b2db94e\Example.url -> https://example.com/
+2026-12-24 21:02:28 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:02:52 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:03:09 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:03:26 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:03:32 [INFO] GitHub rate limited until 2026-12-24 21:48:40Z
+2026-12-24 21:03:47 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:03:52 [INFO] GitHub rate limited until 2026-12-24 21:48:40Z
+2026-12-24 21:04:00 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:04:05 [INFO] GitHub rate limited until 2026-12-24 21:48:40Z
+2026-12-24 21:04:14 [INFO] Ran C:\Program Files\LedgerHawk Server\unins000.exe /SILENT /SUPPRESSMSGBOXES /NORESTART /DELETEDATA=1 (exit 0)
+2026-12-24 21:04:26 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:04:32 [INFO] GitHub rate limited until 2026-12-24 21:48:40Z
+2026-12-24 21:04:39 [INFO] Starting Bytehawk Studio Launcher 1.9.30
+2026-12-24 21:04:44 [INFO] GitHub rate limited until 2026-12-24 21:48:40Z
+2026-12-24 21:04:53 [INFO] Ran C:\Program Files\Guardrail Server\unins000.exe /SILENT /SUPPRESSMSGBOXES /NORESTART /DELETEDATA=1 (exit 0)
+2026-12-24 21:05:08 [INFO] Ran C:\Windows\system32\cmd.exe /c rmdir /s /q "C:\ProgramData\Guardrail Server" (exit 0)
