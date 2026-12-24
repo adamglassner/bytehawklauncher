@@ -888,7 +888,7 @@ public partial class MainWindow : Window
     {
         Id = "slidehawk",
         Name = "SlideHawk",
-        Description = "Presentation app that does the job of Microsoft PowerPoint: edit slides with text, shapes, pictures, icons, tables and charts; themes, layouts, backgrounds and transitions; undo, copy and paste; open and save .slidehawk and PowerPoint .pptx files; export PDF and pictures; print slides, notes and handouts; and present full screen or in Presenter view. Animations, Outline and Templates are coming next.",
+        Description = "Presentation app that does the job of Microsoft PowerPoint: edit slides with text, shapes, pictures, icons, tables, charts, video and sound; themes, layouts, transitions, Morph and animations with an animation pane; Outline view and templates; open and save .slidehawk and PowerPoint .pptx files; export PDF and pictures; print; and present full screen with pen, laser pointer and zoom, or in Presenter view.",
         Repo = "adamglassner/SlideHawk",
         AssetPattern = "SlideHawk-*-win-x64.zip;SlideHawk-*-Setup.exe",
         Exe = "SlideHawk.exe",
