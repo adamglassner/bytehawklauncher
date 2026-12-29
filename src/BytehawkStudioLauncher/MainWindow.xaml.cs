@@ -270,6 +270,7 @@ public partial class MainWindow : Window
             SnipHawk(),
             SnipHawkDesktop(),
             VaultHawkExtension(),
+            TaskHawkServiceNow(),
             NoteHawk(),
             PlanHawk(),
             PaperHawk(),
@@ -379,7 +380,7 @@ public partial class MainWindow : Window
     {
         Id = "taskflare",
         Name = "TaskHawk",
-        Description = "Free to-do list in the style of Microsoft To Do and Todoist: My Day, Important, Planned, lists, quick add that understands dates, reminders and Light or Dark mode. Claude, ChatGPT, Gemini, Grok, Muse and Siri can add tasks for you. Optional TaskHawk Server syncs your tasks between PCs, end-to-end encrypted. (Formerly Taskflare.)",
+        Description = "Free to-do list in the style of Microsoft To Do and Todoist: My Day, Important, Planned, lists, quick add that understands dates, reminders and Light or Dark mode. Claude, ChatGPT, Gemini, Grok, Muse and Siri can add tasks for you. Optional TaskHawk Server syncs your tasks between PCs, end-to-end encrypted. Link NoteHawk checklists, and with the TaskHawk for ServiceNow extension your ServiceNow tickets become tasks. (Formerly Taskflare.)",
         Repo = "adamglassner/taskflare",
         // Releases before 1.2.0 were named Taskflare-*
         AssetPattern = "TaskHawk-*-win-x64.zip;TaskHawk-*-Setup.exe;Taskflare-*-win-x64.zip;Taskflare-*-Setup.exe",
@@ -929,6 +930,18 @@ public partial class MainWindow : Window
         Repo = "adamglassner/VaultHawk",
         AssetPattern = "VaultHawk-Extension-*.zip;!*-firefox.zip",
         Icon = "https://raw.githubusercontent.com/adamglassner/VaultHawk/main/extension/icons/icon128.png",
+        Kind = "extension",
+    };
+
+    /// <summary>TaskHawk for ServiceNow — TaskHawk's ServiceNow extension, on the Browser Extensions page (since 1.9.32).</summary>
+    private static CatalogEntry TaskHawkServiceNow() => new()
+    {
+        Id = "taskhawk-servicenow",
+        Name = "TaskHawk for ServiceNow",
+        Description = "Chrome and Edge extension that turns the ServiceNow tickets assigned to you (incidents, requested items and catalog tasks) into TaskHawk tasks, and ticks them off when the tickets are closed. Reads your tickets through your signed-in browser, so no ServiceNow API account is needed, and never changes anything in ServiceNow. Needs TaskHawk 1.4 or later on the same PC.",
+        Repo = "adamglassner/taskflare",
+        AssetPattern = "TaskHawk-ServiceNow-*.zip",
+        Icon = "https://raw.githubusercontent.com/adamglassner/taskflare/main/extension/icons/icon128.png",
         Kind = "extension",
     };
 
