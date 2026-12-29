@@ -44,21 +44,22 @@ public static class IconCache
 
     public static string CatalogIconPath(CatalogEntry e) => Path.Combine(Dir, "app-" + AppManager.Safe(e.Key) + ".img");
 
-    /// <summary>Downloads a catalog app's icon once; returns the cached file or null.</summary>
+    /// <summary>Downloads a catalog app's icon, refreshing it daily so new logos show up; returns the cached file or null.</summary>
     public static async Task<string?> EnsureCatalogIconAsync(CatalogEntry e)
     {
         var path = CatalogIconPath(e);
-        if (File.Exists(path)) return path;
-        if (string.IsNullOrWhiteSpace(e.Icon)) return null;
+        var cached = File.Exists(path) ? path : null;
+        if (cached != null && File.GetLastWriteTimeUtc(path) > DateTime.UtcNow.AddDays(-1)) return cached;
+        if (string.IsNullOrWhiteSpace(e.Icon)) return cached;
         try
         {
             var bytes = await Http.GetByteArrayAsync(e.Icon);
-            if (Decode(bytes) == null) return null;
+            if (Decode(bytes) == null) return cached;
             Directory.CreateDirectory(Dir);
             await File.WriteAllBytesAsync(path, bytes);
             return path;
         }
-        catch (Exception ex) { Log.Info($"Catalog icon {e.Icon}: {ex.Message}"); return null; }
+        catch (Exception ex) { Log.Info($"Catalog icon {e.Icon}: {ex.Message}"); return cached; }
     }
 
     // ---------------- web app icons ----------------
