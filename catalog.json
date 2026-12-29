@@ -474,11 +474,27 @@
     {
       "id": "waylo",
       "name": "RingHawk",
-      "description": "Video calls, voice calls and chat with your family and friends. Early preview: the Chats page shows sample conversations, and calling, chatting, contacts, meetings and voicemail are coming soon.",
+      "description": "Video calls, voice calls and chat with your family and friends, in the spirit of Skype. End-to-end encrypted chats with photos and files, voice and video calls, group calls and screen sharing, meetings, voicemail, contacts with available/away/busy status. Connects to a RingHawk Server you or your family run.",
       "repo": "adamglassner/waylo",
       "assetPattern": "RingHawk-*-win-x64.zip;RingHawk-*-Setup.exe",
       "exe": "RingHawk.exe",
-      "icon": "https://raw.githubusercontent.com/adamglassner/waylo/main/assets/ringhawk-256.png"
+      "icon": "https://raw.githubusercontent.com/adamglassner/waylo/main/assets/ringhawk-256.png",
+      "server": {
+        "name": "RingHawk Server",
+        "description": "The server RingHawk connects to: accounts for your family and friends, contacts, end-to-end encrypted chats and files, call ringing, meetings and voicemail, with a web panel to run it. The server can't read messages, and calls go straight between devices. Windows service, Linux (incl. Raspberry Pi) or Docker.",
+        "repo": "adamglassner/waylo",
+        "tagPrefix": "server-v",
+        "windowsAsset": "RingHawkServer-*-Setup.exe",
+        "dockerImage": "ghcr.io/adamglassner/ringhawk-server",
+        "port": 8590,
+        "guideUrl": "https://github.com/adamglassner/waylo/blob/main/server/README.md",
+        "windowsUninstallKey": "{229F9FF4-4A11-47E2-A0FD-E507C0C39996}_is1",
+        "windowsDataFolder": "%ProgramData%\\RingHawk Server",
+        "linuxAsset": "RingHawkServer-*-linux-{arch}.tar.gz",
+        "linuxInstallDir": "/opt/ringhawk-server",
+        "linuxService": "ringhawk-server",
+        "dockerName": "ringhawk"
+      }
     },
     {
       "id": "albumgrab",
