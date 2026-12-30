@@ -1,0 +1,6 @@
+commit=2cdd0bffad68c0d6a8ee2f4ee416b4c844cf3d35
+version=1.2.2
+release=false
+macos=abandoned
+linux=success
+run=https://github.com/adamglassner/bytehawklauncher/actions/runs/52785034981
