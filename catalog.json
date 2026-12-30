@@ -246,7 +246,7 @@
     {
       "id": "datahawk",
       "name": "DataHawk",
-      "description": "Database app that does the job of Microsoft Access: tables in Datasheet and Design view with the Navigation Pane, sorting, searching and a relationships diagram. Early preview: browse four sample databases; creating databases, editing records, queries, forms and reports are coming soon.",
+      "description": "Database app that does the job of Microsoft Access: tables in Datasheet and Design view, relationships with referential integrity, queries (designer, SQL, totals, crosstab, action queries), forms with subforms, reports with grouping and PDF, macros and data macros, VBA-style modules, import and export (Excel, CSV, Access, ODBC), linked tables, encryption and database tools, in .dhdb files you own.",
       "repo": "adamglassner/DataHawk",
       "assetPattern": "DataHawk-*-win-x64.zip;DataHawk-*-Setup.exe",
       "exe": "DataHawk.exe",

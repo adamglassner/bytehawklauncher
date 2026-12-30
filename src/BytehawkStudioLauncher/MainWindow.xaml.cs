@@ -616,12 +616,12 @@ public partial class MainWindow : Window
         Icon = "https://raw.githubusercontent.com/adamglassner/PaperHawk/main/assets/paperhawk-256.png",
     };
 
-    /// <summary>DataHawk (1.8.4): Microsoft Access replacement in the Hawk office suite (early preview shell; was "Coming soon" before).</summary>
+    /// <summary>DataHawk (1.8.4; full app since DataHawk 0.2.0 / launcher 1.9.33): Microsoft Access-style database app in the Hawk office suite.</summary>
     private static CatalogEntry DataHawk() => new()
     {
         Id = "datahawk",
         Name = "DataHawk",
-        Description = "Database app that does the job of Microsoft Access: tables in Datasheet and Design view with the Navigation Pane, sorting, searching and a relationships diagram. Early preview: browse four sample databases; creating databases, editing records, queries, forms and reports are coming soon.",
+        Description = "Database app that does the job of Microsoft Access: tables in Datasheet and Design view, relationships with referential integrity, queries (designer, SQL, totals, crosstab, action queries), forms with subforms, reports with grouping and PDF, macros and data macros, VBA-style modules, import and export (Excel, CSV, Access, ODBC), linked tables, encryption and database tools, in .dhdb files you own.",
         Repo = "adamglassner/DataHawk",
         AssetPattern = "DataHawk-*-win-x64.zip;DataHawk-*-Setup.exe",
         Exe = "DataHawk.exe",
